@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siola — Wireframe Concept 1</title>
+<style>
+  @font-face {
+    font-family: "Suisse Intl";
+    src: url("SuisseIntl-Book.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Suisse Intl";
+    src: url("SuisseIntl-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --muted: #888;
+    --muted-dark: #555;
+    --line: #d9d9d9;
+    --surface: #f5f5f5;
+    --surface-dark: #e8e8e8;
+    --blue: #1d4ed8;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+    --space-section: 48px;
+    --radius: 6px;
+    --radius-sm: 4px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 1040px;
+    padding: 40px 32px 80px;
+    background: #fff;
+    color: var(--ink);
+    font: 400 14px/1.7 "Suisse Intl", Arial, sans-serif;
+  }
+  h1,h2,h3,strong,b { font-weight: 400; }
+  h1,h2,h3,p { margin: 0; }
+
+  /* ─── Doc header ─── */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 56px;
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-title { font-size: 13px; letter-spacing: .02em; }
+  .doc-meta { font-size: 13px; color: var(--muted-dark); }
+
+  /* ─── Concept intro ─── */
+  .concept-intro {
+    margin-bottom: 56px;
+    max-width: 640px;
+  }
+  .concept-name {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: var(--space-sm);
+  }
+  .concept-title {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    margin-bottom: var(--space-lg);
+  }
+  .concept-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted-dark);
+  }
+
+  /* ─── Section wrapper ─── */
+  .section {
+    margin-bottom: 40px;
+  }
+  .section-num {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .04em;
+    margin-bottom: var(--space-md);
+  }
+
+  /* ─── Placeholder boxes ─── */
+  .ph {
+    background: var(--surface);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .02em;
+    overflow: hidden;
+    position: relative;
+  }
+  .ph--photo {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent, transparent 8px,
+        rgba(0,0,0,.03) 8px, rgba(0,0,0,.03) 9px
+      ),
+      var(--surface);
+  }
+  .ph--dash {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent, transparent 28px,
+        rgba(0,0,0,.04) 28px, rgba(0,0,0,.04) 29px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent, transparent 120px,
+        rgba(0,0,0,.03) 120px, rgba(0,0,0,.03) 121px
+      ),
+      var(--surface);
+  }
+
+  /* ─── Nav wireframe ─── */
+  .wf-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0;
+  }
+  .wf-logo {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .wf-links {
+    display: flex;
+    gap: 28px;
+    font-size: 13px;
+    color: var(--muted-dark);
+  }
+  .wf-btn {
+    font-size: 12px;
+    padding: 7px 20px;
+    border: 1px solid var(--ink);
+    border-radius: 20px;
+    color: var(--ink);
+    background: none;
+    cursor: default;
+  }
+  .wf-btn--fill {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* ─── Hero (full-bleed photo) ─── */
+  .hero-photo {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 64px 32px;
+    position: relative;
+  }
+  .hero-photo .hero-h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    max-width: 560px;
+  }
+  .hero-photo .hero-sub {
+    font-size: 14px;
+    color: var(--muted-dark);
+    max-width: 400px;
+  }
+
+  /* ─── 2-col product section ─── */
+  .product-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .product-text {
+    padding: 24px 0;
+  }
+  .product-label {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: var(--space-sm);
+  }
+  .product-title {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+    margin-bottom: var(--space-md);
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--muted-dark);
+    line-height: 1.6;
+    margin-bottom: var(--space-xl);
+  }
+  .link-arrow {
+    font-size: 13px;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  /* ─── Dashboard wireframe ─── */
+  .dash-wf {
+    border-radius: var(--radius);
+    padding: 20px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dash-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .dash-cell {
+    height: 14px;
+    background: rgba(0,0,0,.06);
+    border-radius: 2px;
+  }
+  .dash-badge {
+    height: 18px;
+    width: 56px;
+    border-radius: 10px;
+  }
+  .dash-badge--green { background: rgba(34,197,94,.15); }
+  .dash-badge--blue { background: rgba(29,78,216,.1); }
+  .dash-badge--amber { background: rgba(245,158,11,.12); }
+  .dash-header {
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    display: flex;
+    gap: 10px;
+  }
+  .dash-header span { flex: 1; }
+  .dash-progress {
+    height: 6px;
+    background: rgba(0,0,0,.06);
+    border-radius: 3px;
+    overflow: hidden;
+    flex: 1;
+  }
+  .dash-progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--blue);
+    opacity: .3;
+  }
+
+  /* ─── Manifesto / insight ─── */
+  .manifesto {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: 48px 0;
+  }
+  .manifesto-title {
+    font-size: 20px;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    margin-bottom: var(--space-md);
+  }
+  .manifesto-body {
+    font-size: 13px;
+    color: var(--muted-dark);
+    line-height: 1.65;
+  }
+  .stat-block {
+    text-align: center;
+    padding: 32px;
+  }
+  .stat-num {
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin-bottom: var(--space-xs);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ─── 3-col cards ─── */
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .card-step {
+    font-size: 12px;
+    color: var(--blue);
+    margin-bottom: var(--space-xs);
+  }
+  .card-title {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-bottom: var(--space-sm);
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted-dark);
+    line-height: 1.5;
+  }
+
+  /* ─── Stats row ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .stat-card {
+    text-align: center;
+    padding: 32px 16px;
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .stat-card .stat-num {
+    font-size: 36px;
+  }
+
+  /* ─── Inline stats strip ─── */
+  .stats-strip {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0;
+    padding: 40px 0;
+  }
+  .stats-strip-item {
+    flex: 1;
+    text-align: center;
+  }
+  .stats-strip-num {
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -.03em;
+    margin-bottom: var(--space-xs);
+  }
+  .stats-strip-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .stats-strip-divider {
+    width: 1px;
+    height: 48px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  /* ─── 2-col text ─── */
+  .text-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .col-title {
+    font-size: 16px;
+    line-height: 1.3;
+    margin-bottom: var(--space-sm);
+  }
+  .col-desc {
+    font-size: 13px;
+    color: var(--muted-dark);
+    line-height: 1.6;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-list { max-width: 640px; }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  .faq-item[open] .faq-q::after { transform: rotate(45deg); }
+  .faq-q {
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-q::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform .2s;
+  }
+  .faq-a {
+    font-size: 13px;
+    color: var(--muted-dark);
+    line-height: 1.6;
+    margin-top: 8px;
+    padding-right: 32px;
+  }
+
+  /* ─── CTA section ─── */
+  .cta-block {
+    text-align: center;
+    padding: 56px 32px;
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .cta-title {
+    font-size: 20px;
+    letter-spacing: -.02em;
+    margin-bottom: var(--space-sm);
+  }
+  .cta-sub {
+    font-size: 13px;
+    color: var(--muted-dark);
+    margin-bottom: var(--space-xl);
+  }
+  .cta-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+  .cta-or {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ─── Footer ─── */
+  .wf-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .wf-footer-brand { color: var(--ink); font-size: 13px; margin-bottom: 8px; }
+
+  /* ─── Divider ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 48px 0 40px;
+  }
+
+  /* ─── Structure map ─── */
+  .structure-title {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: var(--space-lg);
+  }
+  .structure-list {
+    display: grid;
+    grid-template-columns: 32px 1fr 1fr;
+    gap: 6px 12px;
+    font-size: 12px;
+    color: var(--muted-dark);
+    align-items: baseline;
+  }
+  .structure-list .sn { color: var(--muted); }
+  .structure-list .st { color: var(--ink); }
+  .structure-list .sd { color: var(--muted); font-size: 11px; }
+
+  @media (max-width: 720px) {
+    .product-row, .manifesto, .text-2col { grid-template-columns: 1fr; }
+    .cards-3, .stats-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="doc-title">Siola — Website wireframe</div>
+  <div class="doc-meta">Concept 1</div>
+</header>
+
+<!-- Intro -->
+<div class="concept-intro">
+  <div class="concept-name">Concept 1</div>
+  <div class="concept-title">Brand story wraps around the product</div>
+  <div class="concept-desc">Editorial scroll. Opens with Siola's point of view on construction finance, immediately shows the product (dashboard + CEPP), then frames why it matters. Photography-driven — the product lives inside the world it serves.</div>
+</div>
+
+
+<!-- ═══════ 01 / NAV ═══════ -->
+<div class="section">
+  <div class="section-num">01 / Nav</div>
+  <div class="wf-nav">
+    <div class="wf-logo">siola</div>
+    <div class="wf-links">
+      <span>Products</span>
+      <span>How it works</span>
+      <span>About</span>
+    </div>
+    <div class="wf-btn wf-btn--fill">Start now</div>
+  </div>
+</div>
+
+
+<!-- ═══════ 02 / HERO ═══════ -->
+<div class="section">
+  <div class="section-num">02 / Hero</div>
+  <div class="ph ph--photo hero-photo">
+    <div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); position: absolute; top: 16px; left: 20px;">Full-bleed photography</div>
+    <div class="hero-h1">We build software for construction</div>
+    <div class="hero-sub">Siola makes construction risk visible — so capital can flow.</div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <span class="wf-btn wf-btn--fill">Start now</span>
+      <span class="wf-btn">Request demo</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ 03 / PRODUCT ═══════ -->
+<div class="section">
+  <div class="section-num">03 / Product</div>
+  <div class="product-row">
+    <div class="product-text">
+      <div class="product-label">CEPP</div>
+      <div class="product-title">Contractor Early Payment Program</div>
+      <div class="product-desc">Siola connects contractors, buyers, and financing partners on one platform. Invoices get funded in days, not months. Shariah-compliant via Murabaha.</div>
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <span class="wf-btn">Request demo</span>
+        <span class="link-arrow">How it works →</span>
+      </div>
+    </div>
+    <div class="ph ph--dash" style="min-height: 280px; border-radius: var(--radius); padding: 20px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;">
+      <div style="font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);">CEPP Dashboard</div>
+      <div style="font-size: 12px; color: var(--muted-dark); text-align: center; line-height: 1.5;">Invoice table, status badges,<br>funding progress, analytics</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ 04 / CEPP FEATURES ═══════ -->
+<section class="section" aria-labelledby="cepp-features">
+  <h2 class="section-num" id="cepp-features">04 / CEPP features</h2>
+  <div class="cards-3">
+    <article class="card">
+      <h3 class="card-title">Early payment on approved invoices</h3>
+      <p class="card-desc">Suppliers can request early payment on invoices their contractor has approved. The contractor pays on the original due date.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">One shared invoice record</h3>
+      <p class="card-desc">Contractors, suppliers and financing partners can follow the invoice from approval through payment.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Clear offers from licensed partners</h3>
+      <p class="card-desc">A licensed partner provides the financing. The supplier sees the terms and fees before deciding whether to accept.</p>
+    </article>
+  </div>
+</section>
+
+
+<!-- ═══════ 05 / MANIFESTO ═══════ -->
+<div class="section">
+  <div class="section-num">05 / Manifesto</div>
+  <div class="manifesto">
+    <div>
+      <div class="manifesto-title">The problem isn't risk.<br>It's visibility.</div>
+      <div class="manifesto-body">Construction runs on data locked in silos — ERPs, project tools, spreadsheets that don't talk to each other. Funders can't see progress, so every invoice looks risky. Suppliers wait months. The sector that builds everything can't finance itself. Siola connects the data. Starting with early payment.</div>
+      <div style="margin-top: 24px; font-size: 12px; color: var(--muted-dark); line-height: 1.6;">Siola is a tech company. CEPP is the first product — next: company grading, risk intelligence, and broader construction SaaS. One platform, many products. Built in Riyadh, Shariah-compliant by design.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">60–120</div>
+      <div class="stat-label">days average payment delay<br>in Saudi construction</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ 06 / HOW IT WORKS ═══════ -->
+<div class="section">
+  <div class="section-num">06 / How it works</div>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-step">01</div>
+      <div class="card-title">Connect</div>
+      <div class="card-desc">Buyer onboards. Siola integrates with their ERP. Project risk becomes visible to funders.</div>
+    </div>
+    <div class="card">
+      <div class="card-step">02</div>
+      <div class="card-title">Match</div>
+      <div class="card-desc">Suppliers submit invoices. Platform grades eligibility. Funders browse the marketplace.</div>
+    </div>
+    <div class="card">
+      <div class="card-step">03</div>
+      <div class="card-title">Fund</div>
+      <div class="card-desc">Funder accepts. Supplier gets paid within 3 days. Buyer pays at maturity.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ 07 / PROOF ═══════ -->
+<div class="section">
+  <div class="section-num">07 / Proof</div>
+  <div class="stats-strip">
+    <div class="stats-strip-item">
+      <div class="stats-strip-num">4</div>
+      <div class="stats-strip-label">signed main<br>contractors</div>
+    </div>
+    <div class="stats-strip-divider"></div>
+    <div class="stats-strip-item">
+      <div class="stats-strip-num">3 days</div>
+      <div class="stats-strip-label">supplier payment<br>vs. 60–120 avg</div>
+    </div>
+    <div class="stats-strip-divider"></div>
+    <div class="stats-strip-item">
+      <div class="stats-strip-num">100%</div>
+      <div class="stats-strip-label">Shariah-compliant<br>(Murabaha)</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ 08 / FAQ ═══════ -->
+<div class="section">
+  <div class="section-num">08 / FAQ</div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary class="faq-q">Is Siola a bank or a lender?</summary>
+      <div class="faq-a">No. Siola is a technology provider. Financing is provided and decided by licensed financing partners, and money moves only through their accounts.</div>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">Is it Shariah-compliant?</summary>
+      <div class="faq-a">Early payments are delivered only through licensed partners whose programmes are approved by their own Shariah board, typically structured as Commodity Murabaha.</div>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">Do contractors' payment terms change?</summary>
+      <div class="faq-a">No. The contractor approves the invoice and pays on the due date, as agreed with the supplier. The early payment comes from the licensed partner, not from the contractor's cash.</div>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">How fast are suppliers paid?</summary>
+      <div class="faq-a">Usually within days of the contractor's approval. The exact timing is set by the licensed partner and shown in the offer before the supplier accepts.</div>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">What does it cost?</summary>
+      <div class="faq-a">The licensed partner sets the price of each early payment and shows it in full, with any fees, before the supplier accepts. Nothing moves until the supplier says yes.</div>
+    </details>
+  </div>
+</div>
+
+
+<!-- ═══════ 09 / CTA ═══════ -->
+<div class="section">
+  <div class="section-num">09 / CTA</div>
+  <div class="cta-block">
+    <div class="cta-title">Ready to build with us?</div>
+    <div class="cta-sub">See how Siola works for your supply chain.</div>
+    <div class="cta-actions">
+      <span class="wf-btn wf-btn--fill">Start now</span>
+      <span class="wf-btn">Request demo</span>
+      <span class="cta-or">or hello@siola.co</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ 10 / FOOTER ═══════ -->
+<div class="section">
+  <div class="section-num">10 / Footer</div>
+  <div class="wf-footer">
+    <div>
+      <div class="wf-footer-brand">Siola</div>
+      <div>Siola Software Solutions Company</div>
+      <div>Riyadh, Saudi Arabia</div>
+      <div style="margin-top: 6px;">CR 7055097112</div>
+    </div>
+    <div style="text-align: right;">
+      <div>LinkedIn</div>
+      <div style="margin-top: 4px;">hello@siola.co</div>
+      <div style="margin-top: 10px; font-size: 11px;">EN / AR</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ STRUCTURE MAP ═══════ -->
+<hr class="divider">
+<div class="structure-title">Page structure</div>
+<div class="structure-list">
+  <span class="sn">01</span> <span class="st">Nav</span> <span class="sd">Siola + Products + How it works + About + CTA</span>
+  <span class="sn">02</span> <span class="st">Hero</span> <span class="sd">Photography + brand statement + dual CTA</span>
+  <span class="sn">03</span> <span class="st">Product</span> <span class="sd">CEPP intro + dashboard preview</span>
+  <span class="sn">04</span> <span class="st">CEPP features</span> <span class="sd">Early payment, shared invoice record, licensed partner offers</span>
+  <span class="sn">05</span> <span class="st">Manifesto</span> <span class="sd">Problem statement + vision + 60-120 days stat</span>
+  <span class="sn">06</span> <span class="st">How it works</span> <span class="sd">3 steps: Connect, Match, Fund</span>
+  <span class="sn">07</span> <span class="st">Proof</span> <span class="sd">Inline stats strip: contractors, payment speed, compliance</span>
+  <span class="sn">08</span> <span class="st">FAQ</span> <span class="sd">5 questions (from vercel site)</span>
+  <span class="sn">09</span> <span class="st">CTA</span> <span class="sd">Dual CTA + email</span>
+  <span class="sn">10</span> <span class="st">Footer</span> <span class="sd">Legal entity + contact + language toggle</span>
+</div>
+
+</body>
+</html>
