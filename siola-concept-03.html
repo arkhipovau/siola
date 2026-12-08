@@ -1,0 +1,474 @@
+<meta charset="utf-8">
+<title>Siola Brand Strategy — Concept 03</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --fg: #e8e8e8;
+  --fg2: #888;
+  --fg3: #555;
+  --card: #141414;
+  --card-fg: #e8e8e8;
+  --card-fg2: #999;
+  --card-fg3: #666;
+  --accent: #13B0C4;
+  --red: #E05252;
+  --c1: #141414;
+  --c2: #1a1a1a;
+  --sep: #222;
+  color-scheme: dark;
+}
+/* Dark-only: this concept is always dark (fintech infrastructure) */
+* { margin: 0; box-sizing: border-box }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.55 "Space Grotesk", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1200px; margin: 0 auto }
+section { padding: 64px 0 }
+.hero { padding: 100px 0 64px; border-bottom: 1px solid var(--sep) }
+.hero .label {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+.hero h1 {
+  font-size: clamp(40px, 7vw, 64px);
+  font-weight: 400;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.hero .sub { font-size: 17px; color: var(--fg2); max-width: 520px; line-height: 1.55 }
+.sep {
+  font-size: 11px;
+  color: var(--fg3);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--sep);
+  font-weight: 500;
+}
+.card {
+  background: var(--card);
+  color: var(--card-fg);
+  border-radius: 12px;
+  padding: clamp(24px, 3.5vw, 40px);
+  margin-bottom: 12px;
+  border: 1px solid var(--sep);
+}
+.card h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.card h3 {
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.card .muted { color: var(--card-fg2); font-size: 13px; margin-bottom: 20px }
+.card .muted2 { color: var(--card-fg3); font-size: 11px; letter-spacing: .06em; text-transform: uppercase }
+.card .accent { color: var(--accent); font-size: 15px; margin-top: 20px; line-height: 1.6; font-weight: 500 }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px }
+.left-right { display: grid; grid-template-columns: 2fr 3fr; gap: 40px; align-items: start }
+.left-right h2 { margin-bottom: 4px }
+.detail-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0 }
+.detail-list li { padding: 14px 0; border-top: 1px solid var(--sep); font-size: 14px; line-height: 1.6; color: var(--card-fg2) }
+.detail-list li strong { color: var(--accent); font-weight: 500 }
+
+.concept-header { padding: 48px 0 20px; display: flex; align-items: baseline; gap: 16px }
+.concept-num { font-size: 12px; color: var(--accent); letter-spacing: .08em; flex-shrink: 0; font-weight: 500 }
+.concept-title {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.concept-sub { font-size: 16px; color: var(--fg2); margin-bottom: 20px; max-width: 640px; line-height: 1.6 }
+
+.palette { display: flex; gap: 6px; margin-top: 14px }
+.swatch { width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--sep) }
+
+.card-dark {
+  background: var(--c1);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--sep);
+}
+.card-dark h4 { font-size: 11px; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500 }
+.card-dark p { font-size: 14px; color: var(--fg2); line-height: 1.6 }
+
+.svg-block {
+  width: 100%; aspect-ratio: 16/9; background: var(--c1); border-radius: 12px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--sep);
+}
+.svg-block svg { width: 100%; height: 100% }
+
+.refs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px }
+.ref-tag { font-size: 11px; color: var(--fg2); border: 1px solid var(--sep); border-radius: 4px; padding: 3px 10px; letter-spacing: .02em }
+
+.foot { padding: 32px 0 64px; border-top: 1px solid var(--sep); font-size: 11px; color: var(--fg3); display: flex; justify-content: space-between; letter-spacing: .04em; text-transform: uppercase }
+
+@media (max-width: 720px) {
+  .two-col, .three-col { grid-template-columns: 1fr }
+  .left-right { grid-template-columns: 1fr; gap: 24px }
+  section { padding: 40px 0 }
+  .hero { padding: 64px 0 40px }
+}
+</style>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="label">Siola / Phase 1 Identity / Concept 03</div>
+  <h1>Brand Strategy</h1>
+  <div class="sub">Стратегическое исследование бренда. 3 направления дизайна на основе продукта, аудитории и позиционирования.</div>
+</div>
+
+<!-- AUDIENCE TRUTH -->
+<div class="sep">Правда об аудитории</div>
+<section>
+<div class="two-col">
+  <div class="card">
+    <div class="left-right">
+      <div>
+        <h2>Правда об аудитории</h2>
+        <div class="muted">в чем конфликт / напряжение</div>
+      </div>
+      <div>
+        <ul class="detail-list">
+          <li>Строительный сектор — высокий риск для финансовых институтов. Банки и фонды не финансируют то, что не могут оценить.</li>
+          <li>Подрядчики ждут оплату 60-120 дней. Деньги заморожены в цепочке, проекты тормозят.</li>
+          <li>Существующие решения — либо слишком банковские (холодные, сложные), либо слишком строительные (тяжёлые, устаревшие).</li>
+        </ul>
+        <div class="accent">Строительство хочет денег. Деньги хотят прозрачности. Никто не умеет соединить одно с другим.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BRAND RESPONSE -->
+<div class="sep">Ответ бренда</div>
+<section>
+<div class="two-col">
+  <div class="card">
+    <div class="left-right">
+      <div>
+        <h2>Ответ бренда</h2>
+        <div class="muted">как мы отвечаем на конфликт</div>
+      </div>
+      <div>
+        <h3>Siola делает риск видимым</h3>
+        <p style="font-size:14px;line-height:1.6;color:var(--card-fg2)">
+          Не инструмент проверки, а инфраструктурный слой. Siola подключается к ERP и системам управления стройкой, превращает данные в оценку риска и создаёт маркетплейс: подрядчики выставляют счета, финансовые партнёры выбирают и финансируют.
+        </p>
+        <p style="font-size:14px;line-height:1.6;color:var(--card-fg2);margin-top:14px">
+          Первый продукт — CEPP (ранняя оплата через Мурабаху). Дальше — грейдинг компаний, SaaS-инструменты для стройки. Модель Foodics: один вход, много продуктов.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ADVANTAGES -->
+<div class="sep">Преимущества</div>
+<section>
+<div class="card">
+  <div class="left-right">
+    <div>
+      <h2>Преимущества</h2>
+    </div>
+    <div>
+      <ul class="detail-list">
+        <li><strong>Видимость риска.</strong> AI анализирует прогресс стройки в реальном времени. Инвесторы видят то, чего раньше не видели.</li>
+        <li><strong>Скорость.</strong> Оплата подрядчикам за 3 дня вместо 60-120. Деньги не заморожены.</li>
+        <li><strong>Платформа, не инструмент.</strong> Три стороны на одной площадке: подрядчики, заказчики, финансовые партнёры.</li>
+        <li><strong>Шариат-комплаентность.</strong> Мурабаха-структура. Работает в Саудовской Аравии из коробки.</li>
+        <li><strong>AI-native.</strong> Не надстройка над старой системой. Построено с AI с первого дня.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONCEPT 1 -->
+<div class="sep">Концепция 1</div>
+<div class="concept-header">
+  <div class="concept-num">01</div>
+  <div class="concept-title">Weniger, aber besser</div>
+</div>
+<div class="concept-sub">Dieter Rams. Ничего лишнего. Инструмент настолько точный, что дизайн исчезает — остаётся только функция.</div>
+
+<section style="padding-top:0">
+<div class="two-col" style="margin-bottom:12px">
+  <div class="card">
+    <h3>Принципы</h3>
+    <ul class="detail-list">
+      <li><strong>Один шрифт, один вес, одна система.</strong> Вся иерархия через размер и пространство, не через стили.</li>
+      <li><strong>Контролируемая палитра.</strong> Земляные тона + выборочные акценты. Цвет функционален: появляется там, где нужно действие или навигация. Не монохром, но каждый цвет обоснован.</li>
+      <li><strong>Математическая сетка.</strong> Каждый элемент на своём месте. 8px шаг. Ничего не стоит «примерно».</li>
+      <li><strong>Графика = структура.</strong> Линии, точки, круги — только как элементы интерфейса и навигации, не как декор.</li>
+    </ul>
+  </div>
+  <div class="svg-block">
+    <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+      <rect width="640" height="360" fill="#141414"/>
+      <g stroke="#222" stroke-width="0.5">
+        <line x1="80" y1="0" x2="80" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/>
+        <line x1="240" y1="0" x2="240" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/>
+        <line x1="400" y1="0" x2="400" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/>
+        <line x1="560" y1="0" x2="560" y2="360"/>
+        <line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/>
+        <line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/>
+        <line x1="0" y1="300" x2="640" y2="300"/>
+      </g>
+      <text x="80" y="140" fill="#e8e8e8" font-family="'Space Grotesk',system-ui,sans-serif" font-size="48" font-weight="400" letter-spacing="-2">siola</text>
+      <rect x="80" y="156" width="120" height="2" fill="#13B0C4"/>
+      <circle cx="480" cy="180" r="40" fill="none" stroke="#222" stroke-width="0.5"/>
+      <circle cx="480" cy="180" r="3" fill="#13B0C4"/>
+    </svg>
+  </div>
+</div>
+<div class="three-col">
+  <div class="card-dark">
+    <h4>Палитра</h4>
+    <p>Контролируемая палитра: нейтральная база (чёрный, белый) + земляные тона (охра, терракот) и функциональные акценты. Цвета сдержанные, но живые — не монохром.</p>
+    <div class="palette">
+      <div class="swatch" style="background:#1d1d1f"></div>
+      <div class="swatch" style="background:#fff"></div>
+      <div class="swatch" style="background:#C4942A"></div>
+      <div class="swatch" style="background:#D4734A"></div>
+      <div class="swatch" style="background:#2D6A9F"></div>
+      <div class="swatch" style="background:#1B6B4A"></div>
+    </div>
+  </div>
+  <div class="card-dark">
+    <h4>Типографика</h4>
+    <p>Switzer (neo-grotesk). Один вес — Regular/Medium. Иерархия только через размер: 48 / 24 / 17 / 13. Трекинг -0.03em в заголовках. Line-height 1.0 для display.</p>
+  </div>
+  <div class="card-dark">
+    <h4>Графический язык</h4>
+    <p>Графичная геометрия: круги для данных, линии для связей, квадраты для структуры. Яркий датавиз с насыщенными цветами. Декор минимален, но палитра живая.</p>
+    <div class="refs">
+      <span class="ref-tag">OpenAI</span>
+      <span class="ref-tag">Sana Labs</span>
+      <span class="ref-tag">Apple</span>
+      <span class="ref-tag">Superpower</span>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:12px">
+  <div class="muted2">Этот концепт говорит:</div>
+  <h3 style="margin-top:8px;margin-bottom:0;font-size:clamp(18px,3vw,28px)">Мы построили самый точный инструмент. Он просто работает.</h3>
+</div>
+</section>
+
+<!-- CONCEPT 2 -->
+<div class="sep">Концепция 2</div>
+<div class="concept-header">
+  <div class="concept-num">02</div>
+  <div class="concept-title">Research Lab</div>
+</div>
+<div class="concept-sub">11 Labs + OpenAI. Физические текстуры строительного мира + генеративная графика. Лаборатория, которая исследует пересечение стройки и финансов.</div>
+
+<section style="padding-top:0">
+<div class="two-col" style="margin-bottom:12px">
+  <div class="card">
+    <h3>Принципы</h3>
+    <ul class="detail-list">
+      <li><strong>Текстура + алгоритм.</strong> Бетон, сталь, чертёжная бумага — наложены генеративные паттерны: партиклы, точечные сетки, концентрические формы (как в Siola Shapes).</li>
+      <li><strong>Два мира.</strong> Физический мир стройки (материалы, фактуры) и цифровой мир данных (визуализация, графики). Siola — точка пересечения.</li>
+      <li><strong>Динамическая графика.</strong> Элементы могут двигаться, пульсировать, реагировать. Сайт — не презентация, а живая среда.</li>
+      <li><strong>Тёплый + технологичный.</strong> Нейтральные тёплые фоны (камень, бетон) + яркий электрический акцент.</li>
+    </ul>
+  </div>
+  <div class="svg-block">
+    <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+      <rect width="640" height="360" fill="#141414"/>
+      <g opacity="0.15">
+        <circle cx="320" cy="180" r="140" fill="none" stroke="#13B0C4" stroke-width="0.5"/>
+        <circle cx="320" cy="180" r="110" fill="none" stroke="#13B0C4" stroke-width="0.5"/>
+        <circle cx="320" cy="180" r="80" fill="none" stroke="#13B0C4" stroke-width="0.5"/>
+        <circle cx="320" cy="180" r="50" fill="none" stroke="#13B0C4" stroke-width="0.5"/>
+        <circle cx="320" cy="180" r="20" fill="none" stroke="#13B0C4" stroke-width="0.5"/>
+      </g>
+      <g fill="#13B0C4" opacity="0.3">
+        <circle cx="280" cy="120" r="1.5"/><circle cx="310" cy="95" r="1"/><circle cx="350" cy="110" r="1.5"/>
+        <circle cx="390" cy="140" r="1"/><circle cx="420" cy="170" r="1.5"/><circle cx="400" cy="210" r="1"/>
+        <circle cx="370" cy="250" r="1.5"/><circle cx="330" cy="270" r="1"/><circle cx="290" cy="260" r="1.5"/>
+        <circle cx="250" cy="230" r="1"/><circle cx="230" cy="190" r="1.5"/><circle cx="250" cy="150" r="1"/>
+        <circle cx="340" cy="150" r="2"/><circle cx="300" cy="200" r="2"/><circle cx="360" cy="190" r="1.5"/>
+      </g>
+      <text x="40" y="320" fill="rgba(19,176,196,0.3)" font-family="'Space Grotesk',system-ui,sans-serif" font-size="10" letter-spacing="3" font-weight="500">SIOLA RESEARCH LAB</text>
+    </svg>
+  </div>
+</div>
+<div class="three-col">
+  <div class="card-dark">
+    <h4>Палитра</h4>
+    <p>Многоцветная палитра из Siola Shapes: охра, синий, тёплые нейтралы. Несколько оттенков, с упором на синий. Контраст между органическим и цифровым.</p>
+    <div class="palette">
+      <div class="swatch" style="background:#1a1816"></div>
+      <div class="swatch" style="background:#d4cdc4"></div>
+      <div class="swatch" style="background:#C4942A"></div>
+      <div class="swatch" style="background:#2D6A9F"></div>
+      <div class="swatch" style="background:#13B0C4"></div>
+      <div class="swatch" style="background:#8a8279"></div>
+    </div>
+  </div>
+  <div class="card-dark">
+    <h4>Типографика</h4>
+    <p>Чистый гротеск для заголовков + моноширинный для данных и кода. Два регистра: человеческий текст крупно, технические данные мелко.</p>
+  </div>
+  <div class="card-dark">
+    <h4>Графический язык</h4>
+    <p>Фотография материалов (бетон, арматура, опалубка) + алгоритмические оверлеи: партиклы, точечные сетки, концентрические ромбы из Siola Shapes. Слои накладываются друг на друга.</p>
+    <div class="refs">
+      <span class="ref-tag">ElevenLabs</span>
+      <span class="ref-tag">OpenAI</span>
+      <span class="ref-tag">Yarn</span>
+      <span class="ref-tag">Siola Shapes</span>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:12px">
+  <div class="muted2">Этот концепт говорит:</div>
+  <h3 style="margin-top:8px;margin-bottom:0;font-size:clamp(18px,3vw,28px)">Мы исследуем пересечение стройки и финансов. Мы видим то, что другие не видят.</h3>
+</div>
+</section>
+
+<!-- CONCEPT 3 -->
+<div class="sep">Концепция 3</div>
+<div class="concept-header">
+  <div class="concept-num">03</div>
+  <div class="concept-title">Infrastructure</div>
+</div>
+<div class="concept-sub">Строительные блоки. Модульная система, в которой каждый продукт — блок, платформа — фундамент. Хиджазский паттерн как код.</div>
+
+<section style="padding-top:0">
+<div class="two-col" style="margin-bottom:12px">
+  <div class="card">
+    <h3>Принципы</h3>
+    <ul class="detail-list">
+      <li><strong>Модульность.</strong> Всё строится из квадратных блоков — как в логотипе (два квадрата). Каждый продукт Siola — новый блок в системе.</li>
+      <li><strong>Хиджазский паттерн.</strong> Традиционный орнамент саудовских домов переведён в цифровой код. Культурный корень + технологическая форма.</li>
+      <li><strong>Контраст.</strong> Тёмная основа + яркие акцентные блоки. Высокий контраст, уверенность, платформенный масштаб.</li>
+      <li><strong>Билингвальность.</strong> AR/EN как часть визуального языка, не как перевод. Арабская типографика — равноправный элемент.</li>
+    </ul>
+  </div>
+  <div class="svg-block">
+    <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+      <rect width="640" height="360" fill="#141414"/>
+      <g fill="none" stroke="#222" stroke-width="0.5">
+        <rect x="120" y="60" width="80" height="80"/><rect x="200" y="60" width="80" height="80"/>
+        <rect x="280" y="60" width="80" height="80"/><rect x="360" y="60" width="80" height="80"/>
+        <rect x="440" y="60" width="80" height="80"/>
+        <rect x="120" y="140" width="80" height="80"/><rect x="200" y="140" width="80" height="80"/>
+        <rect x="280" y="140" width="80" height="80"/><rect x="360" y="140" width="80" height="80"/>
+        <rect x="440" y="140" width="80" height="80"/>
+        <rect x="120" y="220" width="80" height="80"/><rect x="200" y="220" width="80" height="80"/>
+        <rect x="280" y="220" width="80" height="80"/><rect x="360" y="220" width="80" height="80"/>
+        <rect x="440" y="220" width="80" height="80"/>
+      </g>
+      <rect x="200" y="140" width="80" height="80" fill="#13B0C4" rx="2"/>
+      <rect x="280" y="140" width="80" height="80" fill="#13B0C4" opacity="0.5" rx="2"/>
+      <rect x="200" y="220" width="80" height="80" fill="#13B0C4" opacity="0.25" rx="2"/>
+      <rect x="280" y="220" width="80" height="80" fill="#13B0C4" opacity="0.1" rx="2"/>
+      <text x="210" y="190" fill="#0a0a0a" font-family="'Space Grotesk',system-ui,sans-serif" font-size="13" font-weight="600">CEPP</text>
+      <text x="290" y="190" fill="#0a0a0a" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" font-weight="500" opacity="0.7">Grade</text>
+      <text x="210" y="270" fill="#fff" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" font-weight="500" opacity="0.6">SaaS</text>
+      <text x="120" y="340" fill="rgba(19,176,196,0.3)" font-family="'Space Grotesk',system-ui,sans-serif" font-size="10" letter-spacing="3" font-weight="500">SIOLA PLATFORM</text>
+    </svg>
+  </div>
+</div>
+<div class="three-col">
+  <div class="card-dark">
+    <h4>Палитра</h4>
+    <p>Один основной цвет бренда Siola. Дочерние продукты (CEPP, Grade, SaaS) получают собственные акценты. Родительский бренд — чистый и узнаваемый.</p>
+    <div class="palette">
+      <div class="swatch" style="background:#0a0a0a"></div>
+      <div class="swatch" style="background:#e8e8e8"></div>
+      <div class="swatch" style="background:#13B0C4"></div>
+      <div class="swatch" style="background:#555"></div>
+    </div>
+    <p style="margin-top:8px;font-size:11px;color:var(--fg3);letter-spacing:.04em;text-transform:uppercase">Siola = 1 цвет. Продукты = свои цвета.</p>
+  </div>
+  <div class="card-dark">
+    <h4>Типографика</h4>
+    <p>Жирный гротеск для заголовков + чистый для текста. Арабский шрифт как равноправный партнёр, не как перевод. Двуязычная сетка.</p>
+  </div>
+  <div class="card-dark">
+    <h4>Графический язык</h4>
+    <p>Модульная сетка из квадратов. Блоки складываются, показывая рост платформы. Хиджазский орнамент переведён в пиксельную/блочную эстетику. Анимация: блоки собираются.</p>
+    <div class="refs">
+      <span class="ref-tag">Stripe Atlas</span>
+      <span class="ref-tag">Vercel</span>
+      <span class="ref-tag">Stitch</span>
+      <span class="ref-tag">Sarj</span>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:12px">
+  <div class="muted2">Этот концепт говорит:</div>
+  <h3 style="margin-top:8px;margin-bottom:0;font-size:clamp(18px,3vw,28px)">Мы — платформа, на которой строится всё остальное. Подключайся один раз.</h3>
+</div>
+</section>
+
+<!-- COMPARISON -->
+<div class="sep">Сравнение</div>
+<section>
+<div class="three-col">
+  <div class="card">
+    <div class="muted2" style="margin-bottom:8px">01</div>
+    <h3>Weniger, aber besser</h3>
+    <p style="font-size:13px;color:var(--card-fg2);line-height:1.6;margin-bottom:14px">
+      Контролируемая палитра по принципам Rams: каждый цвет обоснован. Графичный, но не холодный. Датавиз с насыщенными цветами. Риск: может не хватить «вау».
+    </p>
+    <div class="muted2">Подходит если: доверие важнее узнаваемости</div>
+  </div>
+  <div class="card">
+    <div class="muted2" style="margin-bottom:8px">02</div>
+    <h3>Research Lab</h3>
+    <p style="font-size:13px;color:var(--card-fg2);line-height:1.6;margin-bottom:14px">
+      Самый отличительный. Текстуры стройки + генеративная графика = ни у кого такого нет. Связан с Siola Shapes. Риск: сложнее в реализации и поддержке.
+    </p>
+    <div class="muted2">Подходит если: «not your ordinary» — приоритет</div>
+  </div>
+  <div class="card">
+    <div class="muted2" style="margin-bottom:8px">03</div>
+    <h3>Infrastructure</h3>
+    <p style="font-size:13px;color:var(--card-fg2);line-height:1.6;margin-bottom:14px">
+      Один цвет бренда, у каждого продукта — свой. Масштабируется с платформой. Культурный корень (Хиджаз). Модель PayPal: чистый родительский бренд. Риск: может напоминать конкурентов.
+    </p>
+    <div class="muted2">Подходит если: платформенный масштаб важнее</div>
+  </div>
+</div>
+</section>
+
+<div class="foot">
+  <span>Siola / Brand Strategy / Concept 03 — Space Grotesk</span>
+  <span>December 2026</span>
+</div>
+
+</div>

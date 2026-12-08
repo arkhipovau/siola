@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Siola — Concept 02 Palette</title>
+<style>
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./SuisseIntl-Book.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./SuisseIntl-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl Light";
+  src: url("./SuisseIntl-Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: "Suisse Intl", "Inter", system-ui, sans-serif;
+  background: #f0f0ee;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grid-area {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tile {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tile-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tile-name {
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.tile-hex {
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.tile-desc {
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.45;
+}
+
+/* Light text on dark tiles */
+.tile.dark .tile-info { color: #f0f0ee; }
+/* Dark text on light tiles */
+.tile.light .tile-info { color: #1a1816; }
+
+/* ── Gradient tiles: last 7 palettes ── */
+
+/* Jade: row 1, col 1-2 */
+.tile-jade {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  background: linear-gradient(180deg, #246C53 0%, #489174 25%, #6BB795 50%, #A0DCC2 75%, #F6FBF8 100%);
+}
+
+/* Aqua: row 1, col 3 */
+.tile-aqua {
+  grid-column: 3;
+  grid-row: 1;
+  background: linear-gradient(180deg, #237991 0%, #52B9CD 40%, #9DDDE9 70%, #F4FBFD 100%);
+}
+
+/* Blue Tones: row 1, col 4-5 */
+.tile-bluetones {
+  grid-column: 4 / 6;
+  grid-row: 1;
+  background: linear-gradient(180deg, #070C12 0%, #2C3D49 20%, #58717E 40%, #8CAAB6 60%, #B2C7CE 75%, #DCE4E6 90%, #F3F4F2 100%);
+}
+
+/* Nurebairo: row 1, col 6-7 */
+.tile-nurebairo {
+  grid-column: 6 / 8;
+  grid-row: 1;
+  background: linear-gradient(180deg, #000B00 0%, #151B25 15%, #303644 30%, #5B616D 50%, #989B9E 70%, #D1D1CC 85%, #FBFAF5 100%);
+}
+
+/* Celadon: row 2, col 1 */
+.tile-celadon {
+  grid-column: 1;
+  grid-row: 2;
+  background: linear-gradient(180deg, #2B2B2B 0%, #384141 20%, #526766 40%, #81928B 60%, #BED2C3 80%, #E6EAE3 100%);
+}
+
+/* Obsidian Chrome: row 2, col 2-3 */
+.tile-obsidian {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  background: linear-gradient(180deg, #0A0A0A 0%, #1B2A33 15%, #354A58 35%, #536878 50%, #7D8D98 65%, #B5BEC2 80%, #E5E4E2 100%);
+}
+
+/* Washi & Lemon: row 2, col 4-5 */
+.tile-washi {
+  grid-column: 4 / 6;
+  grid-row: 2;
+  background: linear-gradient(180deg, #ECE2D0 0%, #E8E5DC 20%, #E2E6EA 40%, #F0EAC2 55%, #FEF263 70%, #F8F7D8 85%, #F2F2F0 100%);
+}
+
+/* ── Selection colors: flat tiles ── */
+
+/* E0DBD4: row 2, col 6-7 */
+.tile-e0dbd4 {
+  grid-column: 6 / 8;
+  grid-row: 2;
+  background: #E0DBD4;
+}
+
+/* D4E5FB: row 3, col 1-2 */
+.tile-d4e5fb {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  background: #D4E5FB;
+}
+
+/* DAEEFB: row 3, col 3 */
+.tile-daeefb {
+  grid-column: 3;
+  grid-row: 3;
+  background: #DAEEFB;
+}
+
+/* 595959: row 3, col 4 */
+.tile-595959 {
+  grid-column: 4;
+  grid-row: 3;
+  background: #595959;
+}
+
+/* 1A1816: row 3, col 5-6 */
+.tile-1a1816 {
+  grid-column: 5 / 7;
+  grid-row: 3;
+  background: #1A1816;
+}
+
+/* 000000: row 3, col 7 */
+.tile-000000 {
+  grid-column: 7;
+  grid-row: 3;
+  background: #000000;
+}
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="grid-area">
+
+    <!-- Row 1: Gradient palettes -->
+    <div class="tile tile-jade light">
+      <div class="tile-info">
+        <div class="tile-name">Riyad</div>
+        <div class="tile-hex">#246C53 &mdash; #F6FBF8</div>
+        <div class="tile-desc">Gardens</div>
+      </div>
+    </div>
+
+    <div class="tile tile-aqua light">
+      <div class="tile-info">
+        <div class="tile-name">Al Khaleej</div>
+        <div class="tile-hex">#237991 &mdash; #F4FBFD</div>
+        <div class="tile-desc">The Gulf</div>
+      </div>
+    </div>
+
+    <div class="tile tile-bluetones light">
+      <div class="tile-info">
+        <div class="tile-name">Layl</div>
+        <div class="tile-hex">#070C12 &mdash; #F3F4F2</div>
+        <div class="tile-desc">Desert night</div>
+      </div>
+    </div>
+
+    <div class="tile tile-nurebairo light">
+      <div class="tile-info">
+        <div class="tile-name">Ghasaq</div>
+        <div class="tile-hex">#000B00 &mdash; #FBFAF5</div>
+        <div class="tile-desc">Twilight</div>
+      </div>
+    </div>
+
+    <!-- Row 2: More gradients + warm neutral -->
+    <div class="tile tile-celadon light">
+      <div class="tile-info">
+        <div class="tile-name">Wadi</div>
+        <div class="tile-hex">#2B2B2B &mdash; #E6EAE3</div>
+        <div class="tile-desc">Valley oasis</div>
+      </div>
+    </div>
+
+    <div class="tile tile-obsidian light">
+      <div class="tile-info">
+        <div class="tile-name">Harrat</div>
+        <div class="tile-hex">#0A0A0A &mdash; #E5E4E2</div>
+        <div class="tile-desc">Lava fields</div>
+      </div>
+    </div>
+
+    <div class="tile tile-washi light">
+      <div class="tile-info">
+        <div class="tile-name">Shams</div>
+        <div class="tile-hex">#ECE2D0 &mdash; #FEF263</div>
+        <div class="tile-desc">Sunlight</div>
+      </div>
+    </div>
+
+    <div class="tile tile-e0dbd4 light">
+      <div class="tile-info">
+        <div class="tile-name">Turab</div>
+        <div class="tile-hex">#E0DBD4</div>
+        <div class="tile-desc">Desert sand</div>
+      </div>
+    </div>
+
+    <!-- Row 3: Selection colors -->
+    <div class="tile tile-d4e5fb light">
+      <div class="tile-info">
+        <div class="tile-name">Fajr</div>
+        <div class="tile-hex">#D4E5FB</div>
+        <div class="tile-desc">Dawn</div>
+      </div>
+    </div>
+
+    <div class="tile tile-daeefb light">
+      <div class="tile-info">
+        <div class="tile-name">Sama</div>
+        <div class="tile-hex">#DAEEFB</div>
+        <div class="tile-desc">Open sky</div>
+      </div>
+    </div>
+
+    <div class="tile tile-595959 dark">
+      <div class="tile-info">
+        <div class="tile-name">Hajar</div>
+        <div class="tile-hex">#595959</div>
+        <div class="tile-desc">Basalt stone</div>
+      </div>
+    </div>
+
+    <div class="tile tile-1a1816 dark">
+      <div class="tile-info">
+        <div class="tile-name">Oud</div>
+        <div class="tile-hex">#1A1816</div>
+        <div class="tile-desc">Agarwood</div>
+      </div>
+    </div>
+
+    <div class="tile tile-000000 dark">
+      <div class="tile-info">
+        <div class="tile-name">Iqal</div>
+        <div class="tile-hex">#000000</div>
+        <div class="tile-desc">The black cord</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

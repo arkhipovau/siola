@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIOLA — сетка надписи</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f7f6; color: #141414; font: 15px/1.45 Arial, sans-serif; }
+  main { width: min(1120px, 100% - 32px); margin: clamp(24px, 6vw, 80px) auto; }
+  h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 400; letter-spacing: -.04em; margin: 0 0 8px; }
+  p { color: #545454; margin: 0 0 24px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+  button, .download { color: inherit; background: #fff; padding: 8px 13px; border: 1px solid #d6d6d4; border-radius: 4px; font: inherit; text-decoration: none; cursor: pointer; }
+  button[aria-pressed="true"], .download { background: #141414; border-color: #141414; color: #fff; }
+  button:focus-visible, a:focus-visible, .hit:focus-visible { outline: 2px solid #245bc0; outline-offset: 3px; }
+  .download { margin-inline-start: auto; }
+  .drawing { padding: clamp(10px, 4vw, 44px); border: 1px solid #ddd; background: #fff; overflow-x: auto; }
+  #board { display: block; width: 100%; min-width: 400px; }
+  .hit { fill: transparent; cursor: crosshair; }
+  .hit:hover { fill: #4479d520; }
+  .corner-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
+  .corner-panel[hidden] { display: none; }
+  .corner-panel span { min-width: 102px; color: #545454; }
+  .corner-panel button { font-size: 19px; line-height: 1; min-height: 40px; }
+  .corner-panel button:disabled { opacity: .4; cursor: default; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Сетка SIOLA</h1>
+  <p>24 × 7 квадратных ячеек. Клик закрашивает ячейку, в режиме скругления можно выбрать любой из её четырёх углов.</p>
+  <div class="tools" aria-label="Инструменты сетки">
+    <button id="draw" aria-pressed="true">Рисовать</button>
+    <button id="round" aria-pressed="false">Скруглять</button>
+    <button id="grid" aria-pressed="true">Сетка</button>
+    <button id="sample">Пример SIOLA</button>
+    <button id="clear">Очистить</button>
+    <a class="download" id="download" download="siola-grid-wordmark.svg">Скачать SVG</a>
+  </div>
+  <div class="drawing">
+    <svg id="board" viewBox="-1 -1 242 72" aria-label="Сетка букв. Стрелки перемещают курсор, Enter выбирает ячейку.">
+      <path id="guides" fill="none" stroke="#dededc" stroke-width=".28"/>
+      <g id="ink" fill="#141414"></g>
+      <rect id="selection" width="10" height="10" fill="none" stroke="#245bc0" stroke-width=".55" pointer-events="none"/>
+      <g id="cells"></g>
+    </svg>
+  </div>
+  <div class="corner-panel" id="corners" hidden>
+    <span id="coordinate" aria-live="polite"></span>
+    <button data-corner="0" aria-label="Скруглить верхний левый угол">◜</button>
+    <button data-corner="1" aria-label="Скруглить верхний правый угол">◝</button>
+    <button data-corner="2" aria-label="Скруглить нижний правый угол">◞</button>
+    <button data-corner="3" aria-label="Скруглить нижний левый угол">◟</button>
+  </div>
+</main>
+<script>
+  const columns = 24;
+  const rows = 7;
+  const unit = 10;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const values = Array(columns * rows).fill(-1);
+  const hitAreas = [];
+  let active = 0;
+  let rounding = false;
+
+  const letters = [
+    { rows: ['11111','10000','10000','11111','00001','00001','11111'], corners: [[0,0,1],[0,3,8],[4,3,2],[4,6,4]] },
+    { rows: ['1','1','1','1','1','1','1'], corners: [] },
+    { rows: ['11111','10001','10001','10001','10001','10001','11111'], corners: [[0,0,1],[4,0,2],[4,6,4],[0,6,8]] },
+    { rows: ['1000','1000','1000','1000','1000','1000','1111'], corners: [[0,6,8],[3,6,4]] },
+    { rows: ['11111','10001','10001','11111','10001','10001','10001'], corners: [[0,0,1],[4,0,2]] }
+  ];
+
+  function sample() {
+    values.fill(-1);
+    let offset = 0;
+    for (const letter of letters) {
+      letter.rows.forEach((row, y) => [...row].forEach((value, x) => {
+        if (value === '1') values[y * columns + offset + x] = 0;
+      }));
+      for (const [x, y, mask] of letter.corners) values[y * columns + offset + x] = mask;
+      offset += letter.rows[0].length + 1;
+    }
+  }
+
+  function cellPath(index, mask) {
+    const x = index % columns * unit, y = Math.floor(index / columns) * unit;
+    const right = x + unit, bottom = y + unit;
+    const adjacentCorners = [3, 6, 12, 9].some(pair => (mask & pair) === pair);
+    const radius = adjacentCorners ? unit / 2 : 8;
+    const [tl, tr, br, bl] = [1, 2, 4, 8].map(bit => mask & bit ? radius : 0);
+    return `M${x+tl} ${y}H${right-tr}${tr ? `Q${right} ${y} ${right} ${y+tr}` : ''}
+      V${bottom-br}${br ? `Q${right} ${bottom} ${right-br} ${bottom}` : ''}
+      H${x+bl}${bl ? `Q${x} ${bottom} ${x} ${bottom-bl}` : ''}
+      V${y+tl}${tl ? `Q${x} ${y} ${x+tl} ${y}` : ''}Z`;
+  }
+
+  function render() {
+    const paths = values.map((value, index) => value < 0 ? '' : `<path d="${cellPath(index, value)}"/>`).join('');
+    $('ink').innerHTML = paths;
+    const x = active % columns, y = Math.floor(active / columns);
+    $('selection').setAttribute('x', x * unit);
+    $('selection').setAttribute('y', y * unit);
+    $('selection').style.display = rounding ? '' : 'none';
+    $('coordinate').textContent = `Ячейка ${x+1}, ${y+1}`;
+    for (const button of $('corners').querySelectorAll('[data-corner]')) {
+      const enabled = values[active] >= 0;
+      button.disabled = !enabled;
+      button.setAttribute('aria-pressed', String(enabled && !!(values[active] & (1 << button.dataset.corner))));
+    }
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 70" width="240" height="70"><g fill="#141414">${paths}</g></svg>`;
+    $('download').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function choose(index, draw) {
+    hitAreas[active].setAttribute('tabindex', '-1');
+    active = index;
+    hitAreas[index].setAttribute('tabindex', '0');
+    hitAreas[index].focus({ preventScroll: true });
+    if (draw && !rounding) values[index] = values[index] < 0 ? 0 : -1;
+    render();
+  }
+
+  const lines = [];
+  for (let x = 0; x <= columns; x++) lines.push(`M${x*unit} 0v${rows*unit}`);
+  for (let y = 0; y <= rows; y++) lines.push(`M0 ${y*unit}h${columns*unit}`);
+  $('guides').setAttribute('d', lines.join(''));
+  for (let index = 0; index < values.length; index++) {
+    const cell = document.createElementNS(svgNS, 'rect');
+    const x = index % columns, y = Math.floor(index / columns);
+    cell.setAttribute('x', x * unit);
+    cell.setAttribute('y', y * unit);
+    cell.setAttribute('width', unit);
+    cell.setAttribute('height', unit);
+    cell.setAttribute('tabindex', index === 0 ? '0' : '-1');
+    cell.setAttribute('role', 'button');
+    cell.setAttribute('aria-label', `Ячейка ${x+1}, ${y+1}`);
+    cell.classList.add('hit');
+    cell.addEventListener('click', () => choose(index, true));
+    cell.addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
+      if (step === undefined && !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      choose(step === undefined ? index : Math.min(Math.max(0, index + step), values.length - 1), step === undefined);
+    });
+    $('cells').append(cell);
+    hitAreas.push(cell);
+  }
+
+  function setMode(round) {
+    rounding = round;
+    $('draw').setAttribute('aria-pressed', String(!round));
+    $('round').setAttribute('aria-pressed', String(round));
+    $('corners').hidden = !round;
+    render();
+  }
+  $('draw').onclick = () => setMode(false);
+  $('round').onclick = () => setMode(true);
+  $('grid').onclick = () => {
+    const visible = $('grid').getAttribute('aria-pressed') === 'true';
+    $('grid').setAttribute('aria-pressed', String(!visible));
+    $('guides').style.display = visible ? 'none' : '';
+  };
+  $('sample').onclick = () => { sample(); render(); };
+  $('clear').onclick = () => { values.fill(-1); render(); };
+  $('corners').onclick = event => {
+    const button = event.target.closest('button[data-corner]');
+    if (!button || values[active] < 0) return;
+    values[active] ^= 1 << button.dataset.corner;
+    render();
+  };
+  sample();
+  render();
+</script>
+</body>
+</html>

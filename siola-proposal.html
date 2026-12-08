@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siola — Project Proposal</title>
+<style>
+  @font-face {
+    font-family: "Suisse Intl";
+    src: url("SuisseIntl-Book.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --muted: #555;
+    --line: #d9d9d9;
+    --surface: #f5f5f5;
+    --surface-hover: #ededed;
+    --break: #e9e9e9;
+    --identity-blue: #1d4ed8;
+    --web-blue: #2563eb;
+    --guidelines-blue: #93c5fd;
+    --optional-surface: #edf4ff;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-panel-narrow: 20px;
+    --space-xl: 24px;
+    --space-group: 32px;
+    --space-section: 48px;
+    --panel-inset: var(--space-group);
+    --panel-radius: 20px;
+    --square-radius: 4px;
+    --track-radius: 8px;
+    --text-label: 13px;
+    --text-timeline: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 1040px;
+    padding: var(--space-section) var(--space-group) 64px;
+    background: #fff;
+    color: var(--ink);
+    font: 400 14px/24px "Suisse Intl", Arial, sans-serif;
+  }
+  h1, h2, h3, strong, b { font-weight: 400; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: var(--space-xs); }
+  .hdr { margin-bottom: var(--space-group); }
+  .hdr h1 {
+    max-width: 17ch;
+    margin-bottom: var(--space-lg);
+    font-size: clamp(42px, 6.5vw, 75px);
+    line-height: .99;
+    letter-spacing: -.055em;
+  }
+  .hdr-sub { max-width: 66ch; }
+  .context, .scope-links, .scope, .optional, .touchpoints { margin-bottom: var(--space-section); }
+  .context h2, .touchpoints h2, .scope-links strong, .optional h2, .pricing-section h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+  }
+  .context h2, .touchpoints h2, .pricing-section h2 { margin-bottom: var(--space-lg); }
+  .context-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+  .context-grid h3 { margin-bottom: var(--space-sm); font-size: 16px; line-height: 24px; }
+  .scope-links, .pricing { display: grid; }
+  .scope-links { gap: var(--space-md); }
+  .pricing { gap: var(--space-lg); }
+  .scope-links { margin-bottom: var(--space-lg); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .context, .scope-links a, .scope, .ph, .pr, .touchpoints {
+    background: var(--surface);
+    border-radius: var(--panel-radius);
+    padding: var(--panel-inset);
+  }
+  .context, .scope-links a, .scope, .touchpoints { border-radius: var(--square-radius); }
+  .scope-links a {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+    padding-inline-end: calc(var(--panel-inset) + var(--space-group));
+    text-decoration: none;
+  }
+  .scope-links a:hover { background: var(--surface-hover); }
+  .site-scope { margin-bottom: var(--space-section); max-width: 66ch; }
+  .scope-links .sec-label { margin: 0; }
+  .scope-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); }
+  .scope-card-build { color: var(--muted); }
+  .scope-card-arrow {
+    position: absolute;
+    inset: var(--panel-inset) var(--panel-inset) auto auto;
+    display: grid;
+    place-items: center;
+    width: var(--space-group);
+    height: var(--space-group);
+    border: 1px solid var(--line);
+    border-radius: var(--square-radius);
+    background: #fff;
+  }
+  .scope-card-arrow svg { display: block; }
+  .sec-label, .ph-eyebrow, .ph-time, .gantt-note, .pr-desc { color: var(--muted); }
+  .sec-label, .ph-eyebrow, .gantt-month, .gantt-note, .timeline-key, .ph-time, .ph-heading, .touchpoint p, .pr-label, .pr-desc {
+    font-size: var(--text-label);
+    line-height: 20px;
+  }
+  .sec-label { margin-bottom: var(--space-sm); }
+  .scope-title { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; letter-spacing: -.05em; }
+  .scope-desc { margin: var(--space-md) 0 var(--space-xl); }
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+  .timeline-header h3 { font-size: 14px; }
+  .gantt-scroll { overflow-x: auto; padding-bottom: var(--space-xs); }
+  .gantt-board {
+    min-width: var(--calendar-width);
+    display: grid;
+    grid-template-columns: repeat(var(--calendar-weeks), minmax(0, 1fr));
+    grid-template-rows: 24px 32px repeat(3, 44px) minmax(120px, auto);
+    gap: var(--space-xs);
+  }
+  .gantt-month { grid-row: 1; }
+  .wk, .track-break, .tag { font-size: var(--text-timeline); line-height: 16px; }
+  .wk {
+    grid-row: 2;
+    grid-column: var(--week);
+    display: grid;
+    place-items: center;
+    padding-inline: var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--track-radius);
+    background: #fff;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .wk-off { background: var(--break); border-color: var(--line); border-style: dashed; }
+  .track, .track-break {
+    grid-row: 3 / -1;
+    grid-column: var(--week);
+    background: #fff;
+    border-radius: var(--track-radius);
+  }
+  .track-break {
+    display: grid;
+    place-items: center;
+    background: var(--break);
+    text-align: center;
+    padding: var(--space-xs);
+  }
+  .bar, .revision-note {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--ink);
+    border-radius: var(--square-radius);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .bar { background: var(--ink); color: #fff; }
+  .bar-identity { grid-row: 3; background: var(--identity-blue); border-color: var(--identity-blue); }
+  .bar-web { grid-row: 4; background: var(--web-blue); border-color: var(--web-blue); }
+  .bar-guidelines { grid-row: 5; background: var(--guidelines-blue); border-color: var(--guidelines-blue); color: var(--ink); }
+  .revision-note {
+    border: 1px solid var(--line);
+    border-radius: var(--square-radius);
+    background: repeating-linear-gradient(135deg, #fff 0 7px, var(--line) 7px 8px);
+  }
+  .revision-note {
+    position: relative;
+    color: var(--ink);
+  }
+  .milestones {
+    grid-column: var(--week);
+    grid-row: 6;
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    z-index: 1;
+  }
+  .milestone {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    column-gap: var(--space-sm);
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .milestone::before {
+    content: "";
+    box-sizing: border-box;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .milestone.async::before { background: #fff; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .milestone time, .milestone-date, .milestone-label { grid-column: 2; }
+  .milestone time, .milestone-date { white-space: nowrap; }
+  .review-window {
+    grid-column: var(--week);
+    grid-row: 5;
+    align-self: center;
+    margin-inline: var(--space-sm);
+    line-height: 14px;
+    z-index: 1;
+  }
+  .gantt-note { margin-top: var(--space-md); color: var(--muted); }
+  .timeline-key { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); color: var(--muted); }
+  .phases, .pricing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .phases {
+    display: grid;
+    gap: var(--space-lg);
+    border-top: 1px solid var(--line);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+  }
+  .phases .ph { background: none; border-radius: 0; padding: 0; }
+  .phases .ph + .ph { border-inline-start: 1px solid var(--line); padding-inline-start: var(--space-lg); }
+  .phases h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.035em; }
+  .ph { display: grid; align-content: start; gap: var(--space-md); }
+  .ph-eyebrow { margin-bottom: var(--space-xs); }
+  .ph-heading { margin-bottom: var(--space-sm); }
+  .ph ul { margin: 0; padding-inline-start: var(--space-lg); }
+  .ph li + li { margin-top: var(--space-sm); }
+  .optional { max-width: 480px; background: var(--optional-surface); border-radius: var(--square-radius); }
+  .dot { display: inline-block; width: 7px; height: 7px; border: 1px solid var(--ink); border-radius: 50%; margin-inline-end: var(--space-xs); vertical-align: 2px; }
+  .dot-call { background: var(--ink); }
+  .touchpoints > p { margin-bottom: var(--space-lg); color: var(--muted); }
+  .touchpoint {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px;
+    align-items: baseline;
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--line);
+  }
+  .touchpoint h3 { font-size: 14px; }
+  .touchpoint p { color: var(--muted); }
+  .touchpoint p { margin-top: var(--space-sm); }
+  .tag {
+    width: fit-content;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    white-space: nowrap;
+  }
+  .touch-format { justify-self: end; }
+  .pr { display: grid; align-content: start; gap: var(--space-lg); border-radius: var(--square-radius); }
+  .pr-label, .pr-desc { color: var(--muted); }
+  .pr-amt { font-size: 29px; letter-spacing: -.04em; }
+  @media (max-width: 720px) {
+    :root { --panel-inset: var(--space-panel-narrow); }
+    body { padding: var(--space-group) var(--space-xl) 64px; }
+    .context-grid, .phases, .pricing { grid-template-columns: 1fr; }
+    .pr { padding: var(--space-xl); }
+    .phases .ph + .ph { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: var(--space-lg); }
+  }
+  @media (max-width: 480px) {
+    :root { --panel-inset: var(--space-lg); }
+    body { padding-inline: var(--space-lg); }
+    .scope-links { grid-template-columns: 1fr; }
+    .pr { padding: var(--space-lg); }
+  }
+</style>
+</head>
+<body>
+<!-- Header -->
+<div class="hdr">
+  <h1>Siola — Project Proposal</h1>
+  <p class="hdr-sub">A flexible brand and web system for Siola, ready for the investor pitch. Three phases, two scope options, and room to grow with the product.</p>
+</div>
+
+<!-- Context -->
+<section class="context" aria-labelledby="context-title">
+  <h2 id="context-title">What I understood from our call</h2>
+  <div class="context-grid">
+    <div>
+      <h3>The product</h3>
+      <p>Siola connects construction companies, their suppliers and financing partners in Saudi Arabia. Its first product, the Contractor Early Payment Program (CEPP), lets suppliers request early payment and gives funders visibility into project progress.</p>
+    </div>
+    <div>
+      <h3>Brand direction</h3>
+      <p>Simple, bold and equally at home in Arabic and English. The brand needs room to grow beyond construction. Saudi references include Stitch and Sarj, alongside the Hijazi architectural inspiration you mentioned.</p>
+    </div>
+    <div>
+      <h3>Where things stand</h3>
+      <p>Four main contractors have signed, and we have a dashboard to show on the site. The investor pitch is planned for January or February 2027.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="scope-links" aria-label="Scope options">
+  <a href="#compact">
+    <span class="sec-label">Scope A</span>
+    <strong>Streamlined development</strong>
+    <span class="scope-card-build">Claude Code-assisted build</span>
+    <span class="scope-card-meta"><span>~€4,000</span><span class="tag">~6 calendar weeks</span></span>
+    <span class="scope-card-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3.5v9m-3.5-3.5L8 12.5l3.5-3.5"/>
+      </svg>
+    </span>
+  </a>
+  <a href="#full">
+    <span class="sec-label">Scope B</span>
+    <strong>Custom development</strong>
+    <span class="scope-card-build">More time for custom implementation</span>
+    <span class="scope-card-meta"><span>€6,000</span><span class="tag">~7 calendar weeks</span></span>
+    <span class="scope-card-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3.5v9m-3.5-3.5L8 12.5l3.5-3.5"/>
+      </svg>
+    </span>
+  </a>
+</nav>
+<p class="site-scope">Both options deliver a live, responsive website in Arabic and English. During research, we’ll choose 1–3 page types: a single landing page or separate Home, Product and About pages.</p>
+
+<!-- Scope A: Streamlined development -->
+<section class="scope" id="compact" aria-labelledby="compact-title">
+  <div class="sec-label">Scope A</div>
+  <h2 class="scope-title" id="compact-title">Streamlined development</h2>
+  <p class="scope-desc">A shorter path to launch with a Claude Code-assisted build.</p>
+
+  <div class="timeline-header">
+    <h3>Timeline</h3>
+    <div class="timeline-key">
+      <span><span class="dot dot-call" aria-hidden="true"></span>Call</span>
+      <span><span class="dot" aria-hidden="true"></span>Async review</span>
+    </div>
+  </div>
+  <div class="gantt-scroll" tabindex="0" role="region" aria-label="Streamlined development timeline">
+    <div class="gantt-board" style="--calendar-weeks:6; --calendar-width:624px;">
+      <div class="gantt-month" style="grid-column:1/5;">December 2026</div>
+      <div class="gantt-month" style="grid-column:6/-1;">January 2027</div>
+      <div class="wk" style="--week:1;">1–5 Dec</div>
+      <div class="wk" style="--week:2;">8–12 Dec</div>
+      <div class="wk" style="--week:3;">15–19 Dec</div>
+      <div class="wk" style="--week:4;">22–26 Dec</div>
+      <div class="wk wk-off" style="--week:5;">29 Dec–2 Jan</div>
+      <div class="wk" style="--week:6;">5–9 Jan</div>
+      <span class="track" style="--week:1;" aria-hidden="true"></span>
+      <span class="track" style="--week:2;" aria-hidden="true"></span>
+      <span class="track" style="--week:3;" aria-hidden="true"></span>
+      <span class="track" style="--week:4;" aria-hidden="true"></span>
+      <div class="track-break" style="--week:5;">New Year break</div>
+      <span class="track" style="--week:6;" aria-hidden="true"></span>
+      <div class="bar bar-identity" style="grid-column:1/3;">Phase 1 · Identity design</div>
+      <span class="revision-note" style="grid-column:3; grid-row:3;"><span class="visually-hidden">Possible </span>Identity revisions</span>
+      <div class="bar bar-web" style="grid-column:3/4;">Phase 2 · Web design</div>
+      <div class="milestone async review-window" style="--week:3;">
+        <span class="milestone-date"><time datetime="2026-12-17">17</time>–<time datetime="2026-12-19">19 Dec</time></span>
+        <span class="milestone-label">Copy &amp; UI feedback<span class="visually-hidden"> (async)</span></span>
+      </div>
+      <div class="bar bar-web" style="grid-column:4/5;">Phase 2 · Build</div>
+      <span class="revision-note" style="grid-column:6; grid-row:4;"><span class="visually-hidden">Possible </span>Site revisions</span>
+      <div class="bar bar-guidelines" style="grid-column:6/7;">Phase 3 · Guidelines</div>
+      <div class="milestones" style="--week:1;">
+        <div class="milestone">
+          <time datetime="2026-12-03">Thu, 3 Dec</time>
+          <span class="milestone-label">Moodboard review<span class="visually-hidden"> (call)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:2;">
+        <div class="milestone">
+          <time datetime="2026-12-10">Thu, 10 Dec</time>
+          <span class="milestone-label">Concept presentation<span class="visually-hidden"> (call)</span></span>
+        </div>
+        <div class="milestone async">
+          <time datetime="2026-12-12">Sat, 12 Dec</time>
+          <span class="milestone-label">Identity alignment<span class="visually-hidden"> (async)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:3;">
+        <div class="milestone async">
+          <time datetime="2026-12-17">Thu, 17 Dec</time>
+          <span class="milestone-label">Web design review<span class="visually-hidden"> (async)</span></span>
+        </div>
+        <div class="milestone async">
+          <time datetime="2026-12-19">Sat, 19 Dec</time>
+          <span class="milestone-label">Web design sign-off<span class="visually-hidden"> (async)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:4;">
+        <div class="milestone async">
+          <time datetime="2026-12-26">Sat, 26 Dec</time>
+          <span class="milestone-label">Final walkthrough<span class="visually-hidden"> (async)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:6;">
+        <div class="milestone">
+          <time datetime="2027-01-09">Sat, 9 Jan</time>
+          <span class="milestone-label">Guideline review<span class="visually-hidden"> (call)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="gantt-note">Dates are provisional. Hatched labels mark possible revisions. If extra work is needed, it may move the milestones that follow.</p>
+  <div class="phases">
+
+    <div class="ph">
+      <div>
+        <div class="ph-eyebrow">Phase 1</div>
+        <h3>Identity</h3>
+      </div>
+      <div class="ph-time">2 weeks</div>
+      <div>
+        <ul>
+          <li>Market and Saudi references. Choose from 2–3 moodboards.</li>
+          <li>2–3 concepts covering logo, Arabic and English type, colour and graphics.</li>
+          <li>See each concept on the homepage with the real dashboard, then refine one direction.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph-heading">Deliverables</div>
+        <ul>
+          <li>Final logo (B/W + color)</li>
+          <li>Typography system + color palette</li>
+          <li>Product UI direction</li>
+          <li>Hero + key sections in final style</li>
+          <li>9 social post designs and 3 format adaptations</li>
+          <li>10-slide investor pitch deck template</li>
+          <li>2 email signature design options</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ph">
+      <div>
+        <div class="ph-eyebrow">Phase 2</div>
+        <h3>Web design + build</h3>
+      </div>
+      <div class="ph-time">1-2 weeks — Claude Code</div>
+      <div>
+        <ul>
+          <li>Arabic and English layout, copy and paths for each audience</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph-heading">Deliverables</div>
+        <ul>
+          <li>Website design in Figma and a live site</li>
+          <li>Responsive: desktop, tablet, mobile</li>
+          <li>Product sections with dashboard</li>
+          <li>A walkthrough of how CEPP works. We’ll agree on the format and placement during research. Options include a video or an interactive diagram, either on the homepage or on a dedicated Product page.</li>
+          <li>Request access / contact flow</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ph">
+      <div>
+        <div class="ph-eyebrow">Phase 3</div>
+        <h3>Guidelines</h3>
+      </div>
+      <div class="ph-time">0.5-1 week</div>
+      <div>
+        <ul>
+          <li>After the site launches, turn the approved identity into a PDF guide.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph-heading">Deliverables</div>
+        <ul>
+          <li>Logo usage (clear space, min size, do's/don'ts)</li>
+          <li>Typography scale + color system</li>
+          <li>Examples of how to use the marketing templates</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Scope B: Custom development -->
+<section class="scope" id="full" aria-labelledby="full-title">
+  <div class="sec-label">Scope B</div>
+  <h2 class="scope-title" id="full-title">Custom development</h2>
+  <p class="scope-desc">Two weeks of development for a more tailored implementation.</p>
+
+  <div class="timeline-header">
+    <h3>Timeline</h3>
+    <div class="timeline-key">
+      <span><span class="dot dot-call" aria-hidden="true"></span>Call</span>
+      <span><span class="dot" aria-hidden="true"></span>Async review</span>
+    </div>
+  </div>
+  <div class="gantt-scroll" tabindex="0" role="region" aria-label="Custom development timeline">
+    <div class="gantt-board" style="--calendar-weeks:7; --calendar-width:728px;">
+      <div class="gantt-month" style="grid-column:1/5;">December 2026</div>
+      <div class="gantt-month" style="grid-column:6/-1;">January 2027</div>
+      <div class="wk" style="--week:1;">1–5 Dec</div>
+      <div class="wk" style="--week:2;">8–12 Dec</div>
+      <div class="wk" style="--week:3;">15–19 Dec</div>
+      <div class="wk" style="--week:4;">22–26 Dec</div>
+      <div class="wk wk-off" style="--week:5;">29 Dec–2 Jan</div>
+      <div class="wk" style="--week:6;">5–9 Jan</div>
+      <div class="wk" style="--week:7;">12–16 Jan</div>
+      <span class="track" style="--week:1;" aria-hidden="true"></span>
+      <span class="track" style="--week:2;" aria-hidden="true"></span>
+      <span class="track" style="--week:3;" aria-hidden="true"></span>
+      <span class="track" style="--week:4;" aria-hidden="true"></span>
+      <div class="track-break" style="--week:5;">New Year break</div>
+      <span class="track" style="--week:6;" aria-hidden="true"></span>
+      <span class="track" style="--week:7;" aria-hidden="true"></span>
+      <div class="bar bar-identity" style="grid-column:1/3;">Phase 1 · Identity design</div>
+      <span class="revision-note" style="grid-column:3; grid-row:3;"><span class="visually-hidden">Possible </span>Identity revisions</span>
+      <div class="bar bar-web" style="grid-column:3/4;">Phase 2 · Web design</div>
+      <div class="milestone async review-window" style="--week:3;">
+        <span class="milestone-date"><time datetime="2026-12-17">17</time>–<time datetime="2026-12-19">19 Dec</time></span>
+        <span class="milestone-label">Copy &amp; UI feedback<span class="visually-hidden"> (async)</span></span>
+      </div>
+      <div class="bar bar-web" style="grid-column:4/5;">Phase 2 · Build*</div>
+      <div class="bar bar-web" style="grid-column:6/7;">Phase 2 · Build*</div>
+      <span class="revision-note" style="grid-column:7; grid-row:4;"><span class="visually-hidden">Possible </span>Build revisions</span>
+      <div class="bar bar-guidelines" style="grid-column:7/8;">Phase 3 · Guidelines</div>
+      <div class="milestones" style="--week:1;">
+        <div class="milestone">
+          <time datetime="2026-12-03">Thu, 3 Dec</time>
+          <span class="milestone-label">Moodboard review<span class="visually-hidden"> (call)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:2;">
+        <div class="milestone">
+          <time datetime="2026-12-10">Thu, 10 Dec</time>
+          <span class="milestone-label">Concept presentation<span class="visually-hidden"> (call)</span></span>
+        </div>
+        <div class="milestone async">
+          <time datetime="2026-12-12">Sat, 12 Dec</time>
+          <span class="milestone-label">Identity alignment<span class="visually-hidden"> (async)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:3;">
+        <div class="milestone async">
+          <time datetime="2026-12-17">Thu, 17 Dec</time>
+          <span class="milestone-label">Web design review<span class="visually-hidden"> (async)</span></span>
+        </div>
+        <div class="milestone async">
+          <time datetime="2026-12-19">Sat, 19 Dec</time>
+          <span class="milestone-label">Web design sign-off<span class="visually-hidden"> (async)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:6;">
+        <div class="milestone async">
+          <time datetime="2027-01-09">Sat, 9 Jan</time>
+          <span class="milestone-label">Final walkthrough<span class="visually-hidden"> (async)</span></span>
+        </div>
+      </div>
+      <div class="milestones" style="--week:7;">
+        <div class="milestone">
+          <time datetime="2027-01-16">Sat, 16 Jan</time>
+          <span class="milestone-label">Guideline review<span class="visually-hidden"> (call)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="gantt-note">Dates are provisional. Hatched labels mark possible revisions. If extra work is needed, it may move the milestones that follow. *Two weeks of custom development are included. Pricing may change if you choose Webflow or use your own developer.</p>
+  <div class="phases">
+
+    <div class="ph">
+      <div>
+        <div class="ph-eyebrow">Phase 1</div>
+        <h3>Identity</h3>
+      </div>
+      <div class="ph-time">2 weeks</div>
+      <div>
+        <ul>
+          <li>Market and Saudi references. Choose from 2–3 moodboards.</li>
+          <li>2–3 concepts covering logo, Arabic and English type, colour and graphics.</li>
+          <li>See each concept on the homepage with the real dashboard, then refine one direction.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph-heading">Deliverables</div>
+        <ul>
+          <li>Final logo (B/W + color)</li>
+          <li>Typography system + color palette</li>
+          <li>Product UI direction</li>
+          <li>Hero + key sections in final style</li>
+          <li>9 social post designs and 3 format adaptations</li>
+          <li>10-slide investor pitch deck template</li>
+          <li>2 email signature design options</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ph">
+      <div>
+        <div class="ph-eyebrow">Phase 2</div>
+        <h3>Web design + build</h3>
+      </div>
+      <div class="ph-time">Design: 1 week / Build: 2 weeks — custom code</div>
+      <div>
+        <ul>
+          <li>Arabic and English layout, copy and paths for each audience</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph-heading">Deliverables</div>
+        <ul>
+          <li>Website design in Figma and a live site</li>
+          <li>Responsive: desktop, tablet, mobile</li>
+          <li>Product sections with dashboard</li>
+          <li>A walkthrough of how CEPP works. We’ll agree on the format and placement during research. Options include a video or an interactive diagram, either on the homepage or on a dedicated Product page.</li>
+          <li>Request access / contact flow</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ph">
+      <div>
+        <div class="ph-eyebrow">Phase 3</div>
+        <h3>Guidelines</h3>
+      </div>
+      <div class="ph-time">0.5-1 week</div>
+      <div>
+        <ul>
+          <li>After the site launches, turn the approved identity into a PDF guide.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ph-heading">Deliverables</div>
+        <ul>
+          <li>Logo usage (clear space, min size, do's/don'ts)</li>
+          <li>Typography scale + color system</li>
+          <li>Examples of how to use the marketing templates</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Additional: UX/UI -->
+<div class="sec-label">Additional</div>
+<div class="ph optional">
+  <div>
+    <div class="ph-eyebrow">Optional add-on</div>
+    <h2>UX/UI</h2>
+  </div>
+  <div class="ph-time">€1,000 per working week</div>
+
+  <div>
+    <div class="ph-heading">Research track</div>
+    <ul>
+      <li>User interviews and audience analysis</li>
+      <li>Customer Journey Maps</li>
+      <li>UX audit of the existing dashboard</li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="ph-heading">Visual track</div>
+    <ul>
+      <li>Component system: buttons, cards, inputs, tables, states</li>
+      <li>Interaction patterns and documentation</li>
+      <li>Design tokens for developers</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- Communication -->
+<section class="touchpoints" aria-labelledby="touchpoints-title">
+  <h2 id="touchpoints-title">Touchpoints</h2>
+  <p>Figma stays open for feedback throughout the project. We’ll use email for updates.</p>
+
+  <div class="touchpoint">
+    <div>
+      <h3>Moodboard review</h3>
+      <p>Thu, 3 Dec · Choose a visual direction.</p>
+    </div>
+    <span class="tag touch-format">Call</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Identity concept presentation</h3>
+      <p>Thu, 10 Dec · Review the logo, type and colour on key website sections.</p>
+    </div>
+    <span class="tag touch-format">Call</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Identity alignment and revisions</h3>
+      <p>Sat, 12 Dec · Review the identity updates, agree on the chosen direction and incorporate feedback before web design.</p>
+    </div>
+    <span class="tag touch-format">Async</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Web design review</h3>
+      <p>Thu, 17 Dec · Review the layout and dashboard views.</p>
+    </div>
+    <span class="tag touch-format">Async</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Copy &amp; UI feedback</h3>
+      <p>17–19 Dec · Share feedback on the website copy and interface in Figma. We’ll make the agreed edits before development.</p>
+    </div>
+    <span class="tag touch-format">Async</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Web design sign-off</h3>
+      <p>Sat, 19 Dec · Confirm the updated copy and UI before development.</p>
+    </div>
+    <span class="tag touch-format">Async</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Build check-ins</h3>
+      <p>During development · Follow progress and leave feedback in Figma.</p>
+    </div>
+    <span class="tag touch-format">Async</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Final walkthrough</h3>
+      <p>Sat, 26 Dec for Scope A or Sat, 9 Jan for Scope B · Review the finished site before launch.</p>
+    </div>
+    <span class="tag touch-format">Async</span>
+  </div>
+  <div class="touchpoint">
+    <div>
+      <h3>Guideline review</h3>
+      <p>Sat, 9 Jan for Scope A or Sat, 16 Jan for Scope B · Walk through the brand guidelines after launch.</p>
+    </div>
+    <span class="tag touch-format">Call</span>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing-section" aria-labelledby="pricing-title">
+  <h2 id="pricing-title">Pricing</h2>
+  <div class="pricing">
+    <div class="pr">
+      <div class="pr-label">Identity</div>
+      <div class="pr-amt">&euro;3,000</div>
+      <div class="pr-desc">Logo, type, colors, visual language. The foundation everything else builds on.</div>
+    </div>
+    <div class="pr">
+      <div class="pr-label">Working week</div>
+      <div class="pr-amt">&euro;1,000</div>
+      <div class="pr-desc">Web design, build, guidelines, revisions, UX/UI — any full working week.</div>
+    </div>
+    <div class="pr">
+      <div class="pr-label">Payment</div>
+      <div class="pr-amt">50/50</div>
+      <div class="pr-desc">50% upfront at project start, 50% on final delivery.</div>
+      <div class="pr-desc">Payment will be arranged with <a href="https://mellow.io/">Mellow.io</a>.</div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

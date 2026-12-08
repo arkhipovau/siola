@@ -1,0 +1,429 @@
+<title>Siola Brand Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Clean, professional brief — the client fills this in */
+  :root {
+    --bg: #FFFFFF;
+    --bg-alt: #F7F7F6;
+    --fg: #18181B;
+    --fg-soft: #6B6B6F;
+    --fg-hint: #A1A1A6;
+    --accent: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --border: #E4E4E7;
+    --border-focus: #93C5FD;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #18181B;
+      --bg-alt: #1F1F23;
+      --fg: #FAFAFA;
+      --fg-soft: #A1A1A6;
+      --fg-hint: #6B6B6F;
+      --accent: #60A5FA;
+      --accent-soft: #1E293B;
+      --border: #2D2D31;
+      --border-focus: #3B82F6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #18181B;
+    --bg-alt: #1F1F23;
+    --fg: #FAFAFA;
+    --fg-soft: #A1A1A6;
+    --fg-hint: #6B6B6F;
+    --accent: #60A5FA;
+    --accent-soft: #1E293B;
+    --border: #2D2D31;
+    --border-focus: #3B82F6;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .header {
+    margin-bottom: 48px;
+  }
+  .header-label {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .header-intro {
+    color: var(--fg-soft);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  .section {
+    margin-bottom: 40px;
+  }
+  .section-num {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg-hint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .section-desc {
+    color: var(--fg-soft);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .question {
+    margin-bottom: 20px;
+  }
+  .q-label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .q-hint {
+    color: var(--fg-hint);
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-hint);
+    font-size: 13px;
+  }
+  .footer strong {
+    color: var(--fg-soft);
+  }
+</style>
+
+<div class="header">
+  <div class="header-label">Julie A. / Brand & Web</div>
+  <h1>Project Brief</h1>
+  <p class="header-intro">This brief helps me understand your project before I start working. Answer freely, in your own words. The more honest and detailed, the better the result. If a question doesn't apply, skip it.</p>
+</div>
+
+<div class="section">
+  <div class="section-num">01</div>
+  <h2>About the project</h2>
+  <p class="section-desc">Basic facts about the company and the work ahead.</p>
+
+  <div class="question">
+    <p class="q-label">Project name and website</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Social media accounts</p>
+    <p class="q-hint">Instagram, X, LinkedIn, or others you actively use.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Geography</p>
+    <p class="q-hint">Where do you operate now? Where are you expanding?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What services or products do you offer?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Team</p>
+    <p class="q-hint">How many people, what roles? Who makes design and brand decisions?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Stage</p>
+    <p class="q-hint">Pre-launch, beta, live? Do you have active users or clients already?</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">02</div>
+  <h2>Product</h2>
+  <p class="section-desc">What you build, who it's for, and why it matters.</p>
+
+  <div class="question">
+    <p class="q-label">Tell me about your product: its strengths, weaknesses, past, and future</p>
+    <p class="q-hint">What makes it unique?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">When does a client realize they need you?</p>
+    <p class="q-hint">What moment triggers the search? What "job" are they hiring your product to do?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What problem do you solve?</p>
+    <p class="q-hint">Set aside all the standard answers about your advantages. What is the real, underlying need?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">How do you acquire clients right now?</p>
+    <p class="q-hint">For each side of the platform, if applicable.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">03</div>
+  <h2>Story & positioning</h2>
+  <p class="section-desc">Why this project exists and where it stands.</p>
+
+  <div class="question">
+    <p class="q-label">Why did you start this project? What drives you?</p>
+    <p class="q-hint">How it began, how you got to where you are now.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Your positioning</p>
+    <p class="q-hint">What is the philosophy, mission, or big idea? If there isn't a clear one yet, describe your personal mission in any words: why you do this, what matters most.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What is the key message in your communication right now?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What benefit does your client get from working with you? Why would they choose you over others?</p>
+    <p class="q-hint">What reasons do they have to trust you?</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">04</div>
+  <h2>Audience</h2>
+  <p class="section-desc">Who you serve and how they think.</p>
+
+  <div class="question">
+    <p class="q-label">Who is your primary audience?</p>
+    <p class="q-hint">If you serve multiple audiences (contractors, suppliers, financing partners), describe each. Which one matters most to the brand?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What are their habits and priorities?</p>
+    <p class="q-hint">How they make decisions, what they value, how they evaluate trust.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What is the deciding factor when they choose a provider?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What other brands do they respect or use regularly?</p>
+    <p class="q-hint">From any industry.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">05</div>
+  <h2>Competitors</h2>
+  <p class="section-desc">The landscape and your place in it.</p>
+
+  <div class="question">
+    <p class="q-label">Tell me about your niche: the rules of the game and what makes it specific</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Who are your main competitors?</p>
+    <p class="q-hint">Direct and indirect. Where do your potential clients go today to solve the same problem?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Whose position in the market would you like to hold?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Why isn't your audience doing what you want them to do yet?</p>
+    <p class="q-hint">Think about non-obvious barriers and indirect competitors too.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">06</div>
+  <h2>Brand & identity</h2>
+  <p class="section-desc">How you want to be perceived.</p>
+
+  <div class="question">
+    <p class="q-label">What tone of voice best represents the brand?</p>
+    <p class="q-hint">Institutional trust, startup energy, technical authority, or something else? What relationship model fits: advisor and client, partner and partner, builder and builder?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Shariah compliance in the brand — how visible should it be?</p>
+    <p class="q-hint">A core filter for the audience, a trust signal, or simply a fact?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Arabic and English — which language is primary?</p>
+    <p class="q-hint">Do you need a fully bilingual brand, or is one language the lead?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What touchpoints does your audience have with the brand?</p>
+    <p class="q-hint">Website, app, email, social, in-person meetings, events, decks, etc.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What would your client lose if they stopped using your product?</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">07</div>
+  <h2>Website</h2>
+  <p class="section-desc">What the site needs to do and who it's for.</p>
+
+  <div class="question">
+    <p class="q-label">Homepage Concept 02</p>
+    <p class="q-hint">Keep the three audience cards focused on what each party gets from CEPP. In How it works, follow one invoice through four short product previews: contractor approval, the supplier’s offer, the licensed partner’s review, and payment tracking. Use the <a href="https://superpower.com/">Superpower walkthrough</a> as a reference for pairing each action with a focused UI preview. After the payment comparison, carry over the current homepage’s safeguards in three concise cards: licensed Shariah-compliant financing, verified parties and a shared audit trail.</p>
+  </div>
+
+  <div class="question">
+    <p class="q-label">What is the website's primary job?</p>
+    <p class="q-hint">Explain the product? Generate leads? Onboard users? Build trust with financing partners?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Who are the main visitors and what should they do?</p>
+    <p class="q-hint">For each audience: what action should the site lead them to?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What pages do you need?</p>
+    <p class="q-hint">Home, About, Services, Contact, FAQ are on the current site. What else? Blog, Careers, Partner portal, Case studies?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Does the site need to connect to anything?</p>
+    <p class="q-hint">CRM, analytics, login/dashboard, payment systems, Arabic RTL support, etc.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Content: what do you have ready and what needs to be written?</p>
+    <p class="q-hint">Copy, images, case studies, partner logos, team photos, legal texts.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What's working on the current site and what's not?</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">08</div>
+  <h2>Visual direction</h2>
+  <p class="section-desc">How the brand should look and feel.</p>
+
+  <div class="question">
+    <p class="q-label">Describe the future brand in associations</p>
+    <p class="q-hint">Use different kinds of words: nouns, adjectives, verbs. What does it feel like? What material, sound, color, speed?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What emotions should the audience feel on first contact with the brand?</p>
+    <p class="q-hint">When someone opens the website, what's the first thing they should feel?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What themes or styles do you want reflected in the design?</p>
+    <p class="q-hint">Minimalism, tech, premium, local character, the founder's story, etc.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Brands you consider exemplary — and why</p>
+    <p class="q-hint">From any industry. Share links or names.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Anti-references — examples you consider unsuccessful, and why</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Do's & don'ts</p>
+    <p class="q-hint">What graphic elements, design approaches, or communication styles do you definitely want or definitely don't want?</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">09</div>
+  <h2>Strategy & goals</h2>
+  <p class="section-desc">What success looks like after this project.</p>
+
+  <div class="question">
+    <p class="q-label">What do you want to achieve with the new brand and website?</p>
+    <p class="q-hint">Compare the situation now with what it should look like after. What changes?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">What actions do you expect from your audience as a result?</p>
+    <p class="q-hint">More sign-ups, higher trust from financing partners, media recognition, something else?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Your ambitions and growth plans</p>
+    <p class="q-hint">New products, new markets, fundraising — anything that shapes how the brand should scale.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Is there a brand champion?</p>
+    <p class="q-hint">A project you look up to, the closest to you in aesthetics or business model.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Existing brand assets</p>
+    <p class="q-hint">Logo, fonts, colors, guidelines, templates — what do you have? Or are we starting from zero?</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-num">10</div>
+  <h2>Practical</h2>
+  <p class="section-desc">Timeline, deliverables, and how we'll work together.</p>
+
+  <div class="question">
+    <p class="q-label">Timeline</p>
+    <p class="q-hint">When do you need the result? Is it tied to a specific event (launch, pitch, partnership)?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Deliverables</p>
+    <p class="q-hint">Logo + website? Full identity system? Brand guidelines? Pitch deck? Marketing materials?</p>
+  </div>
+  <div class="question">
+    <p class="q-label">Budget range</p>
+    <p class="q-hint">Even a rough range helps me scope the work correctly.</p>
+  </div>
+  <div class="question">
+    <p class="q-label">How do you prefer to communicate?</p>
+    <p class="q-hint">Figma comments, video calls, email, messaging?</p>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Julie A.</strong> &middot; Brand & Web Design<br>
+  Please return this brief filled in before we start. If anything is unclear, ask — there are no wrong answers.
+</div>

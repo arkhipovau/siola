@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.11 · Перемычка</title>
+  <rect x="8" y="8" width="32" height="4" />
+  <rect x="8" y="36" width="32" height="4" />
+  <polygon points="8,12 12,12 12,20 16,24 12,28 12,36 8,36" />
+  <g transform="rotate(180 24 24)">
+    <polygon points="8,12 12,12 12,20 16,24 12,28 12,36 8,36" />
+  </g>
+</svg>

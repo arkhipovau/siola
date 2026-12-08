@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siola — Social Cards</title>
+<style>
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./SuisseIntl-Book.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./SuisseIntl-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./SuisseIntl-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl Light";
+  src: url("./SuisseIntl-Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Suisse Intl", "Inter", system-ui, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 40px;
+  justify-content: center;
+}
+
+.card {
+  width: 540px;
+  height: 540px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* ── Card 1: Big stat + crane photo ── */
+.card-1 {
+  background: #242424;
+  color: #fff;
+}
+.card-1 .photo {
+  position: absolute;
+  inset: 0;
+  background: url('./assets/contractors-crane.webp') center/cover;
+  opacity: 0.45;
+}
+.card-1 .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, rgba(180,120,40,0.55) 0%, rgba(30,30,28,0.85) 100%);
+}
+.card-1 .content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-1 .stat {
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  font-size: 128px;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.card-1 .stat span {
+  font-size: 56px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  vertical-align: baseline;
+}
+.card-1 .label {
+  font-size: 17px;
+  line-height: 1.35;
+  color: rgba(255,255,255,0.72);
+  max-width: 300px;
+  font-weight: 400;
+}
+.card-1 .dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.card-1 .dots .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+}
+.card-1 .dots .dot.active { background: #fff; }
+.card-1 .source {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  position: absolute;
+  bottom: 20px;
+  right: 48px;
+}
+
+/* ── Card 2: Dot grid + KAFD photo ── */
+.card-2 {
+  background: #1a1a1a;
+  color: #fff;
+}
+.card-2 .photo {
+  position: absolute;
+  inset: 0;
+  background: url('./assets/kafd-station-dusk.webp') center/cover;
+  opacity: 0.5;
+}
+.card-2 .content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.card-2 .stat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.card-2 .stat {
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  font-size: 96px;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+.card-2 .stat-label {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.7);
+  max-width: 160px;
+  padding-top: 14px;
+}
+.card-2 .grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 6px;
+  padding: 8px 0;
+}
+.card-2 .grid .circle {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+}
+.card-2 .grid .circle.dim {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ── Card 3: Typography with inline UI ── */
+.card-3 {
+  background: #fafafa;
+  color: #1a1a1a;
+}
+.card-3 .content {
+  padding: 48px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.card-3 .headline {
+  font-family: "Suisse Intl", sans-serif;
+  font-weight: 600;
+  font-size: 54px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.card-3 .headline .inline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #242424;
+  color: #fff;
+  border-radius: 8px;
+  padding: 4px 14px 5px;
+  font-size: 22px;
+  font-weight: 500;
+  vertical-align: middle;
+  position: relative;
+  top: -4px;
+  letter-spacing: -0.01em;
+}
+.card-3 .headline .inline-chip .chip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #333;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.card-3 .headline .inline-photo {
+  display: inline-block;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.card-3 .headline .inline-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e8f9ec;
+  color: #1a7a35;
+  border-radius: 8px;
+  padding: 4px 14px 5px;
+  font-size: 22px;
+  font-weight: 500;
+  vertical-align: middle;
+  position: relative;
+  top: -4px;
+  letter-spacing: -0.01em;
+}
+.card-3 .cta {
+  margin-top: 32px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Card 4: Bar chart visualization ── */
+.card-4 {
+  background: #1a1a1a;
+  color: #fff;
+}
+.card-4 .bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: url('./assets/kafd-riyadh.webp') center/cover;
+  opacity: 0.18;
+  filter: saturate(0.3);
+}
+.card-4 .content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-4 .text-block {
+  max-width: 380px;
+}
+.card-4 .text-block h2 {
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: rgba(255,255,255,0.88);
+}
+.card-4 .text-block .sup {
+  font-size: 16px;
+  vertical-align: super;
+  color: rgba(255,255,255,0.4);
+}
+.card-4 .chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 220px;
+  padding-top: 20px;
+}
+.card-4 .chart .bar {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px 2px 0 0;
+  position: relative;
+}
+.card-4 .chart .bar.highlight {
+  background: #fff;
+}
+.card-4 .chart .bar.accent {
+  background: #d4a853;
+}
+.card-4 .chart-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 8px;
+}
+.card-4 .dots-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.card-4 .dots-row .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+}
+.card-4 .dots-row .dot.active { background: #fff; }
+</style>
+</head>
+<body>
+
+<!-- Card 1: Payment delay stat -->
+<div class="card card-1">
+  <div class="photo"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <div>
+      <div class="stat">72<span> days</span></div>
+    </div>
+    <div>
+      <div class="label">Average payment cycle in Saudi construction. Suppliers wait. Projects stall.</div>
+      <div style="margin-top: 24px;">
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="source">McKinsey, 2023</div>
+</div>
+
+<!-- Card 2: Vision 2030 stat with dot grid -->
+<div class="card card-2">
+  <div class="photo"></div>
+  <div class="content">
+    <div class="stat-row">
+      <div class="stat">1.3T</div>
+      <div class="stat-label">SAR in construction projects planned under Vision 2030.<span style="font-size:11px;vertical-align:super;color:rgba(255,255,255,0.4)">1</span></div>
+    </div>
+    <div class="grid" id="dotGrid"></div>
+  </div>
+</div>
+
+<!-- Card 3: Mixed typography -->
+<div class="card card-3">
+  <div class="content">
+    <div class="headline">
+      What
+      <img class="inline-photo" src="./assets/concept-01-desk.webp" alt="">
+      Happens When Your
+      <span class="inline-chip"><span class="chip-icon">📄</span> Invoice</span>
+      Waits
+      <span class="inline-amount">↗ 90 days</span>
+    </div>
+    <div class="cta">Swipe to find out →</div>
+  </div>
+</div>
+
+<!-- Card 4: Payment acceleration chart -->
+<div class="card card-4">
+  <div class="bg-gradient"></div>
+  <div class="content">
+    <div class="text-block">
+      <h2>Construction payment timelines are compressing for the first time in a&nbsp;decade.<span class="sup">2</span></h2>
+    </div>
+    <div>
+      <div class="chart" id="barChart"></div>
+      <div class="chart-label">
+        <span>2018</span>
+        <span>2024</span>
+      </div>
+      <div class="dots-row">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Card 2: Generate dot grid (70 dots, first 43 bright, rest dim = 43%)
+const grid = document.getElementById('dotGrid');
+for (let i = 0; i < 70; i++) {
+  const d = document.createElement('div');
+  d.className = 'circle' + (i >= 43 ? ' dim' : '');
+  grid.appendChild(d);
+}
+
+// Card 4: Generate bar chart showing declining then rising payment times
+const chart = document.getElementById('barChart');
+const heights = [
+  55, 58, 62, 68, 72, 75, 78, 82, 85, 88,
+  90, 92, 95, 97, 100, 98, 95, 90, 85, 78,
+  70, 62, 55, 48, 42
+];
+heights.forEach((h, i) => {
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  bar.style.height = h + '%';
+  if (i >= 20) bar.classList.add('accent');
+  else if (i >= 14 && i < 20) bar.classList.add('highlight');
+  chart.appendChild(bar);
+});
+</script>
+</body>
+</html>

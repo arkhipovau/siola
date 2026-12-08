@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.01 · Слитые пары</title>
+  <rect x="16" y="4" width="16" height="8" />
+  <g transform="rotate(90 24 24)">
+    <rect x="16" y="4" width="16" height="8" />
+  </g>
+  <g transform="rotate(180 24 24)">
+    <rect x="16" y="4" width="16" height="8" />
+  </g>
+  <g transform="rotate(270 24 24)">
+    <rect x="16" y="4" width="16" height="8" />
+  </g>
+  <polygon points="24,20 28,24 24,28 20,24" />
+</svg>

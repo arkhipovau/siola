@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 03.04 · Две дорожки</title>
+  <polygon points="4,8 20,8 28,16 44,16 44,20 24,20 16,12 4,12" />
+  <g transform="rotate(180 24 24)">
+    <polygon points="4,8 20,8 28,16 44,16 44,20 24,20 16,12 4,12" />
+  </g>
+</svg>

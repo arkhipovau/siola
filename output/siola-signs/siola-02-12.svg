@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.12 · Грани</title>
+  <path d="M8 16 24 8 40 24 24 32Z M16 16 24 12 32 24 24 28Z" fill-rule="evenodd" />
+  <polygon points="8,24 24,40 40,32 40,36 24,44 8,28" />
+</svg>

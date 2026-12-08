@@ -1,0 +1,466 @@
+/* Button rounding — moderate corners instead of pill shape */
+.btn {
+  border-radius: var(--c02-button-radius) !important;
+}
+
+/* Heading sizes — 10-20% smaller */
+.font-title.text-\[26px\] {
+  font-size: 22px !important;
+}
+.font-title.text-\[24px\] {
+  font-size: 20px !important;
+}
+/* Concept 02 blue palette */
+:root {
+  --color-ink: #11152b !important;
+  --color-graphite: #465371 !important;
+  --color-fog: #74819a !important;
+  --color-line: #d3e2ef !important;
+  --color-mist: #edf6fc !important;
+  --color-paper: #fff !important;
+  --color-siola-blue: #020099 !important;
+  --color-deep-blue: #020099 !important;
+  --color-teal: #595959 !important;
+  --color-sea: #11152b !important;
+  --color-sky: #daeeFB !important;
+  --color-night: #11152b !important;
+  --color-white: #fff !important;
+}
+
+header > .container-site > a:first-child svg g[fill] { fill: #fff !important; opacity: 1; }
+
+/* The full logo stays white over the dark hero and menu island. */
+header > .container-site > a:first-child svg g[fill] {
+  fill: #fff !important;
+  opacity: 1 !important;
+}
+header > .container-site > a:first-child span.font-title {
+  color: #fff !important;
+}
+
+/* ── Reference UI: filled cards, soft shadow, no borders ── */
+:root {
+  --c02-card-fill: rgb(255 255 255 / .82);
+  --c02-card-shadow: 0 8px 28px rgba(17, 21, 43, 0.075);
+  --c02-card-radius: 10px;
+  --c02-glass-blur: blur(16px) saturate(140%);
+}
+
+/* Match the corners of content cards and their inset previews. */
+[aria-labelledby="bento-title"] :is(article, article > .backdrop-blur-md, article > .bg-white),
+[aria-labelledby="safe-title"] :is(ul.mt-14.grid > li, .on-dark.overflow-clip),
+main .faq details {
+  border-radius: var(--c02-card-radius);
+}
+
+main .faq summary {
+  border-radius: inherit;
+}
+
+/* Product preview on the photographic cover. */
+[aria-labelledby="hero-title"] > .container-site:first-child {
+  --cover-gutter: clamp(18px, 2.3vw, 44px);
+  min-height: max(620px, 93svh);
+  justify-content: flex-end;
+  padding: clamp(120px, 23svh, 190px) var(--cover-gutter) clamp(22px, 3.2vw, 48px);
+  background-image:
+    linear-gradient(180deg, rgb(18 19 17 / .42), transparent 25%, transparent 49%, rgb(18 19 17 / .62) 100%),
+    url("../assets/kafd-station-dusk.webp");
+  background-position: center, center 44%;
+}
+#hero-title {
+  max-width: 100%;
+  font-size: clamp(38px, 8vw, 116px);
+  line-height: .96;
+}
+#hero-title .line-mask {
+  display: block;
+  padding-block-end: .08em;
+}
+.c02-preview {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: min(100%, 455px);
+  margin-block-start: 24px;
+  padding: clamp(18px, 2.2vw, 26px);
+  padding-block-end: 82px;
+  border-radius: var(--c02-card-radius);
+  background: rgb(255 255 255 / .94);
+  color: var(--color-ink);
+  text-decoration: none;
+  box-shadow: var(--c02-card-shadow);
+  backdrop-filter: var(--c02-glass-blur);
+}
+.c02-preview:hover { background: var(--color-paper); }
+.c02-preview:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.c02-preview__label {
+  color: #595959;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.c02-preview__title {
+  max-inline-size: 24ch;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.18;
+}
+.c02-preview__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.c02-preview__status > span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #e8effb;
+  color: #020099;
+}
+.c02-preview__status > span + span {
+  background: rgb(17 21 43 / .06);
+  color: var(--color-ink);
+}
+.c02-preview__arrow {
+  position: absolute;
+  inset-inline-end: 20px;
+  inset-block-end: 20px;
+}
+:dir(rtl) .c02-preview__arrow { scale: -1 1; }
+
+@media (min-width: 860px) {
+  [aria-labelledby="hero-title"] > .container-site:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: end;
+    gap: 24px clamp(24px, 5vw, 72px);
+    min-height: 1440px;
+  }
+  [aria-labelledby="hero-title"] > .container-site:first-child > h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [aria-labelledby="hero-title"] > .container-site:first-child > div {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
+  }
+  .c02-preview {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+.c02-hero-intro {
+  display: grid;
+  justify-items: end;
+  padding: clamp(34px, 7vw, 108px) var(--editorial-gutter);
+  background: linear-gradient(165deg, #efede8, #d7d3cc);
+}
+.c02-hero-intro p {
+  max-inline-size: min(100%, 47ch);
+  color: #34312d;
+  font-size: clamp(17px, 1.95vw, 27px);
+  line-height: 1.35;
+}
+
+.hero-audience {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: clamp(24px, 5vw, 64px) var(--editorial-gutter);
+  background: #f3f4f6;
+}
+.hero-audience__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px 12px;
+  align-items: start;
+  padding: 12px 12px 16px;
+  border-radius: var(--c02-card-radius);
+  background: var(--c02-card-fill);
+  box-shadow: var(--c02-card-shadow);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.hero-audience__card > img {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 2.35;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.hero-audience__label {
+  grid-column: 1 / -1;
+  margin: 8px 6px 0;
+  font-size: clamp(18px, 1.85vw, 25px);
+  line-height: 1.12;
+}
+.hero-audience__desc {
+  grid-column: 1 / -1;
+  margin-inline: 6px;
+  color: var(--color-graphite);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hero-audience__card > .arrow {
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgb(17 21 43 / .06);
+}
+.hero-audience__card:hover .arrow { background: #e1e9fa; }
+.hero-audience__card:focus-visible { outline: 2px solid #020099; outline-offset: 3px; }
+:dir(rtl) .hero-audience__card > .arrow { scale: -1 1; }
+@media (max-width: 700px) {
+  .hero-audience { grid-template-columns: 1fr; }
+}
+
+/* One at a time, with the full content kept inside each disclosure. */
+.c02-benefits {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin-block-start: clamp(24px, 4vw, 48px);
+  padding: clamp(14px, 3vw, 34px);
+  border-radius: var(--c02-card-radius);
+  background: linear-gradient(145deg, #edf0f5, #f8f9fb);
+}
+.c02-benefits summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 8px;
+  padding-inline: 16px 9px;
+  border-radius: 999px;
+  background: #595d67;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.c02-benefits summary::-webkit-details-marker { display: none; }
+.c02-benefits summary:hover { background: #414652; }
+.c02-benefits details[open] > summary { background: #283976; }
+.c02-benefits summary:focus-visible { outline: 2px solid #020099; outline-offset: 3px; }
+.c02-benefits__icon {
+  display: grid;
+  flex: 0 0 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .2);
+}
+.c02-benefits__icon::before { content: "+"; }
+.c02-benefits details[open] .c02-benefits__icon::before { content: "−"; }
+.c02-benefits__panel {
+  min-height: 0;
+  margin-block: 8px 4px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--c02-card-shadow);
+}
+.c02-benefits__panel.on-dark {
+  background-image: linear-gradient(rgb(15 19 33 / .74), rgb(15 19 33 / .57)), var(--benefit-texture);
+}
+.c02-benefits details:nth-of-type(1) { --benefit-texture: url("../assets/concept-02-gradient-green.webp"); }
+.c02-benefits details:nth-of-type(2) { --benefit-texture: url("../assets/concept-02-gradient-graphite.webp"); }
+.c02-benefits details:nth-of-type(3) { --benefit-texture: url("../assets/concept-02-gradient-blue.webp"); }
+.c02-benefits details:nth-of-type(4) .c02-benefits__panel {
+  background-image: url("../assets/concept-02-gradient-gold.webp");
+}
+.c02-benefits__panel:has(.backdrop-blur-md) { min-height: 365px; }
+.c02-benefits__panel li { gap: 8px; }
+@media (min-width: 860px) {
+  .c02-benefits {
+    --c02-benefits-gutter: clamp(14px, 3vw, 34px);
+    min-height: 486px;
+    grid-template-columns: minmax(0, 36%);
+  }
+  .c02-benefits .c02-benefits__panel {
+    position: absolute;
+    inset: var(--c02-benefits-gutter);
+    inset-inline-start: 41%;
+    margin-block: 0;
+  }
+}
+
+/* Blue headline accents are neutral grey across the concept. */
+main .text-teal { color: #595959 !important; }
+#hero-title .text-teal { color: inherit !important; }
+
+/* Bring the explanatory lead copy closer to the smaller reference scale. */
+main p.type-lead { font-size: 14px !important; line-height: 1.5 !important; }
+
+/* Remove borders globally from card-like containers (not buttons, not table cells) */
+:where(main) :is(article, aside, div, section, li, figure, details).border:not(.btn):not(a) {
+  border-color: transparent !important;
+}
+
+/* Small badge/pill circles — remove border too */
+:where(main) span.border.rounded-full:not(.btn) {
+  border-color: transparent !important;
+}
+
+/* Safeguard section cards */
+[aria-labelledby="safe-title"] .border.border-line.bg-white {
+  background: var(--c02-card-fill) !important;
+  box-shadow: var(--c02-card-shadow) !important;
+  -webkit-backdrop-filter: var(--c02-glass-blur);
+  backdrop-filter: var(--c02-glass-blur);
+}
+
+/* FAQ accordion */
+main .faq details {
+  border-color: transparent !important;
+  background: var(--c02-card-fill) !important;
+  box-shadow: var(--c02-card-shadow) !important;
+  -webkit-backdrop-filter: var(--c02-glass-blur);
+  backdrop-filter: var(--c02-glass-blur);
+}
+main .faq details[open] {
+  background: #e8ecf1 !important;
+}
+
+/* Bento/highlights — items on dark bg: soften borders */
+[aria-labelledby="bento-title"] li.border {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Inner badges and small rounded-full elements on light bg */
+:where(main) .rounded-full.border.border-line.bg-mist {
+  background: rgb(241 243 246 / .78) !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: var(--c02-glass-blur);
+  backdrop-filter: var(--c02-glass-blur);
+}
+
+/* Light buttons use a quiet fill and shadow without an outline. */
+:where(main) a.btn.border:not(.bg-ink):not(.bg-siola-blue) {
+  border-color: transparent !important;
+  background: rgb(255 255 255 / .84) !important;
+  box-shadow: 0 4px 16px rgba(17, 21, 43, 0.07) !important;
+  -webkit-backdrop-filter: var(--c02-glass-blur);
+  backdrop-filter: var(--c02-glass-blur);
+}
+
+/* Soft palette textures behind the four safeguard interface tiles. */
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-child(1) > .grid.place-items-center {
+  background-image: linear-gradient(rgb(255 255 255 / .08), rgb(255 255 255 / .08)), url("../assets/concept-02-safeguard-1.webp?v=2");
+}
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-child(2) > .grid.place-items-center {
+  background-image: linear-gradient(rgb(255 255 255 / .08), rgb(255 255 255 / .08)), url("../assets/concept-02-safeguard-2.webp?v=2");
+}
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-child(3) > .grid.place-items-center {
+  background-image: linear-gradient(rgb(255 255 255 / .08), rgb(255 255 255 / .08)), url("../assets/concept-02-safeguard-3.webp?v=2");
+}
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-child(4) > .grid.place-items-center {
+  background-image: linear-gradient(rgb(255 255 255 / .08), rgb(255 255 255 / .08)), url("../assets/concept-02-safeguard-4.webp?v=2");
+}
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li > .grid.place-items-center {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: var(--c02-card-radius) !important;
+}
+
+/* Keep the selected step and its illustration together in the layout. */
+.cepp-workflow {
+  display: grid;
+  align-items: start;
+  gap: clamp(14px, 2.4vw, 28px);
+  margin-block-start: clamp(24px, 4vw, 48px);
+}
+.cepp-workflow__steps {
+  display: grid;
+  gap: 6px;
+}
+.cepp-workflow__steps button {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: var(--c02-card-radius);
+  background: #edf0f5;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+}
+.cepp-workflow__steps button:hover { background: #e1e9fa; }
+.cepp-workflow__steps button[aria-selected="true"] { background: #283976; color: #fff; }
+.cepp-workflow__steps button:focus-visible,
+.cepp-workflow__panels > li:focus-visible { outline: 2px solid #020099; outline-offset: 3px; }
+.cepp-workflow__number { opacity: .8; font-variant-numeric: tabular-nums; }
+.cepp-workflow .cepp-workflow__panels {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.cepp-workflow__panels > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: var(--c02-card-radius);
+  background: var(--c02-card-fill);
+  box-shadow: var(--c02-card-shadow);
+}
+.cepp-workflow__panels > li[hidden] { display: none; }
+.cepp-workflow__panels > li > :is(h3, p, .c02-workflow-preview) { margin: 0; }
+.cepp-workflow__panels > li > h3 { grid-row: 2; }
+.cepp-workflow__panels > li > .c02-workflow-preview { grid-row: 4; }
+.c02-workflow-preview {
+  padding: clamp(10px, 2.2vw, 24px);
+  border-radius: var(--c02-card-radius);
+  background: #edf6fc var(--step-texture, url("../assets/concept-02-gradient-light.webp")) center / cover no-repeat;
+}
+[aria-labelledby="how-title"] .c02-workflow-card {
+  background: var(--c02-card-fill);
+  border-radius: var(--c02-card-radius);
+  box-shadow: var(--c02-card-shadow);
+}
+.c02-workflow-card > [aria-hidden="true"].grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.c02-workflow-card > [aria-hidden="true"].grid > span { padding-inline: 5px; }
+[aria-labelledby="how-title"] li:nth-child(2) {
+  --step-texture: url("../assets/concept-02-gradient-blue.webp");
+}
+[aria-labelledby="how-title"] li:nth-child(3) {
+  --step-texture: url("../assets/concept-02-gradient-green.webp");
+}
+@media (min-width: 660px) {
+  .cepp-workflow { grid-template-columns: minmax(165px, .7fr) minmax(0, 1.6fr); }
+}
+
+/* Give the Shariah flow arrows a clear glass badge over the textured tile. */
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-child(2) > .grid.place-items-center > .grid.justify-items-center > span:nth-child(2),
+main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-child(2) > .grid.place-items-center > .grid.justify-items-center > span:nth-child(4) {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / .9);
+  color: #020099 !important;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(17, 21, 43, .14);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+}

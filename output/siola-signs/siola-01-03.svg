@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 01.03 · Координаты</title>
+  <polygon points="8,8 20,8 20,12 12,12 12,20 8,20" />
+  <g transform="rotate(90 24 24)">
+    <polygon points="8,8 20,8 20,12 12,12 12,20 8,20" />
+  </g>
+  <g transform="rotate(180 24 24)">
+    <polygon points="8,8 20,8 20,12 12,12 12,20 8,20" />
+  </g>
+  <g transform="rotate(270 24 24)">
+    <polygon points="8,8 20,8 20,12 12,12 12,20 8,20" />
+  </g>
+  <polygon points="24,20 28,24 24,28 20,24" />
+</svg>

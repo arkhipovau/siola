@@ -1,0 +1,581 @@
+<title>Palet Tiles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+
+  :root {
+    --bg: #1a1714;
+    --fg: #e8e4de;
+    --fg-dim: #8a8580;
+    --surface: #252220;
+    --surface-hover: #2f2c29;
+    --border: #3a3634;
+    --accent: #c8bfb0;
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f0ece6;
+      --fg: #1a1714;
+      --fg-dim: #7a756e;
+      --surface: #e2ddd5;
+      --surface-hover: #d8d2c9;
+      --border: #ccc6bc;
+      --accent: #5a5347;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f0ece6;
+    --fg: #1a1714;
+    --fg-dim: #7a756e;
+    --surface: #e2ddd5;
+    --surface-hover: #d8d2c9;
+    --border: #ccc6bc;
+    --accent: #5a5347;
+  }
+
+  * { margin: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px;
+    min-height: 100dvh;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  h1 { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    appearance: none;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .btn:hover { background: var(--surface-hover); }
+  .btn.active {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  .sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+
+  .grid { display: grid; gap: 10px; }
+
+  .tile-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .tile-wrap canvas { width: 100%; height: 100%; display: block; }
+
+  .tile-wrap .dl-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .tile-wrap:hover .dl-btn { opacity: 1; }
+  .dl-btn:focus { opacity: 1; }
+  .dl-btn svg { width: 16px; height: 16px; }
+  .dl-label { font-size: 11px; color: #fff; margin-right: 2px; }
+
+  .palette-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .swatch-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+    padding: 0; appearance: none; background: none;
+  }
+  .swatch-btn:hover { transform: scale(1.15); }
+  .swatch-btn.active { border-color: var(--fg); }
+  .swatch-inner { width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }
+
+  .bottom-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .slider-group { display: flex; align-items: center; gap: 6px; }
+  .slider-group label { font-size: 12px; color: var(--fg-dim); white-space: nowrap; }
+  input[type="range"] { width: 90px; accent-color: var(--accent); }
+
+  .hint { font-size: 12px; color: var(--fg-dim); margin-left: auto; }
+
+  @media (max-width: 480px) {
+    .hint { display: none; }
+    input[type="range"] { width: 64px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Palet Tiles</h1>
+    <div class="controls">
+      <button class="btn" data-cols="2">2</button>
+      <button class="btn active" data-cols="3">3</button>
+      <button class="btn" data-cols="4">4</button>
+      <button class="btn" data-cols="5">5</button>
+      <button class="btn" data-cols="6">6</button>
+      <span class="sep"></span>
+      <button class="btn active" data-fx="stripes">Stripes</button>
+      <button class="btn" data-fx="ombre">Ombre</button>
+      <button class="btn" data-fx="blobs">Blobs</button>
+      <span class="sep"></span>
+      <button class="btn" id="addBtn">+</button>
+      <button class="btn" id="shuffleBtn">Shuffle</button>
+    </div>
+  </header>
+
+  <div class="palette-bar" id="paletteBar"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="bottom-bar">
+    <div class="slider-group">
+      <label>Grain</label>
+      <input type="range" id="grainSlider" min="0" max="100" value="35">
+    </div>
+    <div class="slider-group">
+      <label>Bleed</label>
+      <input type="range" id="bleedSlider" min="5" max="60" value="30">
+    </div>
+    <div class="slider-group">
+      <label>Warp</label>
+      <input type="range" id="warpSlider" min="0" max="80" value="40">
+    </div>
+    <span class="hint">Click tile to regenerate</span>
+  </div>
+</div>
+
+<script>
+var F2 = 0.5*(Math.sqrt(3)-1), G2 = (3-Math.sqrt(3))/6;
+var grad3 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+var perm = new Uint8Array(512), permMod8 = new Uint8Array(512);
+
+function seedNoise(seed) {
+  var p = new Uint8Array(256);
+  for (var i=0;i<256;i++) p[i]=i;
+  for (var i=255;i>0;i--) { seed=(seed*16807)%2147483647; var j=seed%(i+1); var t=p[i];p[i]=p[j];p[j]=t; }
+  for (var i=0;i<512;i++) { perm[i]=p[i&255]; permMod8[i]=perm[i]%8; }
+}
+
+function simplex2(x,y) {
+  var s=(x+y)*F2, i=Math.floor(x+s), j=Math.floor(y+s), t=(i+j)*G2;
+  var x0=x-(i-t), y0=y-(j-t);
+  var i1=x0>y0?1:0, j1=x0>y0?0:1;
+  var x1=x0-i1+G2, y1=y0-j1+G2, x2=x0-1+2*G2, y2=y0-1+2*G2;
+  var ii=i&255, jj=j&255, n0=0, n1=0, n2=0;
+  var t0=0.5-x0*x0-y0*y0;
+  if(t0>0){t0*=t0;var g=grad3[permMod8[ii+perm[jj]]];n0=t0*t0*(g[0]*x0+g[1]*y0);}
+  var t1=0.5-x1*x1-y1*y1;
+  if(t1>0){t1*=t1;var g=grad3[permMod8[ii+i1+perm[jj+j1]]];n1=t1*t1*(g[0]*x1+g[1]*y1);}
+  var t2=0.5-x2*x2-y2*y2;
+  if(t2>0){t2*=t2;var g=grad3[permMod8[ii+1+perm[jj+1]]];n2=t2*t2*(g[0]*x2+g[1]*y2);}
+  return 70*(n0+n1+n2);
+}
+
+function fbm(x,y,oct,lac,gain) {
+  var s=0,a=1,f=1,m=0;
+  for(var i=0;i<oct;i++){s+=a*simplex2(x*f,y*f);m+=a;a*=gain;f*=lac;}
+  return s/m;
+}
+
+function hexToRgb(h){var v=parseInt(h.slice(1),16);return[(v>>16)&255,(v>>8)&255,v&255];}
+function lerpC(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+
+var palettes = [
+  { name:'Olive',    colors:['#2a3518','#4a5a2a','#6a6a30','#8a7a3a','#b09850','#c8b870','#ddd0a0'] },
+  { name:'Umber',    colors:['#1a0e08','#3a2418','#5a3a28','#7a5838','#a07850','#c0a070','#d8c098'] },
+  { name:'Espresso', colors:['#100a04','#2a1a10','#4a3020','#6a4a38','#908060','#b8a888','#d8d0b8'] },
+  { name:'Sand',     colors:['#a08858','#b89868','#c8a878','#d0b890','#dcc8a0','#e8d8c0','#f0e8d8'] },
+  { name:'Forest',   colors:['#041008','#0a2010','#1a4020','#286030','#2a7028','#3a9040','#50a850'] },
+  { name:'Coral',    colors:['#903828','#a84838','#c06050','#d87868','#e09888','#e8b8a8','#f0d0c8'] },
+  { name:'Siola',    colors:['#04202a','#083848','#0a6b78','#10909a','#19c9e0','#70d8e8','#c0f0f8'] },
+  { name:'Slate',    colors:['#101820','#1a2a38','#2a3a48','#3a4a5a','#4a5a6a','#5a6a7a','#7a8a98'] },
+  { name:'Rose',     colors:['#603028','#884840','#a06050','#c08070','#d8a090','#e8c0b0','#f0d8d0'] },
+  { name:'Ink',      colors:['#060610','#0e0e20','#1a1a30','#282840','#363658','#484870','#585888'] },
+  { name:'Ice',      colors:['#3D70D6','#6A9DE0','#97CBEC','#B7C3F4','#D7BBFC','#DDEFFC','#F6FAFF'] },
+  { name:'Jade',     colors:['#246C53','#489174','#6BB795','#86CAAB','#A0DCC2','#DFF4EA','#F6FBF8'] },
+  { name:'Aqua',     colors:['#237991','#3B99AF','#52B9CD','#78CBDB','#9DDDE9','#DCF5FA','#F4FBFD'] },
+  { name:'Washi & Lemon', colors:['#ECE2D0','#E8E5DC','#E2E6EA','#F0EAC2','#FEF263','#F8F7D8','#F2F2F0'] },
+  { name:'Blue Tones', colors:['#F3F4F2','#DCE4E6','#B2C7CE','#8CAAB6','#58717E','#2C3D49','#070C12'] },
+  { name:'Nurebairo', colors:['#000B00','#151B25','#303644','#5B616D','#989B9E','#D1D1CC','#FBFAF5'] },
+  { name:'Celadon', colors:['#2B2B2B','#384141','#526766','#81928B','#BED2C3','#D2DED5','#E6EAE3'] },
+  { name:'Obsidian Chrome', colors:['#0A0A0A','#1B2A33','#354A58','#536878','#7D8D98','#B5BEC2','#E5E4E2'] },
+];
+
+var currentPalette=0, cols=3, tileCount=6, grainAmount=0.35, bleedWidth=0.30, warpAmount=0.40;
+var currentFx='stripes';
+var tileSeeds=[], RES=512, DL_RES=2048;
+
+function sampleOmbre(stops,t){
+  var n=stops.length,idx=t*(n-1),lo=Math.floor(idx),hi=Math.min(lo+1,n-1),fr=idx-lo;
+  var sf=fr*fr*(3-2*fr);return lerpC(stops[lo],stops[hi],sf);
+}
+
+// EFFECT 1: STRIPES - straight vertical bands, each with its own multi-stop ombre gradient
+function renderStripes(canvas, seed, palette) {
+  var ctx=canvas.getContext('2d',{willReadFrequently:true});
+  canvas.width=RES; canvas.height=RES;
+  seedNoise(seed);
+  var allC=palette.colors.map(hexToRgb);
+  var img=ctx.createImageData(RES,RES), d=img.data;
+  var rng=seed;
+  function rand(){rng=(rng*16807)%2147483647;return(rng-1)/2147483646;}
+
+  var ns=3+Math.floor(rand()*6);
+  var stripes=[];
+  for(var s=0;s<ns;s++){
+    var nSt=3+Math.floor(rand()*3);
+    var stops=[];
+    for(var k=0;k<nSt;k++) stops.push(allC[Math.floor(rand()*allC.length)]);
+    stripes.push({stops:stops,width:0.4+rand()*1.6});
+  }
+  var tw=0; for(var s=0;s<ns;s++) tw+=stripes[s].width;
+  var cum=[0]; for(var s=0;s<ns;s++) cum.push(cum[s]+stripes[s].width/tw);
+
+  var phX=rand()*1000, phY=rand()*1000;
+  var bz=bleedWidth*0.12;
+  var nf=512/RES;
+
+  for(var py=0;py<RES;py++){
+    var ny=py/RES;
+    for(var px=0;px<RES;px++){
+      var nx=px/RES;
+
+      var vy=ny;
+      if(warpAmount>0){
+        var wN=fbm((px+phX)*0.005*nf,(py+phY)*0.003*nf,3,2.0,0.5);
+        vy=Math.max(0,Math.min(1,ny+wN*warpAmount*0.25));
+      }
+
+      var rgb=null;
+      for(var s=0;s<ns;s++){
+        if(nx>=cum[s]&&nx<cum[s+1]){
+          var sc=sampleOmbre(stripes[s].stops,vy);
+          var dL=(nx-cum[s])/(bz+0.001), dR=(cum[s+1]-nx)/(bz+0.001);
+          if(dL<1&&s>0){var nc=sampleOmbre(stripes[s-1].stops,vy);var t=dL*dL*(3-2*dL);rgb=lerpC(nc,sc,t);}
+          else if(dR<1&&s<ns-1){var nc=sampleOmbre(stripes[s+1].stops,vy);var t=dR*dR*(3-2*dR);rgb=lerpC(nc,sc,t);}
+          else rgb=[sc[0],sc[1],sc[2]];
+          break;
+        }
+      }
+      if(!rgb){var last=sampleOmbre(stripes[ns-1].stops,vy);rgb=[last[0],last[1],last[2]];}
+
+      var vV=fbm((px+phX+500)*0.006*nf,(py+phY+500)*0.004*nf,2,2.0,0.4);
+      rgb[0]*=1+vV*0.08; rgb[1]*=1+vV*0.08; rgb[2]*=1+vV*0.08;
+
+      if(grainAmount>0){var gr=(rand()-0.5)*grainAmount*60;rgb[0]+=gr;rgb[1]+=gr;rgb[2]+=gr;}
+      var i=(py*RES+px)*4;
+      d[i]=Math.max(0,Math.min(255,rgb[0]|0));
+      d[i+1]=Math.max(0,Math.min(255,rgb[1]|0));
+      d[i+2]=Math.max(0,Math.min(255,rgb[2]|0));
+      d[i+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+
+// EFFECT 2: OMBRE - smooth vertical gradient with warp
+function renderOmbre(canvas, seed, palette) {
+  var ctx=canvas.getContext('2d',{willReadFrequently:true});
+  canvas.width=RES; canvas.height=RES;
+  seedNoise(seed);
+  var colors=palette.colors.map(hexToRgb);
+  var stops=colors.length;
+  var img=ctx.createImageData(RES,RES), d=img.data;
+  var rng=seed;
+  function rand(){rng=(rng*16807)%2147483647;return(rng-1)/2147483646;}
+
+  var baseAngle=(rand()-0.5)*0.3;
+  var phX=rand()*1000, phY=rand()*1000, cShift=(rand()-0.5)*0.08;
+  var sft=bleedWidth*0.001+0.005;
+
+  for(var py=0;py<RES;py++){
+    for(var px=0;px<RES;px++){
+      var nx=px/RES, ny=py/RES;
+      var ry=nx*Math.sin(baseAngle)+ny*Math.cos(baseAngle);
+      var wX=fbm((px+phX)*sft,(py+phY)*sft,4,2.0,0.5);
+      var wY=fbm((px+phX+500)*sft*0.7,(py+phY+500)*sft*0.7,3,1.8,0.55);
+      var t=ry+wX*warpAmount*0.4+wY*warpAmount*0.12+cShift;
+      var det=fbm((px+phX)*sft*3,(py+phY)*sft*3,3,2.2,0.4);
+      t+=det*0.06;
+      t=Math.max(0,Math.min(1,t));
+
+      var idx=t*(stops-1), lo=Math.floor(idx), hi=Math.min(lo+1,stops-1), fr=idx-lo;
+      var sf=fr*fr*(3-2*fr);
+      var rgb=lerpC(colors[lo],colors[hi],sf);
+
+      var lum=fbm((px+phX+300)*sft*2,(py+phY+300)*sft*2,2,2.0,0.4);
+      rgb[0]*=1+lum*0.08; rgb[1]*=1+lum*0.08; rgb[2]*=1+lum*0.08;
+
+      if(grainAmount>0){var gr=(rand()-0.5)*grainAmount*70;rgb[0]+=gr;rgb[1]+=gr;rgb[2]+=gr;}
+      var i=(py*RES+px)*4;
+      d[i]=Math.max(0,Math.min(255,rgb[0]|0));
+      d[i+1]=Math.max(0,Math.min(255,rgb[1]|0));
+      d[i+2]=Math.max(0,Math.min(255,rgb[2]|0));
+      d[i+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+
+// EFFECT 3: BLOBS - organic patches/blots (like bottom-middle green tile)
+function renderBlobs(canvas, seed, palette) {
+  var ctx=canvas.getContext('2d',{willReadFrequently:true});
+  canvas.width=RES; canvas.height=RES;
+  seedNoise(seed);
+  var allC=palette.colors.map(hexToRgb);
+  var img=ctx.createImageData(RES,RES), d=img.data;
+  var rng=seed;
+  function rand(){rng=(rng*16807)%2147483647;return(rng-1)/2147483646;}
+
+  var phX=rand()*1000, phY=rand()*1000;
+  var sc=bleedWidth*0.0008+0.004;
+
+  for(var py=0;py<RES;py++){
+    for(var px=0;px<RES;px++){
+      var n1=fbm((px+phX)*sc,(py+phY)*sc,5,2.0,0.5);
+      var n2=fbm((px+phX+200)*sc*1.5,(py+phY+200)*sc*1.5,4,2.2,0.45);
+      var n3=fbm((px+phX+400)*sc*0.6,(py+phY+400)*sc*0.6,3,1.8,0.6);
+
+      // Domain warping
+      var wx=(px+phX)*sc+n2*warpAmount*0.5;
+      var wy=(py+phY)*sc+n3*warpAmount*0.5;
+      var warped=fbm(wx,wy,4,2.0,0.5);
+
+      var t=(warped+1)*0.5;
+      t=Math.pow(t,0.5+bleedWidth*0.4);
+      t=Math.max(0,Math.min(1,t));
+
+      var idx=t*(allC.length-1), lo=Math.floor(idx), hi=Math.min(lo+1,allC.length-1), fr=idx-lo;
+      var sf=fr*fr*(3-2*fr);
+      var rgb=lerpC(allC[lo],allC[hi],sf);
+
+      var lum=fbm((px+phX+600)*sc*2,(py+phY+600)*sc*2,2,2.0,0.4);
+      rgb[0]*=1+lum*0.1; rgb[1]*=1+lum*0.1; rgb[2]*=1+lum*0.1;
+
+      if(grainAmount>0){var gr=(rand()-0.5)*grainAmount*60;rgb[0]+=gr;rgb[1]+=gr;rgb[2]+=gr;}
+      var i=(py*RES+px)*4;
+      d[i]=Math.max(0,Math.min(255,rgb[0]|0));
+      d[i+1]=Math.max(0,Math.min(255,rgb[1]|0));
+      d[i+2]=Math.max(0,Math.min(255,rgb[2]|0));
+      d[i+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+
+var renderers = { stripes: renderStripes, ombre: renderOmbre, blobs: renderBlobs };
+
+function renderTile(canvas, seed, palette) {
+  renderers[currentFx](canvas, seed, palette);
+}
+
+var _downloads = null;
+(async function() {
+  try {
+    if (window.claude && window.claude.use) {
+      _downloads = await claude.use("downloads");
+    }
+  } catch(e) {}
+})();
+
+function downloadCanvas(canvas, idx) {
+  var hiCanvas=document.createElement('canvas');
+  var origRES=RES; RES=DL_RES;
+  renderTile(hiCanvas,tileSeeds[idx],palettes[currentPalette]);
+  RES=origRES;
+  hiCanvas.toBlob(function(blob) {
+    if (!blob) return;
+    if (_downloads) {
+      _downloads.save({ filename: 'palet-tile-' + (idx+1) + '.png', data: blob }).catch(function(){});
+    } else {
+      try {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'palet-tile-' + (idx+1) + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 100);
+      } catch(e) {}
+    }
+  }, 'image/png');
+}
+
+var dlSvg = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10"/></svg>';
+
+function makeTile(i) {
+  var wrap = document.createElement('div');
+  wrap.className = 'tile-wrap';
+  var canvas = document.createElement('canvas');
+  wrap.appendChild(canvas);
+
+  var dlBtn = document.createElement('button');
+  dlBtn.className = 'dl-btn';
+  dlBtn.innerHTML = dlSvg;
+  dlBtn.title = 'Save PNG';
+  wrap.appendChild(dlBtn);
+
+  (function(ci, cv, db) {
+    cv.addEventListener('click', function() {
+      tileSeeds[ci] = Math.floor(Math.random()*999999)+1;
+      renderTile(cv, tileSeeds[ci], palettes[currentPalette]);
+    });
+    db.addEventListener('click', function(e) {
+      e.stopPropagation();
+      downloadCanvas(cv, ci);
+    });
+  })(i, canvas, dlBtn);
+
+  return { wrap: wrap, canvas: canvas };
+}
+
+function buildGrid() {
+  var grid = document.getElementById('grid');
+  grid.style.gridTemplateColumns = 'repeat('+cols+', 1fr)';
+  grid.innerHTML = '';
+  while (tileSeeds.length < tileCount) tileSeeds.push(Math.floor(Math.random()*999999)+1);
+  for (var i=0;i<tileCount;i++) {
+    var t = makeTile(i);
+    grid.appendChild(t.wrap);
+    renderTile(t.canvas, tileSeeds[i], palettes[currentPalette]);
+  }
+}
+
+function rerenderAll() {
+  var canvases = document.querySelectorAll('.tile-wrap canvas');
+  for (var i=0;i<canvases.length;i++) renderTile(canvases[i], tileSeeds[i], palettes[currentPalette]);
+}
+
+function buildPaletteBar() {
+  var bar = document.getElementById('paletteBar');
+  bar.innerHTML = '';
+  for (var i=0;i<palettes.length;i++) {
+    (function(idx) {
+      var p=palettes[idx], btn=document.createElement('button');
+      btn.className='swatch-btn'+(idx===currentPalette?' active':'');
+      btn.title=p.name;
+      var inner=document.createElement('div');
+      inner.className='swatch-inner';
+      var c=p.colors;
+      inner.style.background='linear-gradient(90deg,'+c[0]+','+c[2]+','+c[4]+','+c[6]+')';
+      btn.appendChild(inner);
+      btn.addEventListener('click',function(){
+        currentPalette=idx;
+        var all=document.querySelectorAll('.swatch-btn');
+        for(var j=0;j<all.length;j++) all[j].classList.remove('active');
+        btn.classList.add('active');
+        rerenderAll();
+      });
+      bar.appendChild(btn);
+    })(i);
+  }
+}
+
+// Column buttons
+var colBtns=document.querySelectorAll('[data-cols]');
+for(var i=0;i<colBtns.length;i++){
+  (function(btn){
+    btn.addEventListener('click',function(){
+      cols=parseInt(btn.dataset.cols);
+      for(var j=0;j<colBtns.length;j++) colBtns[j].classList.remove('active');
+      btn.classList.add('active');
+      document.getElementById('grid').style.gridTemplateColumns='repeat('+cols+', 1fr)';
+    });
+  })(colBtns[i]);
+}
+
+// Effect buttons
+var fxBtns=document.querySelectorAll('[data-fx]');
+for(var i=0;i<fxBtns.length;i++){
+  (function(btn){
+    btn.addEventListener('click',function(){
+      currentFx=btn.dataset.fx;
+      for(var j=0;j<fxBtns.length;j++) fxBtns[j].classList.remove('active');
+      btn.classList.add('active');
+      rerenderAll();
+    });
+  })(fxBtns[i]);
+}
+
+document.getElementById('addBtn').addEventListener('click',function(){
+  tileCount++;
+  tileSeeds.push(Math.floor(Math.random()*999999)+1);
+  var grid=document.getElementById('grid');
+  var t=makeTile(tileCount-1);
+  grid.appendChild(t.wrap);
+  renderTile(t.canvas,tileSeeds[tileCount-1],palettes[currentPalette]);
+});
+
+document.getElementById('shuffleBtn').addEventListener('click',function(){
+  for(var i=0;i<tileSeeds.length;i++) tileSeeds[i]=Math.floor(Math.random()*999999)+1;
+  rerenderAll();
+});
+
+document.getElementById('grainSlider').addEventListener('input',function(e){grainAmount=e.target.value/100;rerenderAll();});
+document.getElementById('bleedSlider').addEventListener('input',function(e){bleedWidth=e.target.value/100;rerenderAll();});
+document.getElementById('warpSlider').addEventListener('input',function(e){warpAmount=e.target.value/100;rerenderAll();});
+
+buildPaletteBar();
+buildGrid();
+</script>

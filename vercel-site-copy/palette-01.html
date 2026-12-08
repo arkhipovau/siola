@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Siola — Concept 01 Palette</title>
+<style>
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("./SuisseIntl-Book.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Intl Light";
+  src: url("./SuisseIntl-Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: "Suisse Intl Light", "Suisse Intl", sans-serif;
+  font-weight: 300;
+  background: #f8f8f8;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+}
+
+.strips {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.strip {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.strip-color {
+  position: absolute;
+  inset: 0;
+}
+
+.strip-info {
+  position: absolute;
+  bottom: 32px;
+  left: 20px;
+  z-index: 2;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.strip-name {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.strip-hex {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.strip.dark .strip-info { color: #fff; }
+.strip.light .strip-info { color: #242424; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="strips">
+
+    <div class="strip light" style="flex: 1.6;">
+      <div class="strip-color" style="background: #B7E1EF;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Sky</div>
+        <div class="strip-hex">#B7E1EF</div>
+      </div>
+    </div>
+
+    <div class="strip light" style="flex: 1.2;">
+      <div class="strip-color" style="background: #CFCFCF;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Silver</div>
+        <div class="strip-hex">#CFCFCF</div>
+      </div>
+    </div>
+
+    <div class="strip light" style="flex: 0.7; border-left: 1px solid #e8e8e8;">
+      <div class="strip-color" style="background: #FFFFFF;"></div>
+      <div class="strip-info">
+        <div class="strip-name">White</div>
+        <div class="strip-hex">#FFFFFF</div>
+      </div>
+    </div>
+
+    <div class="strip dark" style="flex: 1.5;">
+      <div class="strip-color" style="background: #242424;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Ink</div>
+        <div class="strip-hex">#242424</div>
+      </div>
+    </div>
+
+    <div class="strip dark" style="flex: 0.7;">
+      <div class="strip-color" style="background: #52A7CC;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Ocean</div>
+        <div class="strip-hex">#52A7CC</div>
+      </div>
+    </div>
+
+    <div class="strip dark" style="flex: 1.4;">
+      <div class="strip-color" style="background: #367052;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Forest</div>
+        <div class="strip-hex">#367052</div>
+      </div>
+    </div>
+
+    <div class="strip light" style="flex: 0.5;">
+      <div class="strip-color" style="background: #C79773;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Sand</div>
+        <div class="strip-hex">#C79773</div>
+      </div>
+    </div>
+
+    <div class="strip light" style="flex: 0.5;">
+      <div class="strip-color" style="background: #E7AD20;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Gold</div>
+        <div class="strip-hex">#E7AD20</div>
+      </div>
+    </div>
+
+    <div class="strip dark" style="flex: 1.0;">
+      <div class="strip-color" style="background: #DB823C;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Amber</div>
+        <div class="strip-hex">#DB823C</div>
+      </div>
+    </div>
+
+    <div class="strip dark" style="flex: 0.5;">
+      <div class="strip-color" style="background: #E15C46;"></div>
+      <div class="strip-info">
+        <div class="strip-name">Coral</div>
+        <div class="strip-hex">#E15C46</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

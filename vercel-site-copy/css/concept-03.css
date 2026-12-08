@@ -1,0 +1,101 @@
+/* Split the page into distinct surfaces and let fills separate the cards. */
+main > [aria-labelledby="audience-title"] { background-color: #e7f4fb !important; }
+main > [aria-labelledby="safe-title"] { background-color: #eff5fa !important; }
+main > [aria-labelledby="how-title"] { background-color: #14213d !important; }
+main > [aria-labelledby="faq-title"] { background-color: #fff !important; }
+
+main > [aria-labelledby="how-title"] > .container-site > div:first-child {
+  color: #fff;
+}
+main > [aria-labelledby="how-title"] .type-lead { color: #e1e9f4; }
+main > [aria-labelledby="how-title"] ol > li {
+  padding: clamp(16px, 2vw, 26px);
+  border-radius: var(--card-radius);
+  background: #fff;
+  color: var(--color-ink);
+}
+main > [aria-labelledby="how-title"] ol > li > div {
+  min-block-size: clamp(204px, 22vw, 268px);
+}
+
+main [aria-labelledby="audience-title"] article { background-color: #fff !important; }
+main [aria-labelledby="bento-title"] article:nth-child(odd) { background-color: #eef4fa !important; }
+main [aria-labelledby="bento-title"] article:nth-child(even) { background-color: #edf7fb !important; }
+main .border[class*="rounded-"],
+main .cepp-overview__record .card-in {
+  border: 0;
+}
+
+main :is(
+  .cepp-overview__record .card-in,
+  [aria-labelledby="audience-title"] article > div:first-child > .bg-white,
+  [aria-labelledby="how-title"] ol > li > div > .bg-white,
+  [aria-labelledby="bento-title"] article > .bg-white,
+  [aria-labelledby="safe-title"] ul > li > .bg-mist > .bg-white
+) {
+  box-shadow: 0 0 0 10px rgb(255 255 255 / .35), 0 12px 32px rgb(0 0 0 / .06);
+}
+
+footer[data-atmosphere] { scroll-margin-block-start: 0; }
+.footer-atmosphere-stage {
+  display: grid;
+  min-block-size: clamp(280px, 64svh, 650px);
+  margin-block-start: clamp(20px, 4vw, 56px);
+  place-items: center;
+  scroll-margin-block-start: 12svh;
+}
+.footer-atmosphere-stage .footer-atmosphere-controls {
+  justify-content: center;
+  gap: 2px 6px;
+  margin: 0;
+}
+.footer-atmosphere-stage .footer-atmosphere-controls button {
+  min-block-size: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #e4e9f4;
+  text-underline-offset: .3em;
+}
+.footer-atmosphere-stage .footer-atmosphere-controls button:is([aria-pressed="true"], :hover) {
+  background: transparent;
+  color: #fff;
+  text-decoration: underline;
+}
+.footer-atmosphere__scene[data-scene="blue"] {
+  --atmosphere-base: #0c1932;
+  --atmosphere-main: #274cbb;
+  --atmosphere-light: #78b9d1;
+  --atmosphere-depth: #252356;
+}
+.footer-atmosphere__scene[data-scene="dune"] {
+  --atmosphere-base: #241e19;
+  --atmosphere-main: #ad8158;
+  --atmosphere-light: #e5c4a0;
+  --atmosphere-depth: #493536;
+}
+.footer-atmosphere__scene[data-scene="palm"] {
+  --atmosphere-base: #0d2525;
+  --atmosphere-main: #32735e;
+  --atmosphere-light: #8caa75;
+  --atmosphere-depth: #143649;
+}
+.footer-atmosphere__scene[data-scene="rain"] {
+  --atmosphere-base: #111a2b;
+  --atmosphere-main: #516e9a;
+  --atmosphere-light: #a0becf;
+  --atmosphere-depth: #1a2c46;
+}
+.footer-atmosphere__scene::before {
+  background:
+    radial-gradient(ellipse at 63% 63%, var(--atmosphere-main), transparent 49%),
+    radial-gradient(ellipse at 25% 80%, var(--atmosphere-depth), transparent 50%);
+}
+.footer-atmosphere__scene::after {
+  background: radial-gradient(ellipse at 32% 40%, var(--atmosphere-light), transparent 46%);
+  opacity: .58;
+}
+.footer-atmosphere::after {
+  background: linear-gradient(180deg, rgb(9 12 23 / .66), rgb(9 12 23 / .23) 53%, rgb(9 12 23 / .55));
+}

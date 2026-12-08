@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 112" width="667" height="112" role="img" aria-labelledby="title">
+  <title id="title">SIOLA — wide wordmark</title>
+  <g fill="#111">
+    <path aria-label="S" d="M43 0H147V25H47C36 25 31 29 31 36C31 42 36 45 45 45H109C138 45 152 58 152 78C152 100 135 112 107 112H2V87H105C115 87 121 84 121 77C121 71 116 68 106 68H43C15 68 0 56 0 36C0 13 17 0 43 0Z"/>
+    <path aria-label="I" transform="translate(168)" d="M0 0H31V112H0Z"/>
+    <path aria-label="O" transform="translate(215)" fill-rule="evenodd" d="M42 0H118C146 0 160 14 160 41V71C160 98 146 112 118 112H42C14 112 0 98 0 71V41C0 14 14 0 42 0ZM49 26C35 26 30 31 30 44V68C30 81 35 86 49 86H111C125 86 130 81 130 68V44C130 31 125 26 111 26Z"/>
+    <path aria-label="L" transform="translate(391)" d="M0 0H31V75C31 83 35 86 43 86H113V112H34C11 112 0 101 0 80Z"/>
+    <path aria-label="A" transform="translate(512)" fill-rule="evenodd" d="M0 112L44 25C53 7 62 0 79 0H102C116 0 124 7 129 23L155 112H124L116 86H46L33 112ZM58 63H109L101 33C99 27 97 25 93 25H83C78 25 75 29 72 35Z"/>
+  </g>
+</svg>

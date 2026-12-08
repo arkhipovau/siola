@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 03.01 · Стыковка</title>
+  <polygon points="8,8 28,8 28,16 20,16 20,24 8,24" />
+  <g transform="rotate(180 24 24)">
+    <polygon points="8,8 28,8 28,16 20,16 20,24 8,24" />
+  </g>
+  <polygon points="24,20 28,24 24,28 20,24" fill="#161616" />
+</svg>

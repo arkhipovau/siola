@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.07 · Раскрытые углы</title>
+  <polygon points="8,20 20,8 32,8 32,12 20,12 12,20 12,32 8,32" />
+  <g transform="rotate(180 24 24)">
+    <polygon points="8,20 20,8 32,8 32,12 20,12 12,20 12,32 8,32" />
+  </g>
+  <polygon points="24,16 32,24 24,32 16,24" />
+</svg>

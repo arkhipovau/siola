@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.04 · Два слоя</title>
+  <path d="M8 8 32 8 32 32 8 32Z M12 12 28 12 28 28 12 28Z" fill-rule="evenodd" />
+  <path d="M16 16 40 16 40 40 16 40Z M20 20 36 20 36 36 20 36Z" fill-rule="evenodd" />
+  <polygon points="24,20 28,24 24,28 20,24" />
+</svg>

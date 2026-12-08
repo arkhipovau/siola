@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Siola — Existing homepage wireframe</title>
+<style>
+:root { color-scheme: light; --ink:#151515; --muted:#565656; --line:#ddd; --panel:#f3f3f3; }
+* { box-sizing:border-box; }
+body { max-width:1040px; margin:auto; padding:32px clamp(16px,4vw,36px) 56px; color:var(--ink); font:15px/1.55 system-ui,sans-serif; }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2,h3 { font-weight:500; line-height:1.16; }
+h1 { font-size:clamp(32px,5vw,52px); }
+h2 { font-size:clamp(23px,3vw,32px); }
+h3 { font-size:17px; }
+h1 + p,h2 + p,h3 + p { margin-top:8px; }
+p { max-width:72ch; }
+.document,.section { border-bottom:1px solid var(--line); margin-bottom:32px; padding-bottom:24px; }
+.document { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; }
+.document small,.label,.caption,figcaption { color:var(--muted); }
+.label { margin-bottom:12px; font-size:12px; }
+.grid { display:grid; grid-template-columns:repeat(var(--columns,2),minmax(0,1fr)); gap:10px; margin-top:14px; padding:0; list-style:none; }
+.card,.placeholder,.band { border:1px solid var(--line); border-radius:6px; }
+.card,.band { padding:14px; }
+.card,.band { overflow-wrap:anywhere; }
+.card > * + *,.band > * + *,.card > div > * + * { margin-top:8px; }
+.band { margin-top:12px; }
+.action { display:inline-block; margin:6px 6px 2px 0; padding:4px 9px; font-size:13px; }
+table { font-size:13px; }
+summary { cursor:pointer; font-weight:500; }
+details { padding:8px 10px; }
+details + details { margin-top:6px; }
+details > p { margin-top:8px; }
+.faq { margin-top:12px; }
+ul,ol { padding-inline-start:20px; }
+table { width:100%; margin-top:12px; border-collapse:collapse; }
+th,td { border-bottom:1px solid var(--line); padding:7px; text-align:start; vertical-align:top; }
+.table-wrap { overflow-x:auto; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:700px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:460px) { .grid { grid-template-columns:1fr; } }
+@media print { body { max-width:none; padding:0; } .card,.placeholder { break-inside:avoid; } }
+
+.footer-links { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; }
+.wf-nav .action { margin:0; }
+.placeholder { display:grid; place-content:center; gap:4px; margin-top:14px; min-height:88px; padding:16px; background:var(--panel); color:var(--muted); text-align:center; font-size:13px; }
+.wf-footer { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px 24px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:13px; }
+.wf-footer strong { color:var(--ink); }
+.footer-disclosure { flex-basis:100%; }
+
+  /* Shared controls for the three standalone wireframes. */
+  .doc-header, .document {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #d9d9d9;
+    font-size: 13px;
+  }
+  .wf-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: 0;
+    padding: 12px 16px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+  }
+  .wf-nav > :first-child {
+    color: #111;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .wf-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    color: #555;
+    font-size: 13px;
+  }
+  .wf-btn, .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 14px;
+    border: 1px solid #111;
+    border-radius: 999px;
+    background: transparent;
+    color: #111;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .wf-btn--fill {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+  }
+  .wf-btn--white {
+    border-color: #fff;
+    color: #fff;
+  }
+  .wf-btn--white-fill {
+    border-color: #fff;
+    background: #fff;
+    color: #111;
+  }
+  .faq-list, .faq { margin-top: 12px; }
+  .faq-list details, .faq details {
+    margin: 0;
+    padding: 0;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+  }
+  .faq-list details + details, .faq details + details { margin-top: 8px; }
+  .faq-list summary, .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq-list summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after, .faq summary::after {
+    content: "+";
+    flex: none;
+    color: #555;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .faq-list details[open] summary::after, .faq details[open] summary::after { content: "−"; }
+  .faq-list summary:focus-visible, .faq summary:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  .faq-a, .faq details > p {
+    max-width: none;
+    margin: 0;
+    padding: 0 16px 14px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .structure-title {
+    margin-bottom: 16px;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .structure-list {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 12px;
+    align-items: baseline;
+    color: #555;
+    font-size: 12px;
+  }
+  .structure-list .st { color: #111; }
+  .structure-list .sd { font-size: 11px; }
+</style></head><body>
+<header class="document"><strong>Siola — Existing homepage wireframe</strong><small>Client’s current version</small></header>
+<main><section class="section"><p class="label">01 / Nav</p><div class="wf-nav"><strong>Siola</strong><div class="wf-links"><span>Home</span><span>Services</span><span>Built for</span><span>Why Siola</span><span>About</span><span>Contact</span><span>Sign in</span></div><span class="action wf-btn--fill">Set up early payment</span></div></section><section class="section"><p class="label">02 / Hero</p><div><h1>Approved invoices, paid early.</h1><p>With the Contractor Early Payment Programme, suppliers and subcontractors get paid early on the invoices you approve. Your terms stay the same, and licensed partners provide the financing.</p><div><span class="action wf-btn--fill">Set up early payment</span><span class="action">I’m a supplier or subcontractor</span></div></div><div class="placeholder">CEPP dashboard preview</div></section><section class="section"><p class="label">03 / Built for</p><div><h2>Built for main contractors and their supply chain.</h2><p>The main contractor sets up the programme. Its approved suppliers and subcontractors get paid early. Nothing changes in how the contractor pays.</p></div><div class="grid" style="--columns:2"><article class="card"><div><h3>For main contractors</h3><p>Keep your payment terms. Keep your suppliers delivering.</p><div><ul><li><span></span><span>Suppliers and subcontractors paid early on invoices you approve</span></li><li><span></span><span>Your payment terms and cash flow stay the same</span></li><li><span></span><span>One approval per invoice, confirmed with Nafath</span></li></ul></div><div><span class="action wf-btn--fill">Set up early payment</span></div></div></article><article class="card"><div><h3>For suppliers and subcontractors</h3><p>Get paid early on invoices your main contractor has approved.</p><div><ul><li><span></span><span>Cash in days, not months</span></li><li><span></span><span>The partner’s terms in full before you accept</span></li><li><span></span><span>Your contractor’s approval does the work</span></li></ul></div><div><span class="action">Invite your contractor</span></div></div></article></div><div class="band"><p><span>Licensed financier?</span> <span>Run your early payment programme on verified, contractor-approved invoices.</span></p><span class="action">Partner with us</span></div></section><section class="section"><p class="label">04 / Product features</p><div><h2>Everything an early payment needs.</h2><p>Approval, verification and one shared record for every invoice in the programme. Licensed partners provide the financing.</p></div><div class="grid" style="--columns:2"><article class="card"><h3>Paid early, in days</h3><p>Once the main contractor approves an invoice, the supplier or subcontractor can request early payment from a licensed partner.</p></article><article class="card"><h3>Verified before anyone signs</h3><p>Every company is checked and every signatory confirmed before an invoice reaches a partner.</p></article><article class="card"><h3>One approval from the contractor</h3><p>The contractor approves the invoice once. Everyone works from that approval.</p></article><article class="card"><h3>Clear terms before you accept</h3><p>Suppliers see the partner’s offer in full. Nothing moves until they accept.</p></article></div></section><section class="section"><p class="label">05 / How CEPP works</p><div><h2>How CEPP works.</h2><p>Three steps on one shared record. The contractor approves, the supplier requests, and a licensed partner pays early.</p></div><ol class="grid" style="--columns:3"><li class="card"><p class="caption">01 Contractor</p><h3>The contractor approves</h3><p>Approved invoices from enrolled suppliers land on one record. One approval, confirmed with Nafath.</p></li><li class="card"><p class="caption">02 Supplier or subcontractor</p><h3>The supplier requests early payment</h3><p>The supplier sees the partner’s terms in full and accepts only if it suits them.</p></li><li class="card"><p class="caption">03 Licensed partner</p><h3>A licensed partner pays early</h3><p>The partner pays the supplier in days. The contractor still pays on its usual terms.</p></li></ol></section><section class="section"><p class="label">06 / Comparison</p><div><h2>Waiting to be paid, or paid early with CEPP.</h2><p>Same invoice, same contractor, same terms. The only difference is when the supplier or subcontractor gets paid.</p></div><figure class="placeholder"><p>Payment timeline comparison</p><figcaption>Illustrative example on 90-day payment terms. Actual timing and terms are set by the licensed partner.</figcaption></figure><div class="table-wrap"><table><caption class="sr-only">Waiting to be paid compared with CEPP</caption><thead><tr><th> </th><th>Waiting to be paid</th><th>With CEPP</th></tr></thead><tbody><tr><th>Supplier or subcontractor is paid</th><td>On the due date</td><td>Within days of approval</td></tr><tr><th>Contractor’s payment terms</th><td>Unchanged</td><td>Unchanged</td></tr><tr><th>Terms for the supplier</th><td>No early option</td><td>Shown in full before accepting</td></tr><tr><th>Record of every step</th><td>Emails and paper</td><td>One shared record</td></tr></tbody></table></div></section><section class="section"><p class="label">07 / Safeguards</p><div><h2>Safeguards on every invoice.</h2><p>Four safeguards sit under every invoice, so contractors, suppliers and partners work from the same record.</p></div><ul class="grid" style="--columns:4"><li class="card"><h3>Licensed partners only</h3><p>Financing is provided and decided by licensed partners. Siola provides the technology.</p></li><li class="card"><h3>Shariah-compliant</h3><p>Delivered only through partners whose programmes are approved by their own Shariah board.</p></li><li class="card"><h3>Verified identities</h3><p>Every company is checked with Wathq and every signatory with Nafath before anyone signs.</p></li><li class="card"><h3>One audit trail</h3><p>Each approval, signature and payment is timestamped and visible to the parties involved.</p></li></ul></section><section class="section"><p class="label">08 / Why Siola</p><div class="band"><div><div><div></div><div><div><p><span>60</span>–<span>120</span><span>days</span></p></div><div><h2>That’s how long subcontractors wait. We built Siola to end it.</h2><div><span class="action">Why Siola</span></div></div></div></div></div></div></section><section class="section"><p class="label">09 / FAQ</p><div><h2>Questions, answered.</h2><p>Can’t find yours? Our team replies within <!-- -->two business days<!-- -->.</p><div><span class="action">Talk to us</span><span class="action">All questions</span></div></div><div class="faq"><details><summary>Is Siola a bank or a lender?<span></span></summary><p>No. Siola is a technology provider. Financing is provided and decided by licensed financing partners, and money moves only through their accounts.</p></details><details><summary>Is it Shariah-compliant?<span></span></summary><p>Early payments are delivered only through licensed partners whose programmes are approved by their own Shariah board, typically structured as Commodity Murabaha.</p></details><details><summary>Do contractors’ payment terms change?<span></span></summary><p>No. The contractor approves the invoice and pays on the due date, as agreed with the supplier. The early payment comes from the licensed partner, not from the contractor’s cash.</p></details><details><summary>How fast are suppliers paid?<span></span></summary><p>Usually within days of the contractor’s approval. The exact timing is set by the licensed partner and shown in the offer before the supplier accepts.</p></details><details><summary>What does it cost?<span></span></summary><p>The licensed partner sets the price of each early payment and shows it in full, with any fees, before the supplier accepts. Nothing moves until the supplier says yes. Talk to us for current pricing on your programme.</p></details></div></section><section class="section"><p class="label">10 / Final call to action</p><div><h2>Get your suppliers paid early.</h2><p>Set up the programme for your projects, or ask your contractor to join. We reply within two business days.</p><div><span class="action wf-btn--fill">Set up early payment</span><span class="action">Invite your contractor</span></div></div></section><section class="section"><p class="label">11 / Footer</p><footer class="wf-footer"><div><strong>Siola</strong><p>Siola Software Solutions Company</p><p>Riyadh, Saudi Arabia · CR 7055097112</p></div><div class="footer-links"><span>Contact</span><span>FAQ</span><span>Terms</span><span>Privacy</span></div><p class="caption footer-disclosure">Siola is a technology provider, not a bank or lender. Financing is provided by licensed financing partners.</p></footer></section></main>
+<section aria-label="Page structure">
+<div class="structure-title">Page structure</div>
+<div class="structure-list">
+  <span class="sn">01</span> <span class="st">Nav</span> <span class="sd">Siola, primary links and early payment CTA</span>
+  <span class="sn">02</span> <span class="st">Hero</span> <span class="sd">CEPP headline, dashboard preview and two CTAs</span>
+  <span class="sn">03</span> <span class="st">Built for</span> <span class="sd">Main contractors, suppliers and financing partners</span>
+  <span class="sn">04</span> <span class="st">Product features</span> <span class="sd">Early payment, verification, approval and offer terms</span>
+  <span class="sn">05</span> <span class="st">How CEPP works</span> <span class="sd">Three steps from contractor approval to early payment</span>
+  <span class="sn">06</span> <span class="st">Comparison</span> <span class="sd">Payment timeline and comparison table</span>
+  <span class="sn">07</span> <span class="st">Safeguards</span> <span class="sd">Licensed partners, Shariah compliance, identity checks and audit trail</span>
+  <span class="sn">08</span> <span class="st">Why Siola</span> <span class="sd">Payment wait times and a link to Why Siola</span>
+  <span class="sn">09</span> <span class="st">FAQ</span> <span class="sd">Five questions and links to contact and FAQ</span>
+  <span class="sn">10</span> <span class="st">CTA</span> <span class="sd">Set up early payment or invite a contractor</span>
+  <span class="sn">11</span> <span class="st">Footer</span> <span class="sd">Company details and key links</span>
+</div>
+</section>
+</body></html>

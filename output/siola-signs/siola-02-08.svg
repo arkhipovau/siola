@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.08 · Точки и просвет</title>
+  <circle cx="8" cy="8" r="4" />
+  <circle cx="8" cy="24" r="4" />
+  <circle cx="8" cy="40" r="4" />
+  <circle cx="24" cy="8" r="4" />
+  <circle cx="24" cy="40" r="4" />
+  <circle cx="40" cy="8" r="4" />
+  <circle cx="40" cy="24" r="4" />
+  <circle cx="40" cy="40" r="4" />
+  <polygon points="24,16 32,24 24,32 16,24" />
+</svg>

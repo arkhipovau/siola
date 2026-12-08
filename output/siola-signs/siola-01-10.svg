@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 01.10 · Косой срез</title>
+  <polygon points="8,8 36,8 8,36" />
+  <g transform="rotate(180 24 24)">
+    <polygon points="8,8 36,8 8,36" />
+  </g>
+</svg>

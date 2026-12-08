@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#161616">
+  <title>Siola 02.06 · Контуры</title>
+  <path d="M24 4 44 24 24 44 4 24Z M24 8 40 24 24 40 8 24Z" fill-rule="evenodd" />
+  <path d="M24 12 36 24 24 36 12 24Z M24 16 32 24 24 32 16 24Z" fill-rule="evenodd" />
+  <polygon points="24,20 28,24 24,28 20,24" />
+</svg>

@@ -1,0 +1,289 @@
+<title>Siola Shapes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0e1113;--fg:#e4e8ec;--fg2:#8899a6;
+  --sf:#171c20;--sf2:#1f262c;--bd:#2a3440;
+  --ac:#19C9E0;--ac2:rgba(25,201,224,0.12);
+  --gr:rgba(255,255,255,0.055);--gr2:rgba(255,255,255,0.12);
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f0f2f5;--fg:#111;--fg2:#667;--sf:#e6e9ed;--sf2:#dce0e5;--bd:#c5cdd5;
+  --ac:#0ea0b8;--ac2:rgba(14,160,184,0.1);
+  --gr:rgba(0,0,0,0.05);--gr2:rgba(0,0,0,0.1);color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg:#f0f2f5;--fg:#111;--fg2:#667;--sf:#e6e9ed;--sf2:#dce0e5;--bd:#c5cdd5;
+  --ac:#0ea0b8;--ac2:rgba(14,160,184,0.1);
+  --gr:rgba(0,0,0,0.05);--gr2:rgba(0,0,0,0.1);color-scheme:light;
+}
+
+*{margin:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:13px/1.4 Archivo,system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px;min-height:100dvh}
+
+.app{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.b{appearance:none;background:var(--sf);color:var(--fg);border:1px solid var(--bd);border-radius:7px;
+  padding:6px 12px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;
+  white-space:nowrap;user-select:none;display:inline-flex;align-items:center;gap:5px;transition:all .12s}
+.b:hover{background:var(--sf2)}
+.b.on{background:var(--ac);color:#000;border-color:var(--ac)}
+.sep{width:1px;height:24px;background:var(--bd)}
+input[type=color]{width:28px;height:28px;border:0;padding:0;cursor:pointer;border-radius:6px;background:0 0}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:2px solid var(--bd);border-radius:5px}
+
+.main{display:flex;gap:12px}
+.cw{flex:1;aspect-ratio:1;background:var(--sf);border-radius:10px;border:1px solid var(--bd);overflow:hidden;max-height:76vh}
+.cw svg{width:100%;height:100%;display:block}
+
+.pn{width:224px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:76vh;flex-shrink:0}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:5px}
+.card.sel{border-color:var(--ac)}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.hd .tp{color:var(--ac);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.x{appearance:none;background:0 0;border:0;color:var(--fg2);cursor:pointer;font-size:17px;padding:0 2px;line-height:1}
+.x:hover{color:#e05252}
+
+.c{display:flex;align-items:center;gap:6px}
+.c label{font-size:11px;color:var(--fg2);min-width:44px;flex-shrink:0}
+.c input[type=range]{flex:1;accent-color:var(--ac);min-width:0;height:18px}
+.c .v{font-size:11px;color:var(--fg2);min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
+
+.mr{display:flex;gap:4px}
+.mr .b{flex:1;justify-content:center;padding:4px 0;font-size:11px}
+
+.empty{color:var(--fg2);font-size:12px;text-align:center;padding:28px 10px;
+  background:var(--sf);border-radius:8px;border:1px solid var(--bd)}
+
+@media(max-width:660px){
+  .main{flex-direction:column}
+  .pn{width:100%;max-height:none;flex-direction:row;flex-wrap:wrap}
+  .card{min-width:200px;flex:1}
+  .cw{max-height:60vh}
+}
+</style>
+
+<div class="app">
+  <div class="bar">
+    <button class="b" onclick="add('diamond')"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)" fill="currentColor"/></svg>Diamond</button>
+    <button class="b" onclick="add('square')"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" fill="currentColor"/></svg>Square</button>
+    <button class="b" onclick="add('circle')"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>Circle</button>
+    <span class="sep"></span>
+    <button class="b on" id="gBtn" onclick="tgGrid()">Grid</button>
+    <button class="b" id="pBtn" onclick="tgPat()">Pattern</button>
+    <input type="color" id="col" value="#19C9E0">
+    <span class="sep"></span>
+    <button class="b" onclick="dl()"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3-3l3 3 3-3M3 13h10"/></svg>SVG</button>
+  </div>
+  <div class="main">
+    <div class="cw"><svg id="cv" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="pn" id="pn"></div>
+  </div>
+</div>
+
+<script>
+var W=500,H=500,CX=250,CY=250;
+var ls=[],nid=1,sel=null,grid=true,pat=false;
+var _d=null;
+(async function(){try{if(window.claude&&claude.use)_d=await claude.use("downloads")}catch(e){}})();
+
+function fL(id){for(var i=0;i<ls.length;i++)if(ls[i].id===id)return ls[i];return null}
+
+function add(t){
+  ls.push({id:nid++,type:t,size:300,count:7,step:20,rot:0,rx:0,ry:0,
+    mode:'line',color:document.getElementById('col').value,
+    sw:1.2,dr:2.5,dg:10,op:1});
+  sel=ls[ls.length-1].id;
+  draw();panel();
+}
+
+function proj(pts,ax,ay){
+  var cr=Math.cos(ax),sr=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);
+  return pts.map(function(p){
+    var x1=p[0]*cy,z1=p[0]*sy,y1=p[1]*cr-z1*sr;
+    return[x1,y1];
+  });
+}
+
+function dots(t,r,gap){
+  var p=[];
+  if(t==='circle'){
+    var c=2*Math.PI*r,n=Math.max(8,Math.round(c/gap));
+    for(var i=0;i<n;i++){var a=i/n*2*Math.PI;p.push([Math.cos(a)*r,Math.sin(a)*r])}
+  } else {
+    var v=t==='diamond'?[[0,-r],[r,0],[0,r],[-r,0]]:[[-r,-r],[r,-r],[r,r],[-r,r]];
+    for(var i=0;i<v.length;i++){
+      var a=v[i],b=v[(i+1)%v.length],dx=b[0]-a[0],dy=b[1]-a[1];
+      var ln=Math.sqrt(dx*dx+dy*dy),n=Math.max(2,Math.round(ln/gap));
+      for(var j=0;j<n;j++){var f=j/n;p.push([a[0]+dx*f,a[1]+dy*f])}
+    }
+  }
+  return p;
+}
+
+function oneRing(t,sz,L){
+  var r=sz/2,ax=L.rx*Math.PI/180,ay=L.ry*Math.PI/180;
+  if(L.mode==='dot'){
+    var pp=proj(dots(t,r,L.dg),ax,ay);
+    return pp.map(function(p){return'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+L.dr+'" fill="'+L.color+'"/>'}).join('');
+  }
+  var a='fill="none" stroke="'+L.color+'" stroke-width="'+L.sw+'"';
+  if(t==='circle'){
+    var ex=Math.max(.5,r*Math.cos(ay)),ey=Math.max(.5,r*Math.cos(ax));
+    return'<ellipse cx="0" cy="0" rx="'+ex.toFixed(1)+'" ry="'+ey.toFixed(1)+'" '+a+'/>';
+  }
+  var v=t==='diamond'?[[0,-r],[r,0],[0,r],[-r,0]]:[[-r,-r],[r,-r],[r,r],[-r,r]];
+  var pp=proj(v,ax,ay);
+  return'<path d="M'+pp.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join('L')+'Z" '+a+'/>';
+}
+
+function particles(L){
+  var r=L.size/2,ax=L.rx*Math.PI/180,ay=L.ry*Math.PI/180;
+  var gap=L.dg,pts=[];
+  for(var y=-r;y<=r;y+=gap){
+    for(var x=-r;x<=r;x+=gap){
+      if(L.type==='circle'&&x*x+y*y>r*r)continue;
+      if(L.type==='diamond'&&Math.abs(x)+Math.abs(y)>r)continue;
+      pts.push([x,y]);
+    }
+  }
+  var pp=proj(pts,ax,ay),d=L.dr;
+  return pp.map(function(p){return'<path d="M'+p[0].toFixed(1)+','+(p[1]-d).toFixed(1)+'l'+d+','+d+' -'+d+','+d+' -'+d+',-'+d+'Z" fill="'+L.color+'"/>'}).join('');
+}
+
+function layerSVG(L){
+  var s='';
+  if(L.mode==='particle'){
+    s=particles(L);
+  } else {
+    for(var i=0;i<L.count;i++){
+      var sz=L.size-i*L.step*2;
+      if(sz<Math.max(4,L.step))break;
+      s+=oneRing(L.type,sz,L);
+    }
+  }
+  return'<g transform="translate('+CX+','+CY+') rotate('+L.rot+')" opacity="'+L.op+'">'+s+'</g>';
+}
+
+function draw(){
+  var cv=document.getElementById('cv'),h='';
+  if(grid){
+    for(var g=25;g<W;g+=25){
+      var o=g===CX||g===CY?'':' opacity="0.5"';
+      h+='<line x1="'+g+'" y1="0" x2="'+g+'" y2="'+H+'" style="stroke:var(--gr)"'+o+'/>';
+      h+='<line x1="0" y1="'+g+'" x2="'+W+'" y2="'+g+'" style="stroke:var(--gr)"'+o+'/>';
+    }
+    h+='<line x1="0" y1="'+CY+'" x2="'+W+'" y2="'+CY+'" style="stroke:var(--gr2)" stroke-width="0.5"/>';
+    h+='<line x1="'+CX+'" y1="0" x2="'+CX+'" y2="'+H+'" style="stroke:var(--gr2)" stroke-width="0.5"/>';
+  }
+  if(pat&&ls.length){
+    var tw=0;
+    for(var i=0;i<ls.length;i++)tw=Math.max(tw,ls[i].size);
+    if(tw<10)tw=100;
+    var nx=Math.ceil(W/tw)+2,ny=Math.ceil(H/tw)+2;
+    var hx=Math.floor(nx/2),hy=Math.floor(ny/2);
+    for(var r=-hy;r<=hy;r++)for(var c=-hx;c<=hx;c++){
+      h+='<g transform="translate('+(c*tw)+','+(r*tw)+')">';
+      for(var i=0;i<ls.length;i++)h+=layerSVG(ls[i]);
+      h+='</g>';
+    }
+  } else {
+    for(var i=0;i<ls.length;i++)h+=layerSVG(ls[i]);
+  }
+  cv.innerHTML=h;
+}
+
+function panel(){
+  var el=document.getElementById('pn');
+  if(!ls.length){el.innerHTML='<div class="empty">Add a shape to start</div>';return}
+  var h='';
+  for(var i=0;i<ls.length;i++){
+    var L=ls[i],s=L.id===sel;
+    h+='<div class="card'+(s?' sel':'')+'" onclick="sel='+L.id+';panel()">';
+    h+='<div class="hd"><span class="tp">'+L.type+'</span><button class="x" onclick="event.stopPropagation();del('+L.id+')">&times;</button></div>';
+    h+='<div class="mr">';
+    h+='<button class="b'+(L.type==='diamond'?' on':'')+'" onclick="event.stopPropagation();sp('+L.id+',\'type\',\'diamond\')">&#9670;</button>';
+    h+='<button class="b'+(L.type==='square'?' on':'')+'" onclick="event.stopPropagation();sp('+L.id+',\'type\',\'square\')">&#9632;</button>';
+    h+='<button class="b'+(L.type==='circle'?' on':'')+'" onclick="event.stopPropagation();sp('+L.id+',\'type\',\'circle\')">&#9679;</button>';
+    h+='</div>';
+    h+=rc('Count',L.count,1,20,L.id,'count');
+    h+=rc('Step',L.step,2,60,L.id,'step');
+    h+=rc('Size',L.size,20,480,L.id,'size');
+    h+='<div class="mr"><button class="b'+(L.mode==='line'?' on':'')+'" onclick="event.stopPropagation();sp('+L.id+',\'mode\',\'line\')">Line</button>';
+    h+='<button class="b'+(L.mode==='dot'?' on':'')+'" onclick="event.stopPropagation();sp('+L.id+',\'mode\',\'dot\')">Dots</button>';
+    h+='<button class="b'+(L.mode==='particle'?' on':'')+'" onclick="event.stopPropagation();sp('+L.id+',\'mode\',\'particle\')">Particle</button></div>';
+    if(L.mode==='line')h+=rc('Stroke',Math.round(L.sw*10),3,40,L.id,'sw');
+    else if(L.mode==='dot'){h+=rc('Dot',Math.round(L.dr*10),5,50,L.id,'dr');h+=rc('Gap',L.dg,3,30,L.id,'dg')}
+    else{h+=rc('Dot',Math.round(L.dr*10),5,50,L.id,'dr');h+=rc('Gap',L.dg,3,30,L.id,'dg')}
+    h+=rc('Rotate',L.rot,0,360,L.id,'rot');
+    h+=rc('Tilt X',L.rx,-60,60,L.id,'rx');
+    h+=rc('Tilt Y',L.ry,-60,60,L.id,'ry');
+    h+=rc('Opacity',Math.round(L.op*100),10,100,L.id,'op');
+    h+='</div>';
+  }
+  el.innerHTML=h;
+}
+
+function rc(lb,val,mn,mx,id,k){
+  return'<div class="c"><label>'+lb+'</label><input type="range" min="'+mn+'" max="'+mx+'" value="'+val+'" oninput="sp('+id+',\''+k+'\',+this.value)"><span class="v" id="v_'+k+'_'+id+'">'+val+'</span></div>';
+}
+
+function sp(id,k,val){
+  var L=fL(id);if(!L)return;
+  if(k==='op')L.op=val/100;
+  else if(k==='sw')L.sw=val/10;
+  else if(k==='dr')L.dr=val/10;
+  else if(k==='mode'||k==='type'){L[k]=val;draw();panel();return}
+  else L[k]=val;
+  var e=document.getElementById('v_'+k+'_'+id);
+  if(e)e.textContent=val;
+  draw();
+}
+
+function del(id){
+  ls=ls.filter(function(L){return L.id!==id});
+  if(sel===id)sel=ls.length?ls[ls.length-1].id:null;
+  draw();panel();
+}
+
+function tgGrid(){grid=!grid;document.getElementById('gBtn').classList.toggle('on',grid);draw()}
+function tgPat(){pat=!pat;document.getElementById('pBtn').classList.toggle('on',pat);draw()}
+
+document.getElementById('col').addEventListener('input',function(){
+  var L=fL(sel);if(L){L.color=this.value;draw()}
+});
+
+function dl(){
+  var inner='';
+  if(pat&&ls.length){
+    var tw=0;for(var i=0;i<ls.length;i++)tw=Math.max(tw,ls[i].size);
+    if(tw<10)tw=100;
+    var nx=Math.ceil(W/tw)+2,ny=Math.ceil(H/tw)+2;
+    var hx=Math.floor(nx/2),hy=Math.floor(ny/2);
+    for(var r=-hy;r<=hy;r++)for(var c=-hx;c<=hx;c++){
+      inner+='<g transform="translate('+(CX+c*tw)+','+(CY+r*tw)+')">';
+      var tile='';for(var i=0;i<ls.length;i++){
+        var L=ls[i],s='';
+        for(var j=0;j<L.count;j++){var sz=L.size-j*L.step*2;if(sz<Math.max(4,L.step))break;s+=oneRing(L.type,sz,L);}
+        tile+='<g transform="rotate('+L.rot+')" opacity="'+L.op+'">'+s+'</g>';
+      }
+      inner+=tile+'</g>';
+    }
+  } else {
+    for(var i=0;i<ls.length;i++)inner+=layerSVG(ls[i]);
+  }
+  var out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+inner+'</svg>';
+  var blob=new Blob([out],{type:'image/svg+xml'});
+  if(_d)_d.save({filename:'siola-shapes.svg',data:blob}).catch(function(){});
+  else try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='siola-shapes.svg';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},99)}catch(e){}
+}
+
+add('diamond');
+</script>
