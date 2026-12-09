@@ -14,11 +14,11 @@ export default function mountHighlights() {
   const play = document.createElement('button');
   play.type = 'button';
   play.className = 'c01-card-play';
-  play.setAttribute('aria-label', 'Play cards');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
   let playing = false;
   let visible = false;
+  let hovered = false;
   let timer;
 
   function goTo(index) {
@@ -33,7 +33,7 @@ export default function mountHighlights() {
 
   function updateTimer() {
     clearInterval(timer);
-    if (playing && visible && !document.hidden) {
+    if (playing && visible && !hovered && !document.hidden) {
       timer = setInterval(advance, 5600);
     }
   }
@@ -90,13 +90,25 @@ export default function mountHighlights() {
   });
   track.addEventListener('pointerdown', () => setPlaying(false), { passive: true });
   track.addEventListener('focusin', () => setPlaying(false));
-  document.addEventListener('visibilitychange', updateTimer);
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  track.addEventListener('mouseenter', () => {
+    hovered = true;
     updateTimer();
   });
+  track.addEventListener('mouseleave', () => {
+    hovered = false;
+    updateTimer();
+  });
+  reduced.addEventListener('change', event => {
+    if (event.matches) setPlaying(false);
+  });
+  document.addEventListener('visibilitychange', updateTimer);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.25;
+    updateTimer();
+  }, { threshold: 0.25 });
   observer.observe(track);
   dots.append(...buttons);
   controls.append(dots, play);
   track.after(controls);
+  setPlaying(!reduced.matches);
 }

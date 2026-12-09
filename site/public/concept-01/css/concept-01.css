@@ -26,9 +26,44 @@ header .concept-language svg {
   block-size: 18px;
 }
 
+.c01-product-frame {
+  overflow: clip;
+  border-radius: var(--c01-radius-card);
+  background: var(--color-mist);
+}
+
+.c01-product-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(24px, 4vw, 48px);
+}
+.c01-product-summary > :first-child {
+  flex: 1 1 440px;
+}
+.c01-product-summary :is(.c01-eyebrow, .type-body) {
+  margin-block: 8px 0;
+}
+.c01-product-summary .c01-eyebrow { margin-block: 0 8px; }
+.c01-product-summary .type-body { max-inline-size: 62ch; }
+.c01-product-summary .action-group { flex-wrap: wrap; }
+
+.c01-about-summary {
+  display: grid;
+  align-items: center;
+  gap: clamp(16px, 4vw, 56px);
+  padding-block: clamp(24px, 4vw, 48px);
+  border-block: 1px solid var(--color-line);
+}
+@media (min-width: 760px) {
+  .c01-about-summary { grid-template-columns: 1fr 1fr; }
+}
+
 #cepp .stage-in > div {
   background: #d3c6b7 url("../assets/concept-01-desk.webp") center 63% / cover no-repeat !important;
-  border-radius: var(--c01-radius-card);
+  border-radius: 0;
 }
 #cepp .stage-in .scroll-parallax {
   display: none;
@@ -553,6 +588,7 @@ footer .mark-glow {
   opacity: 0;
 }
 .c01-steps > #c01-step-panel-1 {
+  border-radius: var(--c01-radius-card);
   background: linear-gradient(90deg, rgb(0 0 0 / .15), rgb(0 0 0 / .64)),
     #262626 url("../assets/concept-01-approval.webp") center / cover no-repeat;
 }

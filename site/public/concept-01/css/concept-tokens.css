@@ -297,6 +297,7 @@ main h2.type-section + .type-lead {
 main > [aria-labelledby="hero-title"] {
   margin-top: 0;
   padding-top: clamp(68px, 9.5vw, 150px) !important;
+  padding-bottom: clamp(32px, 4vw, 58px) !important;
 }
 [aria-labelledby="hero-title"] > .container-site:first-child {
   text-align: center;
@@ -318,12 +319,8 @@ main > [aria-labelledby="hero-title"] {
   flex-wrap: wrap;
   margin-top: 20px;
 }
-#cepp > .container-site + .container-site {
-  width: 100%;
-  max-width: 1280px;
-  margin-top: clamp(32px, 4vw, 58px);
-  padding-inline: var(--gutter, 24px);
-}
+main > #cepp { padding-block-start: 0 !important; }
+main > #about { padding-block: clamp(24px, 4vw, 48px) !important; }
 
 :is(#cepp, #about) { scroll-margin-block-start: 76px; }
 
