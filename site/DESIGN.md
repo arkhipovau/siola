@@ -61,7 +61,7 @@ x-zsd:
     eyebrow: "clamp(14px, 1.15vw, 16px)"
   elevation:
     card: "0 12px 32px rgb(0 0 0 / .06)"
-    dot-pitch: "clamp(64px, 6.25vw, 80px)"
+    dot-pitch: "clamp(64px, 6vw, 88px)"
     dot-radius: 1px
   accessibility:
     target-min: "{spacing.control-height}"
@@ -81,7 +81,7 @@ colors:
   on-surface-muted: "#454545"
   fog: "#666666"
   outline: "#E3E3E3"
-  dot: "#C9C9C9"
+  dot: "#D1D1D1"
   sand: "#F6EFE5"
   desk-fallback: "#D3C6B7"
 typography:
@@ -189,7 +189,7 @@ Archived inline styles define typography, section spacing, and FAQ width. The fo
 
 ## Colors
 
-Use `surface` for the page and `dot` for the side patterns. Use `surface-muted` for cards and `surface-inset` for open disclosures. Use `primary` with `on-primary` for actions, and `primary-hover` for the footer and action hover. Set main text in `on-surface`, secondary text in `on-surface-muted`, and dividers in `outline`. Reserve `desk-fallback`, `sand`, and `fog` for the product preview.
+Use `surface` for the page and `dot` for its continuous grid. Use `surface-muted` for cards and `surface-inset` for open disclosures. Use `primary` with `on-primary` for actions, and `primary-hover` for the footer and action hover. Set main text in `on-surface`, secondary text in `on-surface-muted`, and dividers in `outline`. Reserve `desk-fallback`, `sand`, and `fog` for the product preview.
 
 ## Typography
 
@@ -227,7 +227,7 @@ Use a consistent section introduction followed by a card grid, comparison, or an
 
 ### Page, product stage, and invoice record
 
-Use fading dot patterns along the side margins of the hero, workflow, and FAQ on desktop. Keep the text and FAQ controls on a solid surface. Keep the product stage and its invoice record with the CEPP section.
+Keep the dot grid aligned across sections. Soften the grid behind the FAQ introduction and controls. Keep the product stage and its invoice record with the CEPP section.
 
 ### Disclosure and comparison
 

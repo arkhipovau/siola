@@ -5,6 +5,7 @@ export default function mountHighlights() {
   if (cards.length < 2) return;
 
   track.classList.add('c01-highlights');
+  mountBenefitTitle(document.querySelector('.c01-benefit-pill'));
   const controls = document.createElement('div');
   controls.className = 'c01-card-controls';
   const dots = document.createElement('div');
@@ -111,4 +112,45 @@ export default function mountHighlights() {
   controls.append(dots, play);
   track.after(controls);
   setPlaying(!reduced.matches);
+}
+
+function mountBenefitTitle(pill) {
+  if (!pill) return;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const count = pill.children.length;
+  let index = 0;
+  let visible = false;
+  let hovered = false;
+  let timer;
+
+  function update() {
+    clearInterval(timer);
+    if (!motion.matches) {
+      index = 0;
+      delete pill.dataset.phrase;
+      return;
+    }
+    if (!visible || hovered || document.hidden) return;
+
+    timer = setInterval(() => {
+      index = (index + 1) % count;
+      pill.dataset.phrase = String(index);
+    }, 3500);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  });
+  observer.observe(pill);
+  pill.addEventListener('pointerenter', () => {
+    hovered = true;
+    update();
+  });
+  pill.addEventListener('pointerleave', () => {
+    hovered = false;
+    update();
+  });
+  motion.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
 }

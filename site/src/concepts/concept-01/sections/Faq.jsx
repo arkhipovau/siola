@@ -25,7 +25,7 @@ const items = [
 
 export default function Faq() {
   return (
-    <section aria-labelledby="faq-title" className="c01-pattern py-20 sm:py-24 lg:py-[120px] bg-white">
+    <section aria-labelledby="faq-title" className="c01-faq-section py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">

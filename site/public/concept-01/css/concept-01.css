@@ -8,32 +8,25 @@
   --c01-radius-panel: 12px;
 }
 
-body { background-color: var(--color-paper); }
+body {
+  --c01-dot-step: clamp(64px, 6vw, 88px);
+  background-color: var(--color-paper);
+  background-image: radial-gradient(circle, #d1d1d1 1px, transparent 1.3px);
+  background-size: var(--c01-dot-step) var(--c01-dot-step);
+  background-position: center top;
+}
 
-.c01-pattern {
+.c01-faq-section {
   position: relative;
   isolation: isolate;
 }
-
-@media (min-width: 1024px) {
-  .c01-pattern {
-    --dot-step: clamp(64px, 6.25vw, 80px);
-    --dot-edge: clamp(48px, calc((100% - 800px) / 2), 22%);
-  }
-
-  .c01-pattern::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: radial-gradient(circle, #c9c9c9 1px, transparent 1.25px)
-      center top / var(--dot-step) var(--dot-step);
-    mask-image:
-      linear-gradient(to right, #000, transparent var(--dot-edge), transparent calc(100% - var(--dot-edge)), #000),
-      linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
-    mask-composite: intersect;
-    pointer-events: none;
-    content: "";
-  }
+.c01-faq-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse closest-side at center, rgb(255 255 255 / .78) 62%, transparent);
+  pointer-events: none;
+  content: "";
 }
 
 header a[href="https://portal.siola.co"] {
@@ -1150,46 +1143,42 @@ header nav :is(#menu-services, #menu-audience) a:focus-visible,
 }
 
 .c01-benefit-title { line-height: 1.26 !important; }
-.c01-benefit-pill {
-  display: inline-grid;
-  vertical-align: baseline;
-  max-inline-size: 100%;
-  line-height: inherit;
-}
+
 .c01-benefit-pill > span {
-  position: relative;
-  grid-area: 1 / 1;
-  display: block;
+  display: none;
+  vertical-align: baseline;
   padding-block: .01em .05em;
-  padding-inline: .88em .41em;
+  padding-inline: .38em .41em;
   border-radius: 999px;
   background: var(--pill-fill, #f1e7d8);
   color: #28231d;
-  text-align: center;
-  opacity: 0;
 }
 .c01-benefit-pill > span::before {
-  position: absolute;
-  inset-inline-start: .38em;
-  inset-block-start: 50%;
+  display: inline-block;
   inline-size: .2em;
   aspect-ratio: 1;
-  translate: 0 -50%;
+  margin-inline-end: .28em;
+  vertical-align: .22em;
   border-radius: 50%;
   background: var(--pill-dot, #a36733);
   content: "";
 }
-.c01-benefit-pill > span:first-child { opacity: 1; }
+.c01-benefit-pill:not([data-phrase]) > span:first-child,
+.c01-benefit-pill[data-phrase="0"] > span:first-child,
+.c01-benefit-pill[data-phrase="1"] > span:nth-child(2),
+.c01-benefit-pill[data-phrase="2"] > span:nth-child(3) { display: inline-block; }
 .c01-benefit-pill > span:nth-child(2) { --pill-fill: #dceee6; --pill-dot: #427763; }
 .c01-benefit-pill > span:nth-child(3) { --pill-fill: #eae6f7; --pill-dot: #595592; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .c01-benefit-title.is-in .c01-benefit-pill > span { animation: c01-benefit-word 10.5s ease infinite; }
-  .c01-benefit-title.is-in .c01-benefit-pill > span:nth-child(2) { animation-delay: -7s; }
-  .c01-benefit-title.is-in .c01-benefit-pill > span:nth-child(3) { animation-delay: -3.5s; }
-  .c01-benefit-pill:hover > span { animation-play-state: paused !important; }
+@media (max-width: 740px) {
+  .c01-benefit-title > span:first-child { display: block; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .c01-benefit-pill[data-phrase] > span { animation: c01-benefit-word .24s ease-out; }
+}
+
 @keyframes c01-benefit-word {
-  0%, 27%, 100% { opacity: 1; }
-  33.333%, 94% { opacity: 0; }
+  from { opacity: .42; transform: translateY(.08em); }
+  to { opacity: 1; transform: none; }
 }
