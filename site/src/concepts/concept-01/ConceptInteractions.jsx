@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import balanceCopy from './interactions/balanceCopy';
 import mountDesktopMenu from './interactions/mountDesktopMenu';
 import mountMotion from './interactions/mountMotion';
+import mountProductDock from './interactions/mountProductDock';
 import mountNavigation from './interactions/mountNavigation';
 import mountOverlayMenu from './interactions/mountOverlayMenu';
 import mountHighlights from './interactions/mountHighlights';
@@ -40,6 +41,7 @@ export default function ConceptInteractions() {
   }, []);
 
   useEffect(mountMotion, []);
+  useEffect(mountProductDock, []);
 
   return null;
 }

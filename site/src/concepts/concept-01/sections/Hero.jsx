@@ -7,10 +7,10 @@ export default function Hero() {
         <p className="c01-eyebrow">{"Built for Saudi Arabia"}</p>
         <h1 id="hero-title" className="type-hero mx-auto max-w-[900px]">
           <span className="line-mask">
-            <span className="line-rise" style={{"--i":"0"}}>{"Bridging construction"}</span>
-          </span>
+            <span className="line-rise" style={{"--i":"0"}}>{"We build software"}</span>
+          </span>{" "}
           <span className="line-mask">
-            <span className="line-rise text-teal" style={{"--i":"1"}}>{"and finance."}</span>
+            <span className="line-rise text-teal" style={{"--i":"1"}}>{"for construction"}</span>
           </span>
         </h1>
         <p className="load-in type-lead mx-auto mt-7 max-w-[640px] text-graphite" style={{"--d":"320"}}>{"Siola connects contractors, suppliers and subcontractors with licensed financing partners. We’re starting with early payment on approved invoices."}</p>
