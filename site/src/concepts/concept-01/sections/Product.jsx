@@ -11,7 +11,7 @@ export default function Product() {
           <p className="type-lead text-graphite">Suppliers are paid early on approved invoices by a licensed financing partner. The contractor keeps the same payment terms.</p>
           <div className="action-group">
             <ActionLink href="/contact?type=contractor">Request demo</ActionLink>
-            <ActionLink href="#how-title" variant="text" arrow>How it works</ActionLink>
+            <ActionLink href="#how-title" variant="text">How it works</ActionLink>
           </div>
         </div>
       </div>
