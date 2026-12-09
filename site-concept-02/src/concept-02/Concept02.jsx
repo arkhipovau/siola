@@ -1,6 +1,5 @@
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Hero from './sections/Hero';
 import Product from './sections/Product';
 import DashboardReveal from './sections/DashboardReveal';
 import Highlights from './sections/Highlights';
@@ -21,7 +20,6 @@ export default function Concept02() {
       <Header />
       <div className="page-enter">
         <main id="main">
-          <Hero />
           <DashboardReveal />
           <Product />
           <Highlights />

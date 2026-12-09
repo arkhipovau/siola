@@ -54,9 +54,6 @@ main .faq summary {
   align-items: center;
   justify-content: center;
   padding: clamp(120px, 17svh, 170px) var(--editorial-gutter) clamp(32px, 7svh, 72px);
-  background:
-    linear-gradient(180deg, rgb(7 12 18 / .62), rgb(7 12 18 / .60) 52%, rgb(7 12 18 / .72)),
-    #263843 url("../assets/hero-blue-tones.webp") center 49% / cover no-repeat;
   color: #fff;
   text-align: center;
 }
@@ -474,34 +471,29 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-c
   }
 }
 
-.c02-nav-audience {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 8px;
+header .c02-nav-list-panel {
+  inline-size: min(296px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--c02-menu-radius);
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 14px 40px rgb(21 35 45 / .16);
 }
-
-.c02-nav-preview {
-  position: relative;
-  overflow: clip;
-  border-radius: 12px;
-  background: #302c28;
+.c02-nav-list :is(a, .c02-nav-list__soon) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 15px;
 }
-.c02-nav-preview img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.05);
-  transition: opacity .26s ease, transform .45s ease;
-}
-.c02-nav-audience[data-nav-preview="0"] img:nth-child(1),
-.c02-nav-audience[data-nav-preview="1"] img:nth-child(2),
-.c02-nav-audience[data-nav-preview="2"] img:nth-child(3) {
-  opacity: 1;
-  transform: scale(1);
-}
+.c02-nav-list a:hover { background: var(--c02-surface-quiet); }
+.c02-nav-list a:focus-visible { outline: 2px solid var(--color-deep-blue); outline-offset: -2px; }
+.c02-nav-list__soon { color: var(--color-graphite); }
+.c02-nav-list__soon span:last-child { font-size: 12px; }
 
 .c02-nav-accordion {
   border-block-start: 1px solid var(--color-line);
@@ -539,7 +531,6 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-c
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c02-nav-preview img,
   .c02-nav-accordion summary::after { transition: none; }
   .c02-nav-accordion[open] > ul { animation: none; }
 }

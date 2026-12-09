@@ -10,6 +10,7 @@ export default function Highlights() {
             <span className="c01-benefit-pill" aria-hidden="true">
               <span>sooner.</span>
               <span>in days.</span>
+              <span>ahead of time.</span>
             </span>
           </h2>
           <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Every invoice: approved, verified, recorded. Licensed partners provide the financing."}</p>

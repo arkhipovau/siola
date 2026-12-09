@@ -1,13 +1,14 @@
 export default function mountCoverMenu() {
   const header = document.querySelector('header');
   const cover = document.querySelector('[aria-labelledby="hero-title"] > .container-site');
-  if (!header || !cover) return;
+  const scene = cover?.closest('.c02-opening-scene');
+  if (!header || !scene) return;
 
   const update = () => {
-    const bounds = cover.getBoundingClientRect();
+    const coverEnd = scene.getBoundingClientRect().top + cover.offsetHeight;
     const height = header.offsetHeight;
-    const photoCover = String(bounds.bottom > height);
-    const compactNav = String(bounds.bottom <= 0);
+    const photoCover = String(coverEnd > height);
+    const compactNav = String(coverEnd <= 0);
     if (header.dataset.photoCover !== photoCover) header.dataset.photoCover = photoCover;
     if (header.dataset.compactNav !== compactNav) header.dataset.compactNav = compactNav;
   };

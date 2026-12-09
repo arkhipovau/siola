@@ -118,7 +118,7 @@ components:
 
 ## Overview
 
-Open with the Blue Tones cover and CEPP dashboard. Transition from the CEPP dashboard into the audience cards. Follow with the product introduction, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
+Open with a single Blue Tones cover that contains the headline and CEPP dashboard. On wide screens, use a cover of up to 1500px. Reveal Sand and Celadon side panels as the cover narrows, then settle into the three audience cards. Follow with the product introduction, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
 
 ## Colors
 
@@ -146,7 +146,7 @@ Use `card` for product cards and FAQ, `button` for primary actions, and `menu` f
 
 ### Cover and navigation
 
-Keep the compact preview clickable. Move navigation to the fixed bottom dock after the photo cover scrolls out of view.
+Link the cover to the invoice dashboard. Move navigation to the fixed bottom dock as the opening scrolls out. Use one level of links in the Services and Built for menus.
 
 ### Editorial accent
 

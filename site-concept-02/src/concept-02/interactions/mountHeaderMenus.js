@@ -69,12 +69,6 @@ export default function mountHeaderMenus() {
       panel.querySelector('a[href]')?.focus();
     }, options);
 
-    const preview = panel.querySelector('[data-nav-preview]');
-    for (const link of preview?.querySelectorAll('[data-preview-index]') ?? []) {
-      const showPreview = () => { preview.dataset.navPreview = link.dataset.previewIndex; };
-      link.addEventListener('pointerenter', showPreview, options);
-      link.addEventListener('focus', showPreview, options);
-    }
   }
 
   document.addEventListener('click', event => {

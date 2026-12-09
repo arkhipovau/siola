@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative -mt-[76px] bg-white pb-16 pt-[116px] sm:pt-[132px] lg:-mt-[88px] lg:pb-24 lg:pt-[152px]">
+    <section aria-labelledby="hero-title" className="c02-opening-hero">
       <div className="container-site text-center">
         <h1 id="hero-title" className="type-hero mx-auto max-w-[900px]">
           <span className="line-mask">

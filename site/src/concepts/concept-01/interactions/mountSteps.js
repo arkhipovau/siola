@@ -4,7 +4,6 @@ export default function mountSteps() {
   if (!list || !intro || list.classList.contains('c01-steps')) return;
   const panels = Array.from(list.children);
   const labels = ['Approval', 'Request', 'Payment'];
-  const statuses = ['Approved', 'Early payment offer', 'Paid early'];
   if (panels.length !== labels.length) return;
   const tabs = document.createElement('div');
   tabs.className = 'c01-step-tabs';
@@ -25,13 +24,6 @@ export default function mountSteps() {
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-label', labels[index]);
     button.textContent = labels[index];
-    const peek = document.createElement('span');
-    peek.className = 'c01-step-peek';
-    peek.setAttribute('aria-hidden', 'true');
-    const invoice = document.createElement('span');
-    invoice.textContent = 'INV-0431';
-    peek.append(invoice, statuses[index]);
-    button.append(peek);
     panel.id = 'c01-step-panel-' + (index + 1);
     panel.removeAttribute('data-reveal');
     panel.setAttribute('role', 'tabpanel');
@@ -73,9 +65,6 @@ export default function mountSteps() {
   selectStep(0);
   list.classList.add('c01-steps');
   list.setAttribute('role', 'presentation');
-  const prompt = document.createElement('span');
-  prompt.className = 'c01-step-prompt';
-  prompt.textContent = 'Follow one invoice through';
   const sequence = document.createElement('span');
   sequence.className = 'c01-step-sequence';
   sequence.setAttribute('role', 'presentation');
@@ -87,6 +76,6 @@ export default function mountSteps() {
     arrow.textContent = '→';
     sequence.append(arrow, button);
   }
-  tabs.append(prompt, sequence);
+  tabs.append(sequence);
   intro.replaceWith(tabs);
 }
