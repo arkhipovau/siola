@@ -161,7 +161,7 @@ export default function Safeguards() {
                 <div className="lg:col-span-5">
                   <h2 id="why-band-title" className="type-card">{"That’s how long subcontractors wait for payment. Siola changes that."}</h2>
                   <div className="mt-8">
-                    <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-siola-blue text-ink hover:bg-[#4fd7e9]" href="/why-siola">
+                    <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-siola-blue text-ink hover:bg-[#4fd7e9]" href="#philosophy">
                       {"Why Siola"}
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
                         <path d="M2.5 8h10.5M9 4l4 4-4 4" />

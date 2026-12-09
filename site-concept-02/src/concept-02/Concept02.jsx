@@ -1,9 +1,14 @@
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Hero from './sections/Hero';
+import Product from './sections/Product';
+import Audience from './sections/Audience';
 import Highlights from './sections/Highlights';
+import Philosophy from './sections/Philosophy';
 import Workflow from './sections/Workflow';
+import PaymentComparison from './sections/PaymentComparison';
 import Safeguards from './sections/Safeguards';
+import About from './sections/About';
 import Faq from './sections/Faq';
 import ConceptInteractions from './ConceptInteractions';
 
@@ -17,9 +22,14 @@ export default function Concept02() {
       <div className="page-enter">
         <main id="main">
           <Hero />
+          <Product />
+          <Audience />
           <Highlights />
+          <Philosophy />
           <Workflow />
+          <PaymentComparison />
           <Safeguards />
+          <About />
           <Faq />
         </main>
         <Footer />

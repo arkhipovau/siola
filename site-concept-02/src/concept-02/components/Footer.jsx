@@ -3,9 +3,9 @@ export default function Footer() {
     <div className="bg-white">
       <footer className="on-dark relative overflow-clip rounded-t-[24px] bg-night text-paper lg:rounded-t-[32px]">
         <div className="container-site pt-20 lg:pt-[120px]">
-          <div className="grid items-end gap-12 lg:grid-cols-12">
+          <section aria-labelledby="next-steps-title" className="grid items-end gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="type-hero !text-[clamp(44px,5.6vw,80px)]">
+              <h2 id="next-steps-title" className="type-hero !text-[clamp(44px,5.6vw,80px)]">
                 <span className="line-mask" data-reveal="line">
                   <span className="block">{"See the programme"}</span>
                 </span>
@@ -61,7 +61,7 @@ export default function Footer() {
                 </span>
               </div>
             </div>
-          </div>
+          </section>
           <div className="mt-24 grid gap-12 lg:mt-32 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="text-[16px] font-medium">{"Siola Software Solutions Company"}</p>
@@ -79,7 +79,7 @@ export default function Footer() {
                 <p className="text-[14px] text-white/55">{"Services"}</p>
                 <ul className="mt-4 grid gap-3">
                   <li>
-                    <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="#hero-title">{"Early Payment (CEPP)"}</a>
+                    <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="#cepp-dashboard">{"Early Payment (CEPP)"}</a>
                   </li>
                   <li>
                     <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="#how-title">{"How it works"}</a>
@@ -107,10 +107,10 @@ export default function Footer() {
                 <p className="text-[14px] text-white/55">{"Company"}</p>
                 <ul className="mt-4 grid gap-3">
                   <li>
-                    <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="/why-siola">{"Why Siola"}</a>
+                    <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="#philosophy">{"Why Siola"}</a>
                   </li>
                   <li>
-                    <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="/about">{"About"}</a>
+                    <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="#about">{"About"}</a>
                   </li>
                   <li>
                     <a className="text-[16px] text-paper/90 transition-colors duration-200 hover:text-siola-blue" href="/shariah">{"Shariah"}</a>

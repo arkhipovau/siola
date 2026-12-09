@@ -137,7 +137,7 @@ export default function Header() {
                       </a>
                     </li>
                   </ul>
-                  <a className="group mt-1 flex items-center justify-between rounded-[14px] px-4 py-3 text-[14px] text-fog transition-colors duration-200 hover:text-ink" href="/why-siola">
+                  <a className="group mt-1 flex items-center justify-between rounded-[14px] px-4 py-3 text-[14px] text-fog transition-colors duration-200 hover:text-ink" href="#philosophy">
                     <span>
                       {"Not sure it fits? "}
                       <span className="font-medium text-deep-blue">{"See why Siola"}</span>
@@ -155,8 +155,8 @@ export default function Header() {
               </div>
             </div>
           </div>
-          <a className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-graphite hover:text-ink" href="/why-siola">{"Why Siola"}</a>
-          <a className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-graphite hover:text-ink" href="/about">{"About"}</a>
+          <a className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-graphite hover:text-ink" href="#philosophy">{"Why Siola"}</a>
+          <a className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-graphite hover:text-ink" href="#about">{"About"}</a>
           <a className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-graphite hover:text-ink" href="/contact">{"Contact"}</a>
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
@@ -236,7 +236,7 @@ export default function Header() {
             </MenuAccordion>
             <li data-item="true" style={{"--i":"8"}} className="mono-label pb-1 pt-7 text-fog">{"Siola"}</li>
             <li data-item="true" style={{"--i":"9"}}>
-              <a className="flex items-center justify-between py-3 font-title text-[26px] tracking-[-0.02em]" href="/why-siola">
+              <a className="flex items-center justify-between py-3 font-title text-[26px] tracking-[-0.02em]" href="#philosophy">
                 {"Why Siola"}
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow text-fog">
@@ -245,7 +245,7 @@ export default function Header() {
               </a>
             </li>
             <li data-item="true" style={{"--i":"10"}}>
-              <a className="flex items-center justify-between py-3 font-title text-[26px] tracking-[-0.02em]" href="/about">
+              <a className="flex items-center justify-between py-3 font-title text-[26px] tracking-[-0.02em]" href="#about">
                 {"About"}
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow text-fog">

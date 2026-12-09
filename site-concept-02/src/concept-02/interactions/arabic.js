@@ -1,5 +1,16 @@
 /* Arabic copy for the shared Siola concept landing page. */
 export default {
+  "One shared record for Saudi construction.": "سجل مشترك لقطاع البناء في السعودية.",
+  "Built for every side of the transaction.": "مصمّم لكل طرف في المعاملة.",
+  "Without CEPP vs. with CEPP.": "الدفع المعتاد مقارنةً بالدفع المبكر عبر البرنامج.",
+  "Supplier paid early. Contractor pays on the due date.": "يحصل المورد على مستحقاته مبكرًا، ويدفع المقاول في تاريخ الاستحقاق.",
+  "Payment terms": "شروط الدفع",
+  "First solution": "الحل الأول",
+  "Suppliers are paid early on approved invoices by a licensed financing partner. The contractor keeps the same payment terms.": "يحصل الموردون على مستحقات الفواتير المعتمدة مبكرًا من شريك تمويل مرخّص، بينما يحتفظ المقاول بشروط الدفع نفسها.",
+  "Request demo": "اطلب عرضًا توضيحيًا",
+  "Who we are": "من نحن",
+  "Construction software, built in Riyadh.": "برمجيات لقطاع البناء، طُوّرت في الرياض.",
+  "Siola builds the platform that connects contractors, suppliers and financing partners. Licensed partners decide which requests to fund and pay suppliers directly.": "تطوّر سيولا منصة تربط المقاولين والموردين وشركاء التمويل. ويحدد الشركاء المرخّصون الطلبات التي يمولونها ويدفعون مستحقات الموردين مباشرةً.",
   "Every invoice.": "كل فاتورة.",
   "One shared record.": "سجل مشترك واحد.",
   "From approval": "من الاعتماد",

@@ -1,5 +1,3 @@
-import DashboardReveal from './DashboardReveal';
-
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative -mt-[76px] bg-white pb-16 pt-[116px] sm:pt-[132px] lg:-mt-[88px] lg:pb-24 lg:pt-[152px]">
@@ -44,51 +42,6 @@ export default function Hero() {
           {"\n  "}
           <img className="c02-preview__arrow" src="/concept-02/assets/concept-02-preview-arrow.svg" alt="" />
           {"\n"}
-        </a>
-        {"\n"}
-      </div>
-      {"\n"}
-      <DashboardReveal />
-      <div className="c02-hero-intro">
-        <p>{"Siola is building the shared record for Saudi construction — bringing contractors, suppliers and financing partners onto one platform. The first product lets them follow an invoice from approval to early payment on that record."}</p>
-      </div>
-      {"\n"}
-      <div className="hero-audience" role="group" aria-label="Built for">
-        {"\n  "}
-        <a className="hero-audience__card" href="/contractors">
-          {"\n    "}
-          <img src="/concept-02/assets/contractors-crane.webp" alt="" loading="lazy" />
-          {"\n    "}
-          <span className="hero-audience__label">{"Main contractors"}</span>
-          {"\n    "}
-          <span className="hero-audience__desc">{"Keep your payment terms. Suppliers get paid early."}</span>
-          {"\n    "}
-          <span className="arrow" aria-hidden="true">{"→"}</span>
-          {"\n  "}
-        </a>
-        {"\n  "}
-        <a className="hero-audience__card" href="/suppliers">
-          {"\n    "}
-          <img src="/concept-02/assets/suppliers-truck.webp" alt="" loading="lazy" />
-          {"\n    "}
-          <span className="hero-audience__label">{"Suppliers & subcontractors"}</span>
-          {"\n    "}
-          <span className="hero-audience__desc">{"Turn an approved invoice into cash in days."}</span>
-          {"\n    "}
-          <span className="arrow" aria-hidden="true">{"→"}</span>
-          {"\n  "}
-        </a>
-        {"\n  "}
-        <a className="hero-audience__card" href="/partners">
-          {"\n    "}
-          <img src="/concept-02/assets/kafd-riyadh.webp" alt="" loading="lazy" />
-          {"\n    "}
-          <span className="hero-audience__label">{"Financing partners"}</span>
-          {"\n    "}
-          <span className="hero-audience__desc">{"Bridging finance backed by approved invoices."}</span>
-          {"\n    "}
-          <span className="arrow" aria-hidden="true">{"→"}</span>
-          {"\n  "}
         </a>
         {"\n"}
       </div>

@@ -154,17 +154,61 @@ main .faq summary {
   }
 }
 
-.c02-hero-intro {
+main > .c02-product { padding-block: 0; }
+
+.c02-editorial-band,
+.c02-audience {
+  --editorial-gutter: max(var(--gutter, 24px), calc((100% - 1152px) / 2));
+}
+
+.c02-editorial-band {
   display: grid;
-  justify-items: end;
-  padding: clamp(34px, 7vw, 108px) var(--editorial-gutter);
+  align-items: start;
+  gap: clamp(16px, 4vw, 64px);
+  padding-inline: var(--editorial-gutter);
+}
+
+.c02-product-summary {
+  padding-block: clamp(34px, 6vw, 88px);
   background: linear-gradient(165deg, #efede8, #d7d3cc);
 }
-.c02-hero-intro p {
-  max-inline-size: min(100%, 47ch);
-  color: #34312d;
-  font-size: clamp(17px, 1.95vw, 27px);
-  line-height: 1.35;
+.c02-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-block-start: 20px;
+}
+.c02-product-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 20px;
+  border-radius: 999px;
+}
+.c02-product-actions a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.c02-section-label {
+  margin-block-end: 8px;
+  color: var(--color-fog);
+  font-size: 14px;
+}
+.c02-editorial-band .type-lead { max-inline-size: 52ch; }
+.c02-editorial-band :is(h2, p):last-child { margin-block-end: 0; }
+
+.c02-audience { background: #f3f4f6; }
+.c02-audience > .container-site { text-align: center; }
+.c02-audience .hero-audience { padding-block-end: 0; }
+
+.c02-philosophy { background: #edeae4; }
+.c02-about { background: var(--color-mist); }
+:is(#philosophy, #about, #cepp-dashboard) { scroll-margin-block-start: 24px; }
+
+@media (min-width: 720px) {
+  .c02-editorial-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 }
 
 .hero-audience {
@@ -577,3 +621,89 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-c
   pointer-events: none;
 }
 .c02-scramble-label[data-scrambling] > .c02-scramble-text { opacity: 0; }
+
+.c02-comparison-intro {
+  max-inline-size: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.c02-comparison-intro > .type-lead { margin-block-start: 12px; }
+.c02-comparison-figure {
+  --comparison-label: minmax(0, 10rem);
+  display: grid;
+  gap: clamp(16px, 2.6vw, 32px);
+  margin-block: clamp(24px, 4vw, 56px) 16px;
+  padding: clamp(16px, 4vw, 48px);
+  border-radius: var(--c02-card-radius);
+  background: var(--color-mist);
+}
+.c02-comparison-axis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 2fr)) minmax(0, 1fr);
+  gap: 4px;
+  font-size: clamp(10px, 1.45vw, 14px);
+}
+.c02-comparison-axis li:nth-child(2),
+.c02-comparison-axis li:nth-child(3) { text-align: center; }
+.c02-comparison-axis li:last-child { text-align: end; }
+.c02-comparison-row {
+  display: grid;
+  gap: 10px;
+}
+.c02-comparison-row > p { font-weight: 500; }
+.c02-comparison-row > div > p,
+.c02-comparison-figure figcaption {
+  margin-block-start: 8px;
+  color: var(--color-fog);
+  font-size: clamp(12px, 1.4vw, 15px);
+}
+.c02-comparison-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  block-size: 18px;
+}
+.c02-comparison-track::before {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--color-fog);
+  content: "";
+}
+.c02-comparison-track::after {
+  position: absolute;
+  inset-inline-end: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--color-ink);
+  content: "";
+}
+.c02-comparison-track > span {
+  position: absolute;
+  inset-inline: 6% 0;
+  block-size: 12px;
+  border-radius: 999px;
+  background: #aaa8ec;
+}
+.c02-comparison table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(12px, 1.55vw, 16px);
+  overflow-wrap: break-word;
+}
+.c02-comparison :is(th, td) {
+  padding: clamp(8px, 1.6vw, 18px);
+  border-block-end: 1px solid var(--color-line);
+  text-align: start;
+  vertical-align: top;
+}
+.c02-comparison thead th { color: var(--color-fog); }
+.c02-comparison tbody th { font-weight: 500; }
+.c02-comparison tbody tr:nth-child(odd) { background: var(--color-mist); }
+
+@media (min-width: 640px) {
+  .c02-comparison-axis { margin-inline-start: calc(10rem + 10px); }
+  .c02-comparison-row { grid-template-columns: var(--comparison-label) minmax(0, 1fr); }
+}

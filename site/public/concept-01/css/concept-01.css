@@ -895,11 +895,14 @@ h2.type-section.balance-text { max-inline-size: min(100%, 28ch); }
 
 header:has(~ .c01-overlay[data-open="true"]) {
   z-index: 101;
-  background: transparent !important;
-  border-color: transparent !important;
 }
 
-header:has(~ .c01-overlay[data-open="true"]) .header-surface {
+:is(header:has(~ .c01-overlay[data-open="true"]), header:has(nav .dropdown[data-open="true"])) {
+  background: #252420 !important;
+  color: #fff;
+}
+
+:is(header:has(~ .c01-overlay[data-open="true"]), header:has(nav .dropdown[data-open="true"])) .header-surface {
   opacity: 0;
 }
 
@@ -908,16 +911,17 @@ header:has(~ .c01-overlay[data-open="true"]) .hidden.lg\\:flex {
   visibility: hidden;
 }
 
-header:has(~ .c01-overlay[data-open="true"]) > .container-site > a:first-child span[aria-hidden] {
-  color: #fff;
+:is(header:has(~ .c01-overlay[data-open="true"]), header:has(nav .dropdown[data-open="true"])) > .container-site > a:first-child img {
+  filter: brightness(0) invert(1);
 }
 
-header:has(~ .c01-overlay[data-open="true"]) > .container-site > a:first-child svg [fill]:not([fill="none"]) {
-  fill: #dedede !important;
+:is(header:has(~ .c01-overlay[data-open="true"]), header:has(nav .dropdown[data-open="true"])) :is(.concept-language, nav > a, nav > div > button, .header-actions > a:not(.btn)) {
+  color: #fff !important;
 }
 
-header:has(~ .c01-overlay[data-open="true"]) .concept-language {
-  color: rgba(255, 255, 255, 0.5);
+header:has(nav .dropdown[data-open="true"]) .header-actions > .action-link {
+  background: #fff;
+  color: var(--color-ink);
 }
 
 header:has(~ .c01-overlay[data-open="true"]) .burger span span {
@@ -1049,10 +1053,10 @@ header nav :is(#menu-services, #menu-audience) {
   border-color: rgb(255 255 255 / .14);
   color: #fff;
 }
-header nav :is(#menu-services, #menu-audience) :is(.text-fog, .text-graphite, .text-deep-blue, .text-siola-blue) {
-  color: rgb(255 255 255 / .88) !important;
+header nav :is(#menu-services, #menu-audience) :is(a, p, span, svg) {
+  color: #fff !important;
 }
-header nav :is(#menu-services, #menu-audience) :is(.bg-sea, .bg-mist, .border-dashed) {
+header nav :is(#menu-services, #menu-audience) :is(.bg-sea, .bg-mist, .border-dashed, .on-dark > a:last-child) {
   background: rgb(255 255 255 / .10) !important;
   color: #fff;
 }
