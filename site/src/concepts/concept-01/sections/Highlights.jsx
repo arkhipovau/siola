@@ -4,12 +4,12 @@ export default function Highlights() {
       <div className="container-site">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <p className="c01-eyebrow">{"Early Payment"}</p>
-          <h2 id="bento-title" className="type-section lg:col-span-8">
-            <span className="line-mask" data-reveal="line">
-              <span className="block">{"Suppliers get paid"}</span>
-            </span>
-            <span className="line-mask" data-reveal="line" style={{"--i":"1"}}>
-              <span className="block text-teal">{"sooner."}</span>
+          <h2 id="bento-title" className="type-section c01-benefit-title lg:col-span-8" data-reveal="true">
+            <span>Suppliers get paid</span>{' '}
+            <span className="sr-only">sooner.</span>
+            <span className="c01-benefit-pill" aria-hidden="true">
+              <span>sooner.</span>
+              <span>in days.</span>
             </span>
           </h2>
           <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Every invoice: approved, verified, recorded. Licensed partners provide the financing."}</p>

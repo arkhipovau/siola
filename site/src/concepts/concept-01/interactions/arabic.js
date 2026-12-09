@@ -1,5 +1,6 @@
 /* Arabic copy for the shared Siola concept landing page. */
 export default {
+  "in days.": "خلال أيام.",
   "Suppliers get paid": "يحصل الموردون على مستحقاتهم",
   "sooner.": "في وقت أقرب.",
   "Who does what": "ما دور كل طرف",
