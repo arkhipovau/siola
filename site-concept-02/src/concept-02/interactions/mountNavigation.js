@@ -45,7 +45,7 @@ export default function mountNavigation(arabic) {
 
     const textAttributes = ['aria-label', 'alt', 'title'];
     const labeledElements = textAttributes.map(attribute => `[${attribute}]`).join(',');
-    const excluded = 'script, style, svg, .concept-language, .c02-scramble-visual';
+    const excluded = 'script, style, svg, .concept-language';
 
     function translateText(node) {
       if (!node.parentElement || !/[a-z]/i.test(node.data) || node.parentElement.closest(excluded)) return;

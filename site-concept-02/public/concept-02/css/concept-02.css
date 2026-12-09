@@ -129,6 +129,7 @@ main > .c02-product { padding-block: 0; }
 .c02-product-actions .btn {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-block-size: 44px;
   padding-inline: 20px;
   border-radius: 999px;
@@ -543,19 +544,6 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-c
   .c02-nav-accordion[open] > ul { animation: none; }
 }
 
-.button-03:active { scale: .98; }
-.button-03.bg-ink {
-  --btn-accent: #b9c3ff;
-  --btn-color: #f0c9ee;
-}
-.c02-scramble-label { position: relative; }
-.c02-scramble-visual {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.c02-scramble-label[data-scrambling] > .c02-scramble-text { opacity: 0; }
-
 .c02-comparison-figure {
   --comparison-label: minmax(0, 10rem);
   display: grid;
@@ -778,8 +766,6 @@ main > section#about { padding-block-start: 0; }
   color: #15232d;
   font-size: 15px;
   font-weight: 500;
-  --btn-accent: #ecf7fc;
-  --btn-color: #15232d;
 }
 .c02-dark-action:hover { background: #edf7fc; }
 .c02-dark-action--secondary { background: #354d5b; color: #f7fafc; }

@@ -143,7 +143,7 @@ export default function Header() {
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           <a href="https://portal.siola.co" className="whitespace-nowrap rounded-full px-4 py-2 text-[16px] font-medium transition-colors text-ink hover:text-deep-blue">{"Sign in"}</a>
-          <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-10 px-5 text-[15px] bg-ink text-paper hover:bg-[#2a2a27]" data-btn-03 href="/contact?type=contractor"><span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span></a>
+          <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-10 px-5 text-[15px] bg-ink text-paper hover:bg-[#2a2a27]" href="/contact?type=contractor"><span>Set up your programme</span></a>
         </div>
         <button type="button" className="burger relative -mr-2 grid size-11 place-items-center rounded-full lg:hidden" aria-expanded="false" aria-controls="menu-mobile" aria-label="Open menu">
           <span className="grid gap-[6px]">
@@ -246,8 +246,8 @@ export default function Header() {
             </li>
           </ul>
           <div data-item="true" style={{"--i":"12"}} className="mt-auto grid gap-3 pt-10">
-            <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" data-btn-03 href="/contact?type=contractor">
-              <span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span>
+            <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" href="/contact?type=contractor">
+              <span>Set up your programme</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
                 <path d="M2.5 8h10.5M9 4l4 4-4 4" />
               </svg>

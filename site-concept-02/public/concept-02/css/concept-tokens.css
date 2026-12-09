@@ -256,9 +256,6 @@ html[dir="rtl"] [aria-labelledby="hero-title"] { --cover-shade: 270deg; }
   background: rgba(18, 19, 17, .78);
   color: #fffaf0;
 }
-[aria-labelledby="hero-title"] > .container-site:first-child .btn + .btn > .arrow {
-  display: none;
-}
 [aria-labelledby="hero-title"] > .container-site:first-child .btn + .btn:hover {
   border-color: #fffaf0;
   background: rgba(18, 19, 17, .88);
