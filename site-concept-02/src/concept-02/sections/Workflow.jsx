@@ -1,4 +1,4 @@
-import WorkflowTabs from '../components/WorkflowTabs';
+import WorkflowSteps from '../components/WorkflowSteps';
 
 export default function Workflow() {
   return (
@@ -150,7 +150,7 @@ function PaymentPanel() {
 
 function InvoiceWorkflow() {
   return (
-    <WorkflowTabs steps={[
+    <WorkflowSteps steps={[
       { label: 'The contractor approves', panel: <ApprovalPanel /> },
       { label: 'The supplier requests early payment', panel: <RequestPanel /> },
       { label: 'A licensed partner pays early', panel: <PaymentPanel /> },

@@ -7,7 +7,7 @@ export default function Highlights() {
   return (
     <section aria-labelledby="bento-title" className="py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
-        <div className="c02-section-intro">
+        <div className="c02-section-intro c02-section-intro--centered">
           <h2 id="bento-title" className="type-section">
             <span className="line-mask" data-reveal="line">
               <span className="block">{"What’s confirmed."}</span>

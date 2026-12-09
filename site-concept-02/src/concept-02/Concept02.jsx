@@ -2,7 +2,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Hero from './sections/Hero';
 import Product from './sections/Product';
-import Audience from './sections/Audience';
+import DashboardReveal from './sections/DashboardReveal';
 import Highlights from './sections/Highlights';
 import Philosophy from './sections/Philosophy';
 import Workflow from './sections/Workflow';
@@ -22,8 +22,8 @@ export default function Concept02() {
       <div className="page-enter">
         <main id="main">
           <Hero />
+          <DashboardReveal />
           <Product />
-          <Audience />
           <Highlights />
           <Philosophy />
           <Workflow />

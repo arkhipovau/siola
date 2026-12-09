@@ -29,7 +29,9 @@ export default function Audience() {
         <div className="hero-audience">
           {audiences.map(({ href, image, title, description }) => (
             <a className="hero-audience__card" href={href} key={href}>
-              <img src={`/concept-02/assets/${image}`} alt="" loading="lazy" />
+              <span className="hero-audience__media">
+                <img src={`/concept-02/assets/${image}`} alt="" />
+              </span>
               <div className="hero-audience__copy">
                 <span className="hero-audience__label">{title}</span>
                 <span className="hero-audience__desc">{description}</span>

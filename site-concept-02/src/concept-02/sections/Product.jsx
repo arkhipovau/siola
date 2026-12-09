@@ -1,9 +1,6 @@
-import DashboardReveal from './DashboardReveal';
-
 export default function Product() {
   return (
     <section aria-labelledby="cepp-title" className="c02-product">
-      <DashboardReveal />
       <div className="c02-editorial-band c02-product-summary">
         <div>
           <p className="c02-section-label">First solution</p>

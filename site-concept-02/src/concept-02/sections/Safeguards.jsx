@@ -2,7 +2,7 @@ export default function Safeguards() {
   return (
     <section aria-labelledby="safe-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
-        <div className="c02-section-intro">
+        <div className="c02-section-intro c02-section-intro--centered">
           <h2 id="safe-title" className="type-section">
             <span className="line-mask" data-reveal="line">
               <span className="block">{"Every action"}</span>
@@ -144,33 +144,20 @@ export default function Safeguards() {
             </div>
           </li>
         </ul>
-        <div aria-labelledby="why-band-title" role="region" className="mt-16 lg:mt-24">
+        <div aria-labelledby="why-band-title" role="region" className="on-dark c02-payment-stat" data-reveal="true">
+          <p className="c02-payment-stat__value">
+            <span className="sr-only">{"60 to 120 days"}</span>
+            <bdi aria-hidden="true">60–120</bdi>
+            <span aria-hidden="true">{"days"}</span>
+          </p>
           <div>
-            <div data-reveal="true" className="on-dark relative overflow-clip rounded-[28px] bg-[#0c1416] px-6 py-14 text-paper sm:px-12 lg:px-16 lg:py-20">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[620px] rounded-full bg-[radial-gradient(circle,rgba(25,201,224,0.2),transparent_65%)]" />
-              <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
-                <div className="lg:col-span-7">
-                  <p className="sr-only">{"60 to 120 days"}</p>
-                  <p aria-hidden="true" className="mt-6 font-title text-[clamp(72px,11vw,160px)] font-medium leading-[0.85] tracking-[-0.06em] text-siola-blue">
-                    <span style={{"fontVariantNumeric":"tabular-nums"}}>{"60"}</span>
-                    {"–"}
-                    <span style={{"fontVariantNumeric":"tabular-nums"}}>{"120"}</span>
-                    <span className="ml-3 align-top text-[0.3em] tracking-[-0.02em] text-paper">{"days"}</span>
-                  </p>
-                </div>
-                <div className="lg:col-span-5">
-                  <h2 id="why-band-title" className="type-card">{"That’s how long subcontractors wait for payment. Siola changes that."}</h2>
-                  <div className="mt-8">
-                    <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-siola-blue text-ink hover:bg-[#4fd7e9]" href="#philosophy">
-                      {"Why Siola"}
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
-                        <path d="M2.5 8h10.5M9 4l4 4-4 4" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <h2 id="why-band-title" className="type-card">{"That’s how long subcontractors wait for payment. Siola changes that."}</h2>
+            <a className="btn c02-dark-action" href="#philosophy">
+              {"Why Siola"}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
+                <path d="M2.5 8h10.5M9 4l4 4-4 4" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>

@@ -31,12 +31,10 @@ x-zsd:
     card-gap: "clamp(12px, 1.75vw, 24px)"
   breakpoints:
     tablet-gutter: 640px
-    workflow-split: 660px
+    workflow-split: 820px
     audience-columns: 701px
     benefit-columns: 860px
     intro-columns: 880px
-    workflow-sticky-width: 900px
-    workflow-sticky-height: 660px
     desktop-navigation: 1024px
   responsive-type:
     headline-xl: "clamp(38px, 7.4vw, 110px)"
@@ -52,7 +50,9 @@ colors:
   surface-muted: "#EDF6FC"
   line: "#D3E2EF"
   accent-neutral: "#595959"
-  active: "#283976"
+  night: "#15232D"
+  night-accent: "#B7DBE9"
+  night-action: "#D6EBF5"
   disclosure-open: "#E8ECF1"
 typography:
   headline-xl:
@@ -82,9 +82,7 @@ typography:
     lineHeight: 1.25
 spacing:
   benefit-control-height: 44px
-  workflow-control-height: 46px
   benefit-gap: 8px
-  workflow-tab-gap: 6px
   faq-item-gap: 12px
 rounded:
   card: 10px
@@ -103,13 +101,13 @@ components:
     textColor: "{colors.on-primary}"
     typography: "{typography.label-md}"
     height: "{spacing.benefit-control-height}"
-  workflow-tab:
+  workflow-current-step:
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.card}"
-    height: "{spacing.workflow-control-height}"
-  workflow-tab-selected:
-    backgroundColor: "{colors.active}"
-    textColor: "{colors.on-primary}"
+  dark-editorial-accent:
+    textColor: "{colors.night-accent}"
+  dark-primary-action:
+    backgroundColor: "{colors.night-action}"
+    textColor: "{colors.night}"
   faq:
     rounded: "{rounded.card}"
   faq-open:
@@ -120,11 +118,11 @@ components:
 
 ## Overview
 
-Open with the Blue Tones cover and CEPP dashboard. Follow with the product introduction, audiences, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
+Open with the Blue Tones cover and CEPP dashboard. Transition from the CEPP dashboard into the audience cards. Follow with the product introduction, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
 
 ## Colors
 
-Use `surface` and `on-surface` for the page. Use `on-surface-muted` for secondary copy and `line` for rules. Use `primary` and `on-primary` for blue actions. Use `accent-neutral` for heading accents and `active` for the selected workflow tab. Use `surface-muted` as a texture fallback.
+Use `surface` and `on-surface` for the page. Use `on-surface-muted` for secondary copy and `line` for rules. Use `primary` and `on-primary` for blue actions. Use `accent-neutral` for heading accents on white. Use `night` and `night-accent` to connect the payment statistic and the footer. Use `surface-muted` as a texture fallback.
 
 ## Typography
 
@@ -132,7 +130,9 @@ Use PP Fragment Sans with GeistSans and Arial as fallbacks. Use `headline-xl` on
 
 ## Layout
 
-Align section introductions, cards, comparison, and footer to the same 1152px content width. Follow the page gutter and section spacing tokens. Stack introductions on narrow screens and put explanatory copy beside headings from 880px. Use one row of audience cards when each card has room for its image, title and action. Keep one workflow preview below the tabs on narrow screens. On taller desktop screens, keep the steps visible as the previews scroll past.
+Align section introductions, cards, comparison, and footer to the same 1152px content width. Follow the page gutter and section spacing tokens. Stack introductions on narrow screens and put explanatory copy beside headings from 880px. Use one row of audience cards when each card has room for its image, title and action. Center the introductions in benefits and safeguards.
+
+Stack the workflow chapters in one column. From 820px, keep the step links beside the chapters as they scroll.
 
 ## Elevation & Depth
 
@@ -162,7 +162,11 @@ Use the line color for separators inside the product previews.
 
 ### Benefits and workflow
 
-Use grouped native disclosures with the `benefit-trigger` style. Use the shared WorkflowTabs component and apply `workflow-tab` and `workflow-tab-selected` to its states.
+Use grouped native disclosures with the `benefit-trigger` style and center the plus and minus strokes in circles. Use WorkflowSteps for the in-page links and the three invoice chapters. Mark the current chapter in the step links.
+
+### Dark sections
+
+Use `night-accent` for the payment number and the footer heading accent. Use `night-action` for the primary action on the dark surface.
 
 ### FAQ
 
@@ -172,7 +176,7 @@ Use the `faq` radius and `disclosure-open` for the `faq-open` fill. Keep the ope
 
 - Do use the local image assets and component roles when adding a section.
 - Do keep the product examples distinct from real records.
-- Do keep keyboard access to tabs, menus, and disclosures.
+- Do keep keyboard access to step links, menus, and disclosures.
 - Do use the cover grid when you add a preview.
 - Do keep the dock clear of the footer content.
 
@@ -182,4 +186,4 @@ Use the source scroll reveals and the cover-to-dock transition. Keep interaction
 
 ## Imagery
 
-Use the original station photograph for the cover. Use the existing textures for benefits, workflow previews, and safeguards.
+Use Blue Tones on the cover and the original station photograph in About. Use the existing textures for benefits, workflow previews, and safeguards.

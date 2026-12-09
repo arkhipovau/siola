@@ -1,7 +1,6 @@
 export default function PaidInDaysCard() {
   return (
     <article className="c02-benefits__panel on-dark relative min-h-[440px] overflow-clip rounded-[20px] bg-[linear-gradient(135deg,#072f36_0%,#0a5864_55%,#0e7c8a_100%)] p-6 text-paper sm:p-8">
-      <div aria-hidden="true" className="absolute -bottom-24 -right-24 size-[360px] rounded-full bg-siola-blue opacity-30 blur-[90px]" />
       <div className="relative">
         <h3 className="type-t3">{"Paid in days"}</h3>
         <p className="mt-3 max-w-[400px] text-[15px] leading-6 text-white/80">{"Funds reach the supplier within days of approval, not months. The contractor’s payment date stays the same."}</p>

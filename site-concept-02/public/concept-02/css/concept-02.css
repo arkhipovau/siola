@@ -147,8 +147,6 @@ main > .c02-product { padding-block: 0; }
 .c02-editorial-band :is(h2, p):last-child { margin-block-end: 0; }
 
 .c02-audience { background: var(--color-paper); }
-.c02-philosophy { background: var(--c02-surface-warm); }
-.c02-about { background: var(--c02-surface-quiet); }
 :is(#philosophy, #about, #cepp-dashboard) { scroll-margin-block-start: 24px; }
 
 @media (min-width: 880px) {
@@ -171,13 +169,6 @@ main > .c02-product { padding-block: 0; }
   background: var(--c02-surface-quiet);
   color: var(--color-ink);
   text-decoration: none;
-}
-.hero-audience__card > img {
-  grid-column: 1 / -1;
-  width: 100%;
-  aspect-ratio: 2;
-  object-fit: cover;
-  border-radius: var(--c02-card-radius);
 }
 .hero-audience__copy {
   display: grid;
@@ -229,8 +220,8 @@ main > .c02-product { padding-block: 0; }
   min-height: 48px;
   padding: 9px 12px 9px 14px;
   padding-inline: 14px 12px;
-  border-radius: var(--c02-card-radius);
-  background: transparent;
+  border-radius: 999px;
+  background: #e7edf2;
   color: var(--color-ink);
   font-size: 15px;
   line-height: 1.25;
@@ -238,19 +229,28 @@ main > .c02-product { padding-block: 0; }
   list-style: none;
 }
 .c02-benefits summary::-webkit-details-marker { display: none; }
-.c02-benefits summary:hover { background: #e5ebed; }
+.c02-benefits summary:hover { background: #dce6ed; }
 .c02-benefits details[open] > summary { background: var(--c02-surface-deep); color: #fff; }
 .c02-benefits summary:focus-visible { outline: 2px solid #020099; outline-offset: 3px; }
 .c02-benefits__icon {
   display: grid;
   flex: 0 0 26px;
-  height: 26px;
+  block-size: 26px;
   place-items: center;
   border-radius: 50%;
-  background: rgb(141 161 178 / .19);
+  background: rgb(141 161 178 / .22);
 }
-.c02-benefits__icon::before { content: "+"; }
-.c02-benefits details[open] .c02-benefits__icon::before { content: "−"; }
+.c02-benefits__icon::before,
+.c02-benefits__icon::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 10px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.c02-benefits__icon::after { transform: rotate(90deg); }
+.c02-benefits details[open] .c02-benefits__icon::after { opacity: 0; }
 .c02-benefits__panel {
   min-height: 0;
   margin-block: 8px 4px;
@@ -262,13 +262,14 @@ main > .c02-product { padding-block: 0; }
 .c02-benefits__panel.on-dark {
   background-image: linear-gradient(rgb(15 19 33 / .74), rgb(15 19 33 / .57)), var(--benefit-texture);
 }
-.c02-benefits details:nth-of-type(1) { --benefit-texture: url("../assets/concept-02-gradient-green.webp"); }
+.c02-benefits details:first-of-type .c02-benefits__panel {
+  background-image: linear-gradient(125deg, #07383f, #07515b 54%, #185979);
+}
 .c02-benefits details:nth-of-type(2) { --benefit-texture: url("../assets/concept-02-gradient-graphite.webp"); }
 .c02-benefits details:nth-of-type(3) { --benefit-texture: url("../assets/concept-02-gradient-blue.webp"); }
 .c02-benefits details:nth-of-type(4) .c02-benefits__panel {
   background-image: url("../assets/concept-02-gradient-gold.webp");
 }
-.c02-benefits__panel:has(.backdrop-blur-md) { min-height: 365px; }
 .c02-benefits__panel li { gap: 8px; }
 @media (max-width: 360px) {
   .c02-benefits { grid-template-columns: minmax(0, 1fr); }
@@ -285,7 +286,7 @@ main > .c02-product { padding-block: 0; }
   .c02-benefits {
     --c02-benefits-gutter: clamp(14px, 2.4vw, 28px);
     min-height: 486px;
-    grid-template-columns: minmax(0, 35%);
+    grid-template-columns: minmax(0, 33%);
   }
   .c02-benefits .c02-benefits__panel {
     position: absolute;
@@ -371,57 +372,54 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li > .gr
   border-radius: var(--c02-card-radius) !important;
 }
 
-/* Keep the selected step and its illustration together in the layout. */
+/* The steps follow a single invoice down the page. */
 .cepp-workflow {
   display: grid;
   align-items: start;
-  gap: var(--c02-card-gap);
+  gap: clamp(28px, 5vw, 72px);
 }
-.cepp-workflow__steps {
-  display: grid;
-  gap: 6px;
-}
-.cepp-workflow__steps button {
+.cepp-workflow__steps a {
   display: grid;
   grid-template-columns: 2ch minmax(0, 1fr);
   align-items: baseline;
-  gap: 10px;
-  min-height: 46px;
-  padding: 10px 12px;
-  border-radius: var(--c02-card-radius);
-  background: #edf0f5;
-  color: var(--color-ink);
-  text-align: start;
-  cursor: pointer;
+  gap: 12px;
+  padding: 14px 10px;
+  border-block-end: 1px solid var(--color-line);
+  color: var(--color-graphite);
 }
-.cepp-workflow__steps button:hover { background: #e1e9fa; }
-.cepp-workflow__steps button[aria-selected="true"] { background: #283976; color: #fff; }
-.cepp-workflow__steps button:focus-visible,
-.cepp-workflow__panels > li:focus-visible { outline: 2px solid #020099; outline-offset: 3px; }
-.cepp-workflow__number { opacity: .8; font-variant-numeric: tabular-nums; }
-.cepp-workflow .cepp-workflow__panels {
-  display: block;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
+.cepp-workflow__steps a:hover { background: var(--c02-surface-quiet); }
+.cepp-workflow__steps a[aria-current="step"] {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.cepp-workflow__steps a:focus-visible { outline: 2px solid var(--color-deep-blue); outline-offset: 3px; }
+.cepp-workflow__number { color: var(--color-graphite); font-variant-numeric: tabular-nums; }
+.cepp-workflow__panels {
+  display: grid;
+  gap: clamp(32px, 5vw, 72px);
+  min-inline-size: 0;
 }
 .cepp-workflow__panels > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
-  padding: clamp(14px, 2vw, 22px);
-  border-radius: var(--c02-card-radius);
-  background: var(--c02-card-fill);
-  box-shadow: var(--c02-card-shadow);
+  min-inline-size: 0;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--color-line);
+  scroll-margin-block-start: 36px;
 }
-.cepp-workflow__panels > li[data-active="false"] { display: none; }
 .cepp-workflow__panels > li > :is(h3, p, .c02-workflow-preview) { margin: 0; }
 .cepp-workflow__panels > li > h3 { grid-row: 2; }
-.cepp-workflow__panels > li > .c02-workflow-preview { grid-row: 4; }
+.cepp-workflow__panels > li > p:last-child { max-inline-size: 56ch; }
+.cepp-workflow__panels > li > .c02-workflow-preview {
+  grid-row: 4;
+  margin-block-start: 10px;
+}
 .c02-workflow-preview {
-  padding: clamp(10px, 2.2vw, 24px);
-  border-radius: var(--c02-card-radius);
-  background: #edf6fc var(--step-texture, url("../assets/concept-02-gradient-light.webp")) center / cover no-repeat;
+  padding: clamp(10px, 3vw, 36px);
+  border-radius: var(--c02-frame-radius);
+  background: var(--color-mist) var(--step-texture, url("../assets/concept-02-gradient-light.webp")) center / cover no-repeat;
 }
 [aria-labelledby="how-title"] .c02-workflow-card {
   background: var(--c02-card-fill);
@@ -430,14 +428,12 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li > .gr
 }
 .c02-workflow-card > [aria-hidden="true"].grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .c02-workflow-card > [aria-hidden="true"].grid > span { padding-inline: 5px; }
-[aria-labelledby="how-title"] li:nth-child(2) {
-  --step-texture: url("../assets/concept-02-gradient-blue.webp");
-}
-[aria-labelledby="how-title"] li:nth-child(3) {
-  --step-texture: url("../assets/concept-02-gradient-green.webp");
-}
-@media (min-width: 660px) {
-  .cepp-workflow { grid-template-columns: minmax(165px, .7fr) minmax(0, 1.6fr); }
+.cepp-workflow__panels > li:nth-child(2) { --step-texture: url("../assets/concept-02-gradient-blue.webp"); }
+.cepp-workflow__panels > li:nth-child(3) { --step-texture: url("../assets/concept-02-gradient-green.webp"); }
+
+@media (min-width: 820px) {
+  .cepp-workflow { grid-template-columns: minmax(190px, 1fr) minmax(0, 2.45fr); }
+  .cepp-workflow__steps { position: sticky; inset-block-start: 36px; }
 }
 
 /* Give the Shariah flow arrows a clear glass badge over the textured tile. */
@@ -640,44 +636,164 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-c
   .c02-comparison-row { grid-template-columns: var(--comparison-label) minmax(0, 1fr); }
 }
 
-.cepp-workflow__steps button {
-  border-inline-start: 3px solid transparent;
-  transition: background-color .24s, color .24s, border-color .24s;
-}
-.cepp-workflow__steps button[aria-selected="true"] {
-  border-inline-start-color: #283976;
-  background: #e2eaf1;
-  color: var(--color-ink);
-}
-@media (min-width: 900px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
-  .cepp-workflow-runway {
-    padding: clamp(22px, 3vw, 48px);
-    border-radius: var(--c02-frame-radius);
-    background: var(--c02-surface-deep);
-  }
-  .cepp-workflow__steps { position: sticky; inset-block-start: 38px; }
-  .cepp-workflow__steps button {
-    background: transparent;
-    color: #f4f6f6;
-  }
-  .cepp-workflow__steps button:hover { background: rgb(255 255 255 / .10); }
-  .cepp-workflow__steps button[aria-selected="true"] {
-    border-inline-start-color: #afc7d5;
-    background: #e2eaf1;
-    color: var(--color-ink);
-  }
-  .cepp-workflow__steps button:focus-visible { outline-color: #fff; }
-  .cepp-workflow .cepp-workflow__panels { display: grid; gap: clamp(22px, 3vw, 44px); }
-  .cepp-workflow__panels > li[data-active] {
-    display: grid;
-    scroll-margin-block-start: 38px;
-    background: #f5f8fb;
-  }
-}
-
 .c02-safeguard-grid {
   gap: var(--c02-card-gap);
   margin-block-start: 0;
 }
-.c02-safeguard-grid > li { box-shadow: var(--c02-card-shadow); }
+.c02-safeguard-grid > li > .grid.place-items-center {
+  min-block-size: 182px;
+  block-size: auto;
+  aspect-ratio: 7 / 5;
+  padding: clamp(10px, 1.3vw, 18px);
+}
+.c02-safeguard-grid > li > :last-child { padding: 16px clamp(6px, 1.3vw, 18px) 0; }
 .c02-faq-layout { gap: var(--c02-section-gap); }
+
+/* The two client-reviewed product sections use the same quiet, centered introduction. */
+main .c02-section-intro.c02-section-intro--centered {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.c02-section-intro.c02-section-intro--centered > .type-section {
+  max-inline-size: 100%;
+  text-wrap: balance;
+}
+.c02-section-intro--centered .line-mask,
+.c02-section-intro--centered .line-mask > span { display: inline-block; }
+.c02-section-intro--centered .line-mask + .line-mask { margin-inline-start: .2em; }
+
+.c02-philosophy,
+.c02-about {
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  border-radius: var(--c02-frame-radius);
+}
+.c02-philosophy .type-lead,
+.c02-about .type-lead { margin-block-start: 18px; max-inline-size: 48ch; }
+.c02-philosophy {
+  gap: clamp(24px, 5vw, 70px);
+  padding: clamp(24px, 5vw, 72px);
+  background: linear-gradient(125deg, #f2f6f8, #e4eff5);
+}
+.c02-philosophy__diagram {
+  display: grid;
+  justify-items: center;
+  padding: clamp(16px, 3vw, 34px);
+  border: 1px solid #fff;
+  border-radius: var(--c02-frame-radius);
+  background: rgb(255 255 255 / .32);
+}
+.c02-philosophy__record {
+  position: relative;
+  padding: 12px 24px;
+  border-radius: var(--c02-card-radius);
+  background: var(--c02-surface-deep);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.c02-philosophy__diagram ul {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  inline-size: min(100%, 260px);
+  margin-block-start: 24px;
+}
+.c02-philosophy__diagram ul::before {
+  position: absolute;
+  inset-block: -24px 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: #aebfce;
+  content: "";
+}
+.c02-philosophy__diagram li {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: white;
+  color: var(--color-graphite);
+  text-align: center;
+  font-size: 14px;
+}
+main > section#about { padding-block-start: 0; }
+.c02-about { background: var(--c02-surface-quiet); }
+.c02-about__copy { padding: clamp(24px, 5vw, 68px); }
+.c02-about__photo {
+  align-self: stretch;
+  min-block-size: clamp(208px, 30vw, 380px);
+  background: #34434d url("../assets/kafd-station-dusk.webp") center 52% / cover no-repeat;
+}
+@media (min-width: 820px) {
+  .c02-philosophy { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+  .c02-about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
+}
+
+.c02-payment-stat,
+.c02-footer {
+  --c02-night-glow: #b7dbe9;
+  background: radial-gradient(ellipse at 92% 0%, #345260 0%, transparent 72%), #15232d;
+  color: #f7fafc;
+}
+.c02-payment-stat {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  margin-block-start: clamp(40px, 8vw, 96px);
+  padding: clamp(24px, 5.5vw, 74px);
+  border-radius: var(--c02-frame-radius);
+}
+.c02-payment-stat__value {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+.c02-payment-stat__value bdi {
+  color: var(--c02-night-glow);
+  font-size: clamp(49px, 8vw, 122px);
+  line-height: 1;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.c02-payment-stat__value > span:last-child { color: #d1e4ee; font-size: clamp(16px, 2vw, 23px); }
+.c02-payment-stat h2 { max-inline-size: 27ch; scroll-margin-block-start: 110px; }
+.c02-payment-stat .c02-dark-action { margin-block-start: 20px; }
+@media (min-width: 740px) {
+  .c02-payment-stat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.c02-dark-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 48px;
+  max-inline-size: 100%;
+  padding: 10px clamp(14px, 2vw, 24px);
+  border: 0;
+  background: #d6ebf5;
+  color: #15232d;
+  font-size: 15px;
+  font-weight: 500;
+  --btn-accent: #ecf7fc;
+  --btn-color: #15232d;
+}
+.c02-dark-action:hover { background: #edf7fc; }
+.c02-dark-action--secondary { background: #354d5b; color: #f7fafc; }
+.c02-dark-action--secondary:hover { background: #405d6d; }
+.c02-dark-action:focus-visible { outline: 2px solid #e9f5fa; outline-offset: 4px; }
+
+.c02-footer { border-start-start-radius: 28px; border-start-end-radius: 28px; }
+.c02-footer__accent { color: var(--c02-night-glow); }
+.c02-footer .mark-px-in,
+.c02-footer .mark-core > span { background: var(--c02-night-glow); }
+.c02-footer .mark-glow { opacity: .45; }
+.c02-footer__links {
+  margin-block-start: clamp(54px, 8vw, 104px);
+  padding-block-start: clamp(22px, 4vw, 48px);
+  border-block-start: 1px solid rgb(218 237 246 / .25);
+}
+.c02-footer__links nav a:hover { color: var(--c02-night-glow); }

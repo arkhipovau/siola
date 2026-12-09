@@ -1,27 +1,27 @@
 export default function Footer() {
   return (
     <div className="bg-white">
-      <footer className="on-dark relative overflow-clip rounded-t-[24px] bg-night text-paper lg:rounded-t-[32px]">
+      <footer className="on-dark c02-footer relative overflow-clip text-paper">
         <div className="container-site pt-20 lg:pt-[120px]">
-          <section aria-labelledby="next-steps-title" className="grid items-end gap-12 lg:grid-cols-12">
+          <section aria-labelledby="next-steps-title" className="c02-footer__intro grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h2 id="next-steps-title" className="type-hero !text-[clamp(44px,5.6vw,80px)]">
                 <span className="line-mask" data-reveal="line">
                   <span className="block">{"See the programme"}</span>
                 </span>
                 <span className="line-mask" data-reveal="line" style={{"--i":"1"}}>
-                  <span className="block text-siola-blue">{"in action."}</span>
+                  <span className="block c02-footer__accent">{"in action."}</span>
                 </span>
               </h2>
               <p data-reveal="true" style={{"--i":"2"}} className="type-lead mt-6 max-w-[500px] text-white/80">{"Set up the programme for your projects, or ask your contractor to join. We reply within two business days."}</p>
               <div data-reveal="true" style={{"--i":"3"}} className="mt-9 flex flex-wrap gap-3">
-                <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-siola-blue text-ink hover:bg-[#4fd7e9]" data-btn-03 href="/contact?type=contractor">
+                <a className="btn button-03 c02-dark-action" data-btn-03 href="/contact?type=contractor">
                   <span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span>
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
                     <path d="M2.5 8h10.5M9 4l4 4-4 4" />
                   </svg>
                 </a>
-                <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-white text-ink hover:bg-sky" href="/contact?type=supplier">
+                <a className="btn c02-dark-action c02-dark-action--secondary" href="/contact?type=supplier">
                   {"Invite your contractor"}
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
                     <path d="M2.5 8h10.5M9 4l4 4-4 4" />
@@ -62,7 +62,7 @@ export default function Footer() {
               </div>
             </div>
           </section>
-          <div className="mt-24 grid gap-12 lg:mt-32 lg:grid-cols-12">
+          <div className="c02-footer__links grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="text-[16px] font-medium">{"Siola Software Solutions Company"}</p>
               <p className="mt-2 text-[14px] text-white/65">

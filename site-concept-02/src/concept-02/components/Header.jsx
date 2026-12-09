@@ -142,7 +142,7 @@ export default function Header() {
           <a className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-graphite hover:text-ink" href="/contact">{"Contact"}</a>
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
-          <a href="https://portal.siola.co" className="rounded-full px-4 py-2 text-[16px] font-medium transition-colors text-ink hover:text-deep-blue">{"Sign in"}</a>
+          <a href="https://portal.siola.co" className="whitespace-nowrap rounded-full px-4 py-2 text-[16px] font-medium transition-colors text-ink hover:text-deep-blue">{"Sign in"}</a>
           <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-10 px-5 text-[15px] bg-ink text-paper hover:bg-[#2a2a27]" data-btn-03 href="/contact?type=contractor"><span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span></a>
         </div>
         <button type="button" className="burger relative -mr-2 grid size-11 place-items-center rounded-full lg:hidden" aria-expanded="false" aria-controls="menu-mobile" aria-label="Open menu">
