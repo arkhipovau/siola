@@ -1012,3 +1012,122 @@ header nav button[aria-expanded="true"] > svg { scale: 1 -1; }
 
 .c01-overlay__cta { font-size: 14px; }
 html:not(.motion) #faq-questions { scroll-margin-block-start: 96px; }
+
+.c01-overlay,
+header nav #menu-services,
+header nav #menu-audience {
+  isolation: isolate;
+  --menu-photo: url("../assets/contractors-crane.webp");
+}
+
+header nav #menu-services { --menu-photo: url("../assets/concept-01-desk.webp"); }
+
+.c01-overlay::before,
+header nav :is(#menu-services, #menu-audience)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(110deg, rgb(17 17 16 / .86), rgb(17 17 16 / .58)),
+    var(--menu-photo) center / cover no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.c01-overlay[data-open="true"]::before,
+header nav :is(#menu-services, #menu-audience)[data-open="true"]::before {
+  animation: c01-menu-photo-in .62s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes c01-menu-photo-in {
+  from { clip-path: circle(0 at 50% 0); }
+  to { clip-path: circle(150% at 50% 0); }
+}
+
+header nav :is(#menu-services, #menu-audience) {
+  background: var(--color-night);
+  border-color: rgb(255 255 255 / .14);
+  color: #fff;
+}
+header nav :is(#menu-services, #menu-audience) :is(.text-fog, .text-graphite, .text-deep-blue, .text-siola-blue) {
+  color: rgb(255 255 255 / .88) !important;
+}
+header nav :is(#menu-services, #menu-audience) :is(.bg-sea, .bg-mist, .border-dashed) {
+  background: rgb(255 255 255 / .10) !important;
+  color: #fff;
+}
+header nav :is(#menu-services, #menu-audience) a:hover {
+  background-color: rgb(255 255 255 / .16);
+}
+header nav :is(#menu-services, #menu-audience) a:focus-visible,
+.c01-overlay a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.c01-overlay__link--small { color: rgb(255 255 255 / .9); }
+.c01-overlay__label { color: rgb(255 255 255 / .75); }
+
+@media (prefers-reduced-motion: reduce) {
+  .c01-overlay[data-open="true"]::before,
+  header nav :is(#menu-services, #menu-audience)[data-open="true"]::before { animation: none; }
+}
+
+.action-link.button-02 {
+  --button-size: 48px;
+  --button-reveal: calc(var(--button-size) + 4px);
+  --ease-out-quart: cubic-bezier(.165, .84, .44, 1);
+  --button-fill: var(--color-accent);
+  position: relative;
+  justify-content: flex-start;
+  min-block-size: var(--button-size);
+  padding-block: 0;
+  padding-inline: 0 var(--button-reveal);
+  background: transparent !important;
+}
+.action-link--quiet.button-02 { --button-fill: var(--color-mist); }
+:is(footer, .on-dark) .action-link--primary.button-02 { --button-fill: var(--color-paper); }
+
+.button-02 :is(.inner, .circle) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  block-size: var(--button-size);
+  border-radius: 999px;
+  background: var(--button-fill);
+}
+.button-02 .inner {
+  z-index: 1;
+  margin-inline-end: calc(-1 * var(--button-reveal));
+  padding-inline: calc(var(--action-padding) + var(--button-reveal) / 2);
+  white-space: nowrap;
+  transition: padding .5s var(--ease-out-quart), margin .5s var(--ease-out-quart);
+}
+.button-02 .circle {
+  position: absolute;
+  inset-inline-end: 0;
+  inline-size: var(--button-size);
+  overflow: clip;
+  scale: 0;
+  transform-origin: left center;
+  transition: scale .5s var(--ease-out-quart);
+}
+.button-02:dir(rtl) .circle { transform-origin: right center; }
+.button-02 .circle > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-100%);
+  transition: transform .3s var(--ease-out-quart) .1s;
+}
+.button-02:dir(rtl) .circle > span { transform: translateX(100%); }
+.button-02:is(:hover, :focus-visible) .inner {
+  margin-inline-end: 0;
+  padding-inline: var(--action-padding);
+}
+.button-02:is(:hover, :focus-visible) .circle { scale: 1; }
+.button-02:is(:hover, :focus-visible) .circle > span { transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .button-02 :is(.inner, .circle, .circle > span) { transition: none; }
+}
