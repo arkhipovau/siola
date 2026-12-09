@@ -21,6 +21,11 @@ footer .scroll-drift > span {
   background: linear-gradient(to bottom, rgb(255 255 255 / .14), transparent);
 }
 :root {
-  --wordmark-image: url("../assets/logo2.svg");
-  --wordmark-ratio: 171 / 50;
+  --wordmark-image: url("../assets/siola2.svg");
+  --wordmark-ratio: 968 / 245;
+}
+
+header .c02-logo {
+  block-size: clamp(21px, 2.2vw, 30px);
+  color: #fff;
 }

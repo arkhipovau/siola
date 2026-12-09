@@ -11,7 +11,10 @@ export default function Hero() {
             <span className="line-rise text-teal" style={{"--i":"1"}}>{"for construction."}</span>
           </span>
         </h1>
-        <div className="load-in mt-9 flex flex-col items-stretch justify-center gap-3 xs:flex-row xs:items-center" style={{"--d":"460"}}>
+        <p className="c02-hero-lead load-in" style={{ '--d': 320 }}>
+          Early payment on approved invoices. One shared record for contractors, suppliers and financing partners.
+        </p>
+        <div className="c02-hero-actions load-in" style={{"--d":"460"}}>
           <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" data-btn-03 href="/contact?type=contractor">
             <span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
@@ -25,27 +28,10 @@ export default function Hero() {
             </svg>
           </a>
         </div>
-        {"\n"}
-        <a className="c02-preview" href="#cepp-dashboard">
-          {"\n  "}
-          <span className="c02-preview__label">{"CEPP"}</span>
-          {"\n  "}
-          <span className="c02-preview__title">{"Early payment on approved invoices"}</span>
-          {"\n  "}
-          <span className="c02-preview__status">
-            {"\n    "}
-            <span>{"Invoice approved"}</span>
-            {"\n    "}
-            <span>{"Early payment offer"}</span>
-            {"\n  "}
-          </span>
-          {"\n  "}
-          <img className="c02-preview__arrow" src="/concept-02/assets/concept-02-preview-arrow.svg" alt="" />
-          {"\n"}
+        <a className="c02-hero-dashboard-link load-in" style={{ '--d': 620 }} href="#cepp-dashboard">
+          Explore the dashboard <span aria-hidden="true">↓</span>
         </a>
-        {"\n"}
       </div>
-      {"\n"}
     </section>
   );
 }

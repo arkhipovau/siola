@@ -7,6 +7,7 @@ export default function mountDashboardReveal() {
   if (!section) return;
 
   const stage = section.querySelector('[data-expand-stage]');
+  const panel = stage.querySelector('.c02-dashboard');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
 
@@ -22,6 +23,8 @@ export default function mountDashboardReveal() {
     const firstOut = phase(progress, .54, .63);
     const secondOut = phase(progress, .75, .84);
     const dashboard = easeOut(phase(progress, .79, .93));
+    const peek = 1 - phase(progress, 0, .14);
+    const dashboardOffset = peek * ((panel.offsetHeight - height) / 2 + 24) + (1 - dashboard) * (1 - peek) * 36;
     const lineOffset = (start, end, exit) => 115 * (1 - easeOut(phase(progress, start, end)) - exit ** 2);
 
     stage.style.cssText = `--center-width:${33.333 + opening * 66.667}%;`
@@ -29,8 +32,8 @@ export default function mountDashboardReveal() {
       + `--shade:${.18 + .46 * phase(progress, .18, .72)};`
       + `--first-y:${lineOffset(.36, .51, firstOut)}%;--first-next-y:${lineOffset(.38, .53, firstOut)}%;`
       + `--second-y:${lineOffset(.63, .72, secondOut)}%;--second-next-y:${lineOffset(.65, .74, secondOut)}%;`
-      + `--dashboard-opacity:${dashboard};--dashboard-offset:${(1 - dashboard) * 36}px;`
-      + `--dashboard-scale:${.94 + dashboard * .06};`;
+      + `--dashboard-opacity:${Math.max(peek, dashboard)};--dashboard-offset:${dashboardOffset}px;`
+      + `--dashboard-scale:${.94 + Math.max(peek, dashboard) * .06};`;
   }
 
   function schedule() {

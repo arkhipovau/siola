@@ -57,102 +57,61 @@ main .faq summary {
   border-radius: inherit;
 }
 
-/* Product preview on the photographic cover. */
+/* Centered cover over the Blue Tones palette. */
 [aria-labelledby="hero-title"] > .container-site:first-child {
-  --cover-gutter: clamp(18px, 2.3vw, 44px);
-  min-height: max(620px, 93svh);
-  justify-content: flex-end;
-  padding: clamp(120px, 23svh, 190px) var(--cover-gutter) clamp(22px, 3.2vw, 48px);
-  background-image:
-    linear-gradient(180deg, rgb(18 19 17 / .42), transparent 25%, transparent 49%, rgb(18 19 17 / .62) 100%),
-    url("../assets/kafd-station-dusk.webp");
-  background-position: center, center 44%;
+  display: flex;
+  min-block-size: clamp(580px, 83svh, 900px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(120px, 17svh, 170px) var(--editorial-gutter) clamp(32px, 7svh, 72px);
+  background:
+    linear-gradient(180deg, rgb(7 12 18 / .62), rgb(7 12 18 / .60) 52%, rgb(7 12 18 / .72)),
+    #263843 url("../assets/hero-blue-tones.webp") center 49% / cover no-repeat;
+  color: #fff;
+  text-align: center;
 }
-#hero-title {
-  max-width: 100%;
-  font-size: clamp(38px, 8vw, 116px);
-  line-height: .96;
+[aria-labelledby="hero-title"] #hero-title {
+  max-inline-size: 100%;
+  color: #fff;
+  font-size: clamp(38px, 7.4vw, 110px);
+  line-height: .98;
+  text-align: center;
 }
 #hero-title .line-mask {
   display: block;
   padding-block-end: .08em;
 }
-.c02-preview {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  width: min(100%, 455px);
-  margin-block-start: 24px;
-  padding: clamp(18px, 2.2vw, 26px);
-  padding-block-end: 82px;
-  border-radius: var(--c02-card-radius);
-  background: rgb(255 255 255 / .94);
-  color: var(--color-ink);
-  text-decoration: none;
-  box-shadow: var(--c02-card-shadow);
-  backdrop-filter: var(--c02-glass-blur);
+.c02-hero-lead {
+  max-inline-size: 49ch;
+  margin-block-start: clamp(12px, 2.5vw, 26px);
+  color: #f6f8f8;
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.45;
+  text-wrap: balance;
 }
-.c02-preview:hover { background: var(--color-paper); }
-.c02-preview:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.c02-preview__label {
-  color: #595959;
-  font-size: 12px;
-  text-transform: uppercase;
-}
-.c02-preview__title {
-  max-inline-size: 24ch;
-  font-size: clamp(21px, 2.2vw, 26px);
-  line-height: 1.18;
-}
-.c02-preview__status {
+[aria-labelledby="hero-title"] > .container-site:first-child .c02-hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 10px;
+  margin-block-start: 22px;
 }
-.c02-preview__status > span {
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: #e8effb;
-  color: #020099;
+[aria-labelledby="hero-title"] > .container-site:first-child .c02-hero-actions .btn {
+  max-inline-size: 100%;
 }
-.c02-preview__status > span + span {
-  background: rgb(17 21 43 / .06);
-  color: var(--color-ink);
+.c02-hero-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  margin-block-start: clamp(20px, 3vw, 36px);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: .3em;
 }
-.c02-preview__arrow {
-  position: absolute;
-  inset-inline-end: 20px;
-  inset-block-end: 20px;
-}
-:dir(rtl) .c02-preview__arrow { scale: -1 1; }
-
-@media (min-width: 860px) {
-  [aria-labelledby="hero-title"] > .container-site:first-child {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-content: end;
-    gap: 24px clamp(24px, 5vw, 72px);
-    min-height: 1440px;
-  }
-  [aria-labelledby="hero-title"] > .container-site:first-child > h1 {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  [aria-labelledby="hero-title"] > .container-site:first-child > div {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    margin: 0;
-  }
-  .c02-preview {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    margin: 0;
-  }
-}
+.c02-hero-dashboard-link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 
 main > .c02-product { padding-block: 0; }
 
@@ -476,7 +435,7 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li > .gr
   background: var(--c02-card-fill);
   box-shadow: var(--c02-card-shadow);
 }
-.cepp-workflow__panels > li[hidden] { display: none; }
+.cepp-workflow__panels > li[data-active="false"] { display: none; }
 .cepp-workflow__panels > li > :is(h3, p, .c02-workflow-preview) { margin: 0; }
 .cepp-workflow__panels > li > h3 { grid-row: 2; }
 .cepp-workflow__panels > li > .c02-workflow-preview { grid-row: 4; }
@@ -706,4 +665,41 @@ main [aria-labelledby="safe-title"] > .container-site > ul.mt-14.grid > li:nth-c
 @media (min-width: 640px) {
   .c02-comparison-axis { margin-inline-start: calc(10rem + 10px); }
   .c02-comparison-row { grid-template-columns: var(--comparison-label) minmax(0, 1fr); }
+}
+
+.cepp-workflow-runway { margin-block-start: clamp(24px, 4vw, 48px); }
+.cepp-workflow { margin-block-start: 0; }
+.cepp-workflow__steps button {
+  border-inline-start: 3px solid transparent;
+  transition: background-color .24s, color .24s, border-color .24s;
+}
+.cepp-workflow__steps button[aria-selected="true"] {
+  border-inline-start-color: #283976;
+  background: #e2eaf1;
+  color: var(--color-ink);
+}
+@media (min-width: 900px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .cepp-workflow-runway {
+    padding: clamp(22px, 3vw, 48px);
+    border-radius: 20px;
+    background: #202b35;
+  }
+  .cepp-workflow__steps { position: sticky; inset-block-start: 38px; }
+  .cepp-workflow__steps button {
+    background: transparent;
+    color: #f4f6f6;
+  }
+  .cepp-workflow__steps button:hover { background: rgb(255 255 255 / .10); }
+  .cepp-workflow__steps button[aria-selected="true"] {
+    border-inline-start-color: #afc7d5;
+    background: #e2eaf1;
+    color: var(--color-ink);
+  }
+  .cepp-workflow__steps button:focus-visible { outline-color: #fff; }
+  .cepp-workflow .cepp-workflow__panels { display: grid; gap: clamp(22px, 3vw, 44px); }
+  .cepp-workflow__panels > li[data-active] {
+    display: grid;
+    scroll-margin-block-start: 38px;
+    background: #f5f8fb;
+  }
 }

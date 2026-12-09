@@ -4,25 +4,7 @@ export default function Header() {
       <div aria-hidden="true" className="header-surface pointer-events-none absolute inset-0 backdrop-blur-xl backdrop-saturate-150 bg-paper/85" />
       <div className="container-site relative z-10 flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
         <a className="-m-1 rounded-lg p-1" aria-label="Siola home" href="/">
-          <span className="inline-flex items-center gap-1.5">
-            <svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40">
-              <g fill="#19C9E0">
-                <rect x="13.4" y="7" width="6" height="6" />
-                <rect x="20.6" y="7" width="6" height="6" />
-                <rect x="20.6" y="27" width="6" height="6" />
-                <rect x="13.4" y="27" width="6" height="6" />
-                <rect x="17.5" y="17.5" width="5" height="5" transform="rotate(-45 20 20)" />
-              </g>
-              <g fill="#1E8897" opacity="0.62">
-                <rect x="27" y="13.4" width="6" height="6" />
-                <rect x="27" y="20.6" width="6" height="6" />
-                <rect x="7" y="20.6" width="6" height="6" />
-                <rect x="7" y="13.4" width="6" height="6" />
-              </g>
-            </svg>
-            <span aria-hidden="true" className="font-title text-[26px] font-medium leading-none tracking-[-0.04em] text-ink">{"siola"}</span>
-            <span className="sr-only">{"Siola"}</span>
-          </span>
+          <span className="c02-logo" aria-hidden="true" />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           <a aria-current="page" className="relative rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors duration-200 text-ink" href="/">

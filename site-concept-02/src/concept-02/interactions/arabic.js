@@ -1,5 +1,7 @@
 /* Arabic copy for the shared Siola concept landing page. */
 export default {
+  "Early payment on approved invoices. One shared record for contractors, suppliers and financing partners.": "دفع مبكر للفواتير المعتمدة. سجل مشترك للمقاولين والموردين وشركاء التمويل.",
+  "Explore the dashboard": "استكشف لوحة الفواتير",
   "One shared record for Saudi construction.": "سجل مشترك لقطاع البناء في السعودية.",
   "Built for every side of the transaction.": "مصمّم لكل طرف في المعاملة.",
   "Without CEPP vs. with CEPP.": "الدفع المعتاد مقارنةً بالدفع المبكر عبر البرنامج.",
