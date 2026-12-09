@@ -506,28 +506,30 @@ footer .mark-glow {
 .c01-step-sequence {
   display: inline-flex;
   align-items: center;
-  gap: clamp(4px, .85vw, 10px);
+  gap: clamp(5px, 1.2vw, 12px);
 }
 [aria-labelledby="how-title"] > .container-site > div:has(> #how-title) { gap: 12px; }
 .c01-step-tabs button {
-  --step-label-inset: clamp(19px, 2vw, 25px);
+  --step-edge: clamp(15px, 2.1vw, 20px);
+  --step-dot-size: 6px;
+  --step-dot-gap: 8px;
+  --step-dot-space: calc(var(--step-dot-size) + var(--step-dot-gap));
   position: relative;
-  display: inline-block;
-  min-block-size: 34px;
-  padding-inline: var(--step-label-inset) clamp(8px, 1.6vw, 22px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: calc(var(--step-edge) + var(--step-dot-space) / 2);
   border-radius: 999px;
   background: rgb(235 235 235 / .8);
   color: var(--color-ink);
 }
 .c01-step-tabs button::before {
-  position: absolute;
-  inset-inline-start: calc(var(--step-label-inset) - 14px);
-  inset-block-start: 50%;
-  inline-size: 6px;
-  aspect-ratio: 1;
+  flex: none;
+  inline-size: 0;
+  block-size: var(--step-dot-size);
   border-radius: 50%;
   background: var(--step-dot, #a36733);
-  translate: 0 -50%;
   scale: 0;
   opacity: 0;
   content: "";
@@ -535,10 +537,13 @@ footer .mark-glow {
 .c01-step-tabs button:nth-of-type(2) { --step-fill: #eae6f7; --step-dot: #595592; }
 .c01-step-tabs button:nth-of-type(3) { --step-fill: #dceee6; --step-dot: #427763; }
 .c01-step-tabs button[aria-selected="true"] {
+  padding-inline: var(--step-edge);
   background: var(--step-fill, #f1e7d8);
   color: var(--color-ink);
 }
 .c01-step-tabs button[aria-selected="true"]::before {
+  inline-size: var(--step-dot-size);
+  margin-inline-end: var(--step-dot-gap);
   scale: 1;
   opacity: 1;
 }
@@ -548,8 +553,9 @@ footer .mark-glow {
 }
 .c01-step-arrow { display: inline-block; font-size: .82em; }
 .c01-step-arrow:dir(rtl) { scale: -1 1; }
-@media (any-pointer: coarse) {
-  .c01-step-tabs button { min-block-size: 44px; }
+@media (max-width: 380px) {
+  .c01-step-tabs button { --step-edge: 11px; }
+  .c01-step-arrow { display: none; }
 }
 .c01-step-peek {
   position: absolute;
@@ -584,11 +590,14 @@ footer .mark-glow {
 }
 .c01-card-dot:focus-visible,
 .c01-card-play:focus-visible,
-.c01-step-tabs button:focus-visible,
 .c01-safeguard-buttons button:focus-visible,
 .c01-steps > li:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+.c01-step-tabs button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
 }
 [aria-labelledby="how-title"] .c01-steps {
   grid-template-columns: minmax(0, 1fr);
