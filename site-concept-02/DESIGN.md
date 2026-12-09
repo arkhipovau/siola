@@ -1,0 +1,184 @@
+---
+version: alpha
+name: Siola Concept 02
+description: A photographic construction software homepage with a CEPP preview and compact bottom navigation.
+x-zsd:
+  profile: "0.1"
+  kind: project
+  source:
+    method: hybrid
+    captured: 2026-12-08
+    paths:
+      - ../vercel-site-copy/concept-02.html
+      - ../vercel-site-copy/css/concept-02.css
+      - ../vercel-site-copy/css/concept-02-dock.css
+      - public/concept-02/css/concept-02.css
+  review:
+    status: draft
+  implementation:
+    token-source: public/concept-02/css/concept-tokens.css
+    component-sources: [src/concept-02]
+    style-sources: [public/concept-02/css]
+    font-assets: [public/concept-02/fonts]
+    image-assets: [public/concept-02/assets]
+  layout:
+    content-max: 1312px
+    viewport-min: 320px
+    gutter-mobile: 16px
+    gutter-tablet: 32px
+    gutter-desktop: 64px
+    editorial-content-max: 1152px
+    cover-preview-max: 455px
+    section-space: "clamp(54px, 7vw, 105px)"
+  breakpoints:
+    tablet-gutter: 640px
+    workflow-split: 660px
+    audience-columns: 701px
+    cover-and-benefits-split: 860px
+    desktop-navigation: 1024px
+  responsive-type:
+    headline-xl: "clamp(38px, 8vw, 116px)"
+    headline-lg: "clamp(30px, 4.11vw, 42px)"
+    headline-md: "clamp(20px, 1.8vw, 25px)"
+    cover-preview-title: "clamp(21px, 2.2vw, 26px)"
+    cover-intro: "clamp(17px, 1.95vw, 27px)"
+colors:
+  primary: "#020099"
+  on-primary: "#FFFFFF"
+  surface: "#FFFFFF"
+  on-surface: "#11152B"
+  on-surface-muted: "#465371"
+  surface-muted: "#EDF6FC"
+  line: "#D3E2EF"
+  accent-neutral: "#595959"
+  active: "#283976"
+  disclosure-open: "#E8ECF1"
+typography:
+  headline-xl:
+    fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
+    fontSize: 116px
+    fontWeight: 300
+    lineHeight: 0.96
+  headline-lg:
+    fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
+    fontSize: 42px
+    fontWeight: 300
+    lineHeight: 1.119
+  headline-md:
+    fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
+    fontSize: 25px
+    fontWeight: 300
+    lineHeight: 1.16
+  body-md:
+    fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
+    fontSize: 14px
+    fontWeight: 300
+    lineHeight: 1.5
+  label-md:
+    fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.25
+spacing:
+  benefit-control-height: 44px
+  workflow-control-height: 46px
+  benefit-gap: 8px
+  workflow-tab-gap: 6px
+  faq-item-gap: 12px
+rounded:
+  card: 10px
+  button: 14px
+  menu: 18px
+components:
+  editorial-accent:
+    textColor: "{colors.accent-neutral}"
+  audience-description:
+    textColor: "{colors.on-surface-muted}"
+  workflow-preview:
+    backgroundColor: "{colors.surface-muted}"
+  programme-divider:
+    backgroundColor: "{colors.line}"
+  benefit-trigger:
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-md}"
+    height: "{spacing.benefit-control-height}"
+  workflow-tab:
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.card}"
+    height: "{spacing.workflow-control-height}"
+  workflow-tab-selected:
+    backgroundColor: "{colors.active}"
+    textColor: "{colors.on-primary}"
+  faq:
+    rounded: "{rounded.card}"
+  faq-open:
+    backgroundColor: "{colors.disclosure-open}"
+---
+
+# Siola Concept 02
+
+## Overview
+
+Open with the station cover, a CEPP preview, and the company headline. Follow with the company introduction, audience cards, benefits, workflow, safeguards, FAQ, and footer. Use the [layout measurements](DESIGN-MEASUREMENTS.md) for sizes and breakpoint behavior.
+
+## Colors
+
+Use `surface` and `on-surface` for the page. Use `on-surface-muted` for secondary copy and `line` for rules. Use `primary` and `on-primary` for blue actions. Use `accent-neutral` for heading accents and `active` for the selected workflow tab. Use `surface-muted` as a texture fallback.
+
+## Typography
+
+Use PP Fragment Sans with GeistSans and Arial as fallbacks. Use `headline-xl` on the photographic cover, `headline-lg` for section titles, and `headline-md` for card titles. Use `body-md` for section introductions and `label-md` for benefit controls. Balance short editorial headings and let labels wrap. Keep the Arabic route in RTL.
+
+## Layout
+
+Use the page container for product sections and the editorial gutter for the cover introduction and audience cards. Move the benefit panel to the right on wider screens. Keep the workflow preview below the tabs on narrow screens and beside the tabs when there is room.
+
+## Elevation & Depth
+
+Use translucent filled surfaces and a soft shadow for inset UI. Keep the dock opaque enough to read over the page.
+
+## Shapes
+
+Use `card` for product cards and FAQ, `button` for primary actions, and `menu` for the dock and mobile menu. Use pill corners for status labels and benefit selectors.
+
+## Components
+
+### Cover and navigation
+
+Keep the compact preview clickable. Move navigation to the fixed bottom dock after the photo cover scrolls out of view.
+
+### Editorial accent
+
+Apply the neutral accent to the second line of editorial headings.
+
+### Audience cards
+
+Use the muted text color for card descriptions.
+
+### Programme dividers
+
+Use the line color for separators inside the product previews.
+
+### Benefits and workflow
+
+Use grouped native disclosures with the `benefit-trigger` style. Use the shared WorkflowTabs component and apply `workflow-tab` and `workflow-tab-selected` to its states.
+
+### FAQ
+
+Use the `faq` radius and `disclosure-open` for the `faq-open` fill. Keep the open state and focus visible.
+
+## Do's and Don'ts
+
+- Do use the local image assets and component roles when adding a section.
+- Do keep the product examples distinct from real records.
+- Do keep keyboard access to tabs, menus, and disclosures.
+- Do use the cover grid when you add a preview.
+- Do keep the dock clear of the footer content.
+
+## Motion
+
+Use the source scroll reveals and the cover-to-dock transition. Keep interaction content visible when users prefer reduced motion.
+
+## Imagery
+
+Use the original station photograph for the cover. Use the existing textures for benefits, workflow previews, and safeguards.

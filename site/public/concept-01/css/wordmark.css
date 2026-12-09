@@ -1,0 +1,26 @@
+header > .container-site > a:first-child span[aria-hidden="true"],
+.hero-nav .hero-logo > span,
+footer .scroll-drift > span {
+  display: block;
+  flex: none;
+  block-size: 22px;
+  aspect-ratio: var(--wordmark-ratio);
+  background-color: currentColor;
+  mask: var(--wordmark-image) center / contain no-repeat;
+  font-size: 0 !important;
+}
+
+.hero-nav .hero-logo > span {
+  color: inherit;
+}
+
+footer .scroll-drift > span {
+  inline-size: min(100%, 860px);
+  block-size: auto;
+  margin-block-end: 0 !important;
+  background: linear-gradient(to bottom, rgb(255 255 255 / .14), transparent);
+}
+:root {
+  --wordmark-image: url("../assets/logo1.svg");
+  --wordmark-ratio: 205 / 76;
+}

@@ -1,0 +1,41 @@
+import MobileMenu from './components/MobileMenu';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Hero from './sections/Hero';
+import Philosophy from './sections/Philosophy';
+import Audience from './sections/Audience';
+import Highlights from './sections/Highlights';
+import HowItWorks from './sections/HowItWorks';
+import PaymentComparison from './sections/PaymentComparison';
+import Safeguards from './sections/Safeguards';
+import Faq from './sections/Faq';
+import ConceptInteractions from './ConceptInteractions';
+
+export default function Concept01() {
+  return (
+    <>
+      <a
+        className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-full bg-ink px-5 py-3 font-medium text-paper focus:translate-y-0 type-body"
+        href="#main"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <MobileMenu />
+      <div className="page-enter">
+        <main id="main">
+          <Hero />
+          <Philosophy />
+          <Audience />
+          <Highlights />
+          <HowItWorks />
+          <PaymentComparison />
+          <Safeguards />
+          <Faq />
+        </main>
+        <Footer />
+      </div>
+      <ConceptInteractions />
+    </>
+  );
+}

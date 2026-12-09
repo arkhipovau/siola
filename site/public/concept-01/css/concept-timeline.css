@@ -1,0 +1,90 @@
+[aria-labelledby="compare-title"] {
+  container-type: inline-size;
+}
+
+[aria-labelledby="compare-title"] .container-site > div:has(> figure) {
+  padding: 0;
+  background: transparent;
+}
+
+[aria-labelledby="compare-title"] figure {
+  display: grid;
+  align-content: center;
+  gap: clamp(24px, 4vw, 56px);
+  min-block-size: clamp(360px, 64svh, 650px);
+  margin-inline: calc((100% - 100cqw) / 2);
+  padding: clamp(40px, 7vw, 112px) max(var(--gutter, 24px), calc((100cqw - 1312px) / 2));
+  background: linear-gradient(180deg, transparent, var(--color-mist));
+}
+
+[aria-labelledby="compare-title"] figure > .grid {
+  position: relative;
+  direction: ltr;
+  gap: 12px 24px;
+}
+
+[aria-labelledby="compare-title"] figure .wait-line {
+  background: var(--color-fog);
+}
+[aria-labelledby="compare-title"] figure .cepp-bar {
+  background: var(--color-line);
+  color: var(--color-ink);
+}
+[aria-labelledby="compare-title"] figure > .grid > p {
+  color: var(--color-ink) !important;
+  font-size: clamp(15px, 1.25vw, 18px) !important;
+  font-weight: 500;
+}
+[aria-labelledby="compare-title"] figure figcaption {
+  margin-block-start: 0;
+}
+
+[aria-labelledby="compare-title"] table {
+  margin-block-start: clamp(20px, 3vw, 36px);
+  overflow: clip;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  background: var(--color-mist);
+  text-align: start;
+}
+[aria-labelledby="compare-title"] table :is(th, td) {
+  padding: 14px clamp(12px, 1.8vw, 24px);
+  text-align: start;
+}
+[aria-labelledby="compare-title"] table thead th { color: var(--color-ink); }
+[aria-labelledby="compare-title"] table tbody td { color: var(--color-graphite); }
+[aria-labelledby="compare-title"] table tbody td:last-child {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+@media (max-width: 639px) {
+  [aria-labelledby="compare-title"] table tbody tr { padding: 10px 0 0; gap: 0; }
+  [aria-labelledby="compare-title"] table tbody th { padding-block: 4px; }
+  [aria-labelledby="compare-title"] table tbody td { padding-block: 6px 12px; }
+}
+
+[aria-labelledby="compare-title"] figure .grid > :is(p, div) :is(span, .cepp-bar):dir(rtl),
+[aria-labelledby="compare-title"] figure .grid > p:dir(rtl) {
+  direction: rtl;
+}
+
+@media (min-width: 640px) {
+  [aria-labelledby="compare-title"] figure > .grid {
+    grid-template-columns: minmax(124px, 14%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(104px, 12vw) minmax(112px, 12vw);
+    isolation: isolate;
+  }
+  [aria-labelledby="compare-title"] figure > .grid::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    grid-area: 1 / 2 / -1 / -1;
+    inset: 30px 0 0;
+    border-inline-end: 1px solid var(--color-line);
+    background: linear-gradient(to right, var(--color-line) 1px, transparent 1px) left / 33.333% 100% repeat-x;
+  }
+  [aria-labelledby="compare-title"] figure > .grid > div:is(:nth-child(4), :nth-child(6)) {
+    block-size: 100%;
+  }
+}

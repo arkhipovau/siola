@@ -1,0 +1,102 @@
+export default function mountHighlights() {
+  const track = document.querySelector('[aria-labelledby="bento-title"] > .container-site > div:has(> article)');
+  if (!track || track.classList.contains('c01-highlights')) return;
+  const cards = Array.from(track.children);
+  if (cards.length < 2) return;
+
+  track.classList.add('c01-highlights');
+  const controls = document.createElement('div');
+  controls.className = 'c01-card-controls';
+  const dots = document.createElement('div');
+  dots.className = 'c01-card-dots';
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', 'Choose a feature');
+  const play = document.createElement('button');
+  play.type = 'button';
+  play.className = 'c01-card-play';
+  play.setAttribute('aria-label', 'Play cards');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  let playing = false;
+  let visible = false;
+  let timer;
+
+  function goTo(index) {
+    const bounds = track.getBoundingClientRect();
+    const card = cards[index].getBoundingClientRect();
+    const offset = (card.left + card.right - bounds.left - bounds.right) / 2;
+    track.scrollTo({
+      left: track.scrollLeft + offset,
+      behavior: reduced.matches ? 'instant' : 'smooth'
+    });
+  }
+
+  function updateTimer() {
+    clearInterval(timer);
+    if (playing && visible && !document.hidden) {
+      timer = setInterval(advance, 5600);
+    }
+  }
+
+  function advance() {
+    goTo((active + 1) % cards.length);
+  }
+
+  function setPlaying(next) {
+    playing = next;
+    play.dataset.playing = String(playing);
+    play.setAttribute('aria-label', playing ? 'Pause cards' : 'Play cards');
+    updateTimer();
+  }
+
+  const buttons = cards.map((card, index) => {
+    card.removeAttribute('data-reveal');
+    card.id = 'c01-highlight-' + (index + 1);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'c01-card-dot';
+    button.setAttribute('aria-label', card.querySelector('h3').textContent.trim());
+    button.setAttribute('aria-controls', card.id);
+    button.setAttribute('aria-current', String(index === active));
+    button.addEventListener('click', () => {
+      setPlaying(false);
+      goTo(index);
+    });
+    return button;
+  });
+
+  track.addEventListener('scroll', () => {
+    const bounds = track.getBoundingClientRect();
+    const middle = (bounds.left + bounds.right) / 2;
+    let closest = 0;
+    let best = Infinity;
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs((rect.left + rect.right) / 2 - middle);
+      if (distance < best) {
+        closest = index;
+        best = distance;
+      }
+    });
+    if (closest === active) return;
+    buttons[active].setAttribute('aria-current', 'false');
+    active = closest;
+    buttons[active].setAttribute('aria-current', 'true');
+  }, { passive: true });
+
+  play.addEventListener('click', () => {
+    setPlaying(!playing);
+    if (playing) advance();
+  });
+  track.addEventListener('pointerdown', () => setPlaying(false), { passive: true });
+  track.addEventListener('focusin', () => setPlaying(false));
+  document.addEventListener('visibilitychange', updateTimer);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateTimer();
+  });
+  observer.observe(track);
+  dots.append(...buttons);
+  controls.append(dots, play);
+  track.after(controls);
+}

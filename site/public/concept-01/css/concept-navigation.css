@@ -1,0 +1,60 @@
+@font-face {
+  font-family: "Siola Arabic";
+  src: url("../fonts/ReadexPro-500-arabic.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* The logo provides the home link independently of all menus. */
+nav a:is([href="/"], [href="#philosophy"]),
+nav li:has(> a:is([href="/"], [href="#philosophy"])) {
+  display: none !important;
+}
+
+header .concept-language {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 5px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.25;
+}
+header .concept-language[lang="ar"] {
+  font-family: "Siola Arabic", Arial, sans-serif !important;
+  letter-spacing: normal !important;
+}
+header .concept-language:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+header .concept-language:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+header .concept-language--mobile {
+  margin-inline-start: auto;
+  margin-inline-end: -10px;
+}
+@media (min-width: 1024px) {
+  header .concept-language--mobile { display: none; }
+  header > .container-site > nav { position: relative; }
+  header > .container-site > nav > div:has(> .dropdown) { position: static; }
+}
+
+html[lang="ar"] :is(body, a, button, h1, h2, h3, h4, p, span, li, dd, dt, td, th, figcaption) {
+  font-family: "Siola Arabic", Arial, sans-serif !important;
+  letter-spacing: normal !important;
+}
+html[lang="ar"] :is(#hero-title, .type-section, .type-card, .type-t3) {
+  line-height: 1.25 !important;
+}
+html[lang="ar"] :is(.text-left, .cepp-workflow__steps button, .cepp-overview__activity) {
+  text-align: start;
+}
+html[lang="ar"] .text-right { text-align: end; }
+html[lang="ar"] .figures { direction: ltr; unicode-bidi: isolate; }
+html[lang="ar"] a .arrow { scale: -1 1; }
