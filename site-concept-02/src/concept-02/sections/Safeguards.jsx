@@ -2,8 +2,8 @@ export default function Safeguards() {
   return (
     <section aria-labelledby="safe-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h2 id="safe-title" className="type-section lg:col-span-8">
+        <div className="c02-section-intro">
+          <h2 id="safe-title" className="type-section">
             <span className="line-mask" data-reveal="line">
               <span className="block">{"Every action"}</span>
             </span>
@@ -11,9 +11,9 @@ export default function Safeguards() {
               <span className="block text-teal">{"on record."}</span>
             </span>
           </h2>
-          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Four safeguards sit under every invoice, so contractors, suppliers and partners work from the same record."}</p>
+          <p data-reveal="true" style={{"--i":"2"}} className="type-lead text-graphite">{"Four safeguards sit under every invoice, so contractors, suppliers and partners work from the same record."}</p>
         </div>
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <ul className="c02-safeguard-grid mt-14 grid sm:grid-cols-2 lg:grid-cols-4">
           <li data-reveal="true" style={{"--i":"0"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">
             <div className="grid h-[220px] place-items-center bg-mist px-6">
               <div className="w-full max-w-[230px] rounded-[10px] border border-line bg-white p-4 shadow-[0_10px_30px_-18px_rgb(13_13_12/0.3)]">

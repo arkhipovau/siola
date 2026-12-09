@@ -7,8 +7,8 @@ export default function Highlights() {
   return (
     <section aria-labelledby="bento-title" className="py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h2 id="bento-title" className="type-section lg:col-span-8">
+        <div className="c02-section-intro">
+          <h2 id="bento-title" className="type-section">
             <span className="line-mask" data-reveal="line">
               <span className="block">{"What’s confirmed."}</span>
             </span>
@@ -16,7 +16,7 @@ export default function Highlights() {
               <span className="block text-teal">{"What happens next."}</span>
             </span>
           </h2>
-          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Every invoice: approved, verified, recorded. Licensed partners provide the financing."}</p>
+          <p data-reveal="true" style={{"--i":"2"}} className="type-lead text-graphite">{"Every invoice: approved, verified, recorded. Licensed partners provide the financing."}</p>
         </div>
         <div className="c02-benefits">
           {"\n"}

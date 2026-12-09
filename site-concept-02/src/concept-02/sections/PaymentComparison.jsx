@@ -10,7 +10,7 @@ export default function PaymentComparison() {
   return (
     <section aria-labelledby="compare-title" className="c02-comparison">
       <div className="container-site">
-        <div className="c02-comparison-intro">
+        <div className="c02-section-intro">
           <p className="c02-section-label">Payment timeline</p>
           <h2 id="compare-title" className="type-section">Without CEPP vs. with CEPP.</h2>
           <p className="type-lead">Same invoice, same contractor, same terms. The only difference is when the supplier or subcontractor gets paid.</p>

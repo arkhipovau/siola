@@ -4,8 +4,8 @@ export default function Workflow() {
   return (
     <section aria-labelledby="how-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h2 id="how-title" className="type-section lg:col-span-8">
+        <div className="c02-section-intro">
+          <h2 id="how-title" className="type-section">
             <span className="line-mask" data-reveal="line">
               <span className="block">{"One invoice,"}</span>
             </span>
@@ -13,7 +13,7 @@ export default function Workflow() {
               <span className="block text-teal">{"three steps."}</span>
             </span>
           </h2>
-          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Three steps on one shared record. The contractor approves, the supplier requests, and a licensed partner pays early."}</p>
+          <p data-reveal="true" style={{"--i":"2"}} className="type-lead text-graphite">{"Three steps on one shared record. The contractor approves, the supplier requests, and a licensed partner pays early."}</p>
         </div>
         <InvoiceWorkflow />
       </div>

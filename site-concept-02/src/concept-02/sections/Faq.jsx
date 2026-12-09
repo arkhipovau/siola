@@ -2,7 +2,7 @@ export default function Faq() {
   return (
     <section aria-labelledby="faq-title" className="py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="c02-faq-layout grid lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="faq-title" className="type-section">
               <span className="line-mask" data-reveal="line">

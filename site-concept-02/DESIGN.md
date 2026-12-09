@@ -22,26 +22,27 @@ x-zsd:
     font-assets: [public/concept-02/fonts]
     image-assets: [public/concept-02/assets]
   layout:
-    content-max: 1312px
+    content-max: 1152px
     viewport-min: 320px
-    gutter-mobile: 16px
-    gutter-tablet: 32px
-    gutter-desktop: 64px
-    editorial-content-max: 1152px
-    cover-preview-max: 455px
-    section-space: "clamp(54px, 7vw, 105px)"
+    page-gutter: "clamp(18px, 4.25vw, 56px)"
+    dashboard-max: 880px
+    section-space: "clamp(56px, 7.25vw, 104px)"
+    section-intro-gap: "clamp(24px, 4vw, 48px)"
+    card-gap: "clamp(12px, 1.75vw, 24px)"
   breakpoints:
     tablet-gutter: 640px
     workflow-split: 660px
     audience-columns: 701px
-    cover-and-benefits-split: 860px
+    benefit-columns: 860px
+    intro-columns: 880px
+    workflow-sticky-width: 900px
+    workflow-sticky-height: 660px
     desktop-navigation: 1024px
   responsive-type:
-    headline-xl: "clamp(38px, 8vw, 116px)"
-    headline-lg: "clamp(30px, 4.11vw, 42px)"
+    headline-xl: "clamp(38px, 7.4vw, 110px)"
+    headline-lg: "clamp(32px, 4.1vw, 52px)"
     headline-md: "clamp(20px, 1.8vw, 25px)"
-    cover-preview-title: "clamp(21px, 2.2vw, 26px)"
-    cover-intro: "clamp(17px, 1.95vw, 27px)"
+    cover-intro: "clamp(16px, 1.6vw, 22px)"
 colors:
   primary: "#020099"
   on-primary: "#FFFFFF"
@@ -56,14 +57,14 @@ colors:
 typography:
   headline-xl:
     fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
-    fontSize: 116px
+    fontSize: 110px
     fontWeight: 300
-    lineHeight: 0.96
+    lineHeight: 0.98
   headline-lg:
     fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
-    fontSize: 42px
+    fontSize: 52px
     fontWeight: 300
-    lineHeight: 1.119
+    lineHeight: 1.09
   headline-md:
     fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
     fontSize: 25px
@@ -119,7 +120,7 @@ components:
 
 ## Overview
 
-Open with the station cover, a CEPP preview, and the company headline. Follow with the company introduction, audience cards, benefits, workflow, safeguards, FAQ, and footer. Use the [layout measurements](DESIGN-MEASUREMENTS.md) for sizes and breakpoint behavior.
+Open with the Blue Tones cover and CEPP dashboard. Follow with the product introduction, audiences, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
 
 ## Colors
 
@@ -131,7 +132,7 @@ Use PP Fragment Sans with GeistSans and Arial as fallbacks. Use `headline-xl` on
 
 ## Layout
 
-Use the page container for product sections and the editorial gutter for the cover introduction and audience cards. Move the benefit panel to the right on wider screens. Keep the workflow preview below the tabs on narrow screens and beside the tabs when there is room.
+Align section introductions, cards, comparison, and footer to the same 1152px content width. Follow the page gutter and section spacing tokens. Stack introductions on narrow screens and put explanatory copy beside headings from 880px. Use one row of audience cards when each card has room for its image, title and action. Keep one workflow preview below the tabs on narrow screens. On taller desktop screens, keep the steps visible as the previews scroll past.
 
 ## Elevation & Depth
 
