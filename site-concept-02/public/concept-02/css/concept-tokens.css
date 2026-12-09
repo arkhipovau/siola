@@ -269,13 +269,13 @@ header :is(.dropdown, .mobile-panel) .text-fog { color: #655d53; }
 /* Editorial scale, with a large feature above the smaller cards. */
 main .type-section {
   color: var(--color-ink);
-  font-size: clamp(32px, 4.1vw, 52px);
+  font-size: clamp(30px, 3.15vw, 45px);
   font-weight: 300;
   line-height: 1.09;
   letter-spacing: -.015em;
   text-wrap: balance;
 }
-main .type-lead { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.48; }
+main .type-lead { font-size: clamp(16px, 1.4vw, 17px); line-height: 1.48; }
 :is(main, footer) .type-lead {
   font-weight: 300;
   letter-spacing: -.018em;

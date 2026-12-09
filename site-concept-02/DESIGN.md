@@ -37,8 +37,8 @@ x-zsd:
     intro-columns: 880px
     desktop-navigation: 1024px
   responsive-type:
-    headline-xl: "clamp(38px, 7.4vw, 110px)"
-    headline-lg: "clamp(32px, 4.1vw, 52px)"
+    headline-xl: "clamp(36px, 4.6vw, 68px)"
+    headline-lg: "clamp(30px, 3.15vw, 45px)"
     headline-md: "clamp(20px, 1.8vw, 25px)"
     cover-intro: "clamp(16px, 1.6vw, 22px)"
 colors:
@@ -57,12 +57,12 @@ colors:
 typography:
   headline-xl:
     fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
-    fontSize: 110px
+    fontSize: 68px
     fontWeight: 300
     lineHeight: 0.98
   headline-lg:
     fontFamily: "PP Fragment Sans, GeistSans, Arial, sans-serif"
-    fontSize: 52px
+    fontSize: 45px
     fontWeight: 300
     lineHeight: 1.09
   headline-md:
@@ -118,7 +118,7 @@ components:
 
 ## Overview
 
-Open with a single Blue Tones cover that contains the headline and CEPP dashboard. On wide screens, use a cover of up to 1500px. Reveal Sand and Celadon side panels as the cover narrows, then settle into the three audience cards. Follow with the product introduction, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
+Open with a single Blue Tones cover that contains the headline and CEPP dashboard. On wide screens, use a cover of up to 1500px. Reveal Sand and Celadon side panels as the cover narrows, then settle into the three audience cards with their color textures. Follow with the product introduction, benefits, philosophy, workflow, payment comparison, safeguards, company introduction, FAQ, and footer.
 
 ## Colors
 

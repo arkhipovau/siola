@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="container-site pt-20 lg:pt-[120px]">
           <section aria-labelledby="next-steps-title" className="c02-footer__intro grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 id="next-steps-title" className="type-hero !text-[clamp(44px,5.6vw,80px)]">
+              <h2 id="next-steps-title" className="type-hero">
                 <span className="line-mask" data-reveal="line">
                   <span className="block">{"See the programme"}</span>
                 </span>
