@@ -22,12 +22,10 @@ export default function mountDashboardReveal() {
     const ordered = slots.map(slot => ({ slot, rect: slot.getBoundingClientRect() }));
     ordered.sort((a, b) => a.rect.left - b.rect.left);
 
-    const gap = Math.min(10, width * .008);
-    const shutterWidth = (width - 2 * gap) / 3;
+    const shutterWidth = width / 3;
     geometry = {
       width,
       height,
-      gap,
       shutterWidth,
       dashboardWidth: dashboard.offsetWidth,
       radius: parseFloat(getComputedStyle(ordered[0].slot).getPropertyValue('--c02-card-radius')),
@@ -45,40 +43,53 @@ export default function mountDashboardReveal() {
   function render() {
     frame = 0;
     if (!geometry) measure();
-    const { width, height, gap, shutterWidth, dashboardWidth, radius, photos } = geometry;
+    const { width, height, shutterWidth, dashboardWidth, radius, photos } = geometry;
     const bounds = section.getBoundingClientRect();
     const travel = bounds.height - stage.offsetHeight;
     const progress = clamp((height - stage.offsetHeight - bounds.top) / Math.max(1, travel));
     if (progress === previousProgress) return;
     previousProgress = progress;
 
-    const open = smooth(phase(progress, .08, .54));
-    const shrink = smooth(phase(progress, .53, .92));
-    const cover = 1 - smooth(phase(progress, .46, .70));
-    const copy = smooth(phase(progress, .82, .96));
+    const open = smooth(phase(progress, .08, .52));
+    const shrink = smooth(phase(progress, .51, .95));
+    const cover = 1 - smooth(phase(progress, .52, .87));
+    const copy = smooth(phase(progress, .79, .96));
     const sideWidth = shutterWidth * open;
-    const centerInset = (shutterWidth + gap) * open;
-
-    const centerWidth = width - 2 * centerInset;
-    const dashboardScale = Math.min(1, (centerWidth - 36) / dashboardWidth);
+    const centerWidth = width - 2 * sideWidth;
+    const dashboardTravel = smooth(phase(progress, .05, .59));
+    const dashboardScale = Math.min(mix(1, .44, dashboardTravel), (centerWidth - 36) / dashboardWidth);
 
     stage.style.setProperty('--dashboard-scale', dashboardScale);
-    stage.style.setProperty('--opening-inset', `${centerInset}px`);
-    stage.style.setProperty('--opening-radius', `${radius * open}px`);
+    stage.style.setProperty('--dashboard-visibility', 1 - smooth(phase(progress, .36, .63)));
     stage.style.setProperty('--opening-visibility', cover);
-    stage.style.setProperty('--shutter-tint', 1 - smooth(phase(progress, .42, .80)));
+    stage.style.setProperty('--shutter-tint', 1 - smooth(phase(progress, .44, .88)));
     stage.style.setProperty('--audience-visibility', copy);
     section.toggleAttribute('data-links-ready', progress >= .96);
     section.toggleAttribute('data-opening-hidden', cover === 0);
 
     photos.forEach(({ photo, slotLeft, slotTop, width: finalWidth, height: finalHeight }, index) => {
-      const openingLeft = [0, centerInset, width - sideWidth][index];
+      const openingLeft = [0, sideWidth, width - sideWidth][index];
       const openingWidth = index === 1 ? centerWidth : sideWidth;
-      photo.style.setProperty('--photo-left', `${mix(openingLeft - slotLeft, 0, shrink)}px`);
-      photo.style.setProperty('--photo-top', `${mix(-slotTop, 0, shrink)}px`);
-      photo.style.setProperty('--photo-width', `${mix(openingWidth, finalWidth, shrink)}px`);
-      photo.style.setProperty('--photo-height', `${mix(height, finalHeight, shrink)}px`);
-      photo.style.setProperty('--photo-radius', `${radius * shrink}px`);
+      const photoLeft = mix(openingLeft, slotLeft, shrink);
+      const photoTop = slotTop * shrink;
+      const photoWidth = mix(openingWidth, finalWidth, shrink);
+      const photoHeight = mix(height, finalHeight, shrink);
+      const photoRadius = radius * shrink;
+      photo.style.setProperty('--photo-left', `${photoLeft - slotLeft}px`);
+      photo.style.setProperty('--photo-top', `${photoTop - slotTop}px`);
+      photo.style.setProperty('--photo-width', `${photoWidth}px`);
+      photo.style.setProperty('--photo-height', `${photoHeight}px`);
+      photo.style.setProperty('--photo-radius', `${photoRadius}px`);
+
+      if (index === 1) {
+        // Keep the cover and the center photo on the same edges as they crossfade.
+        const exposedTop = (stage.offsetHeight - height) * smooth(phase(progress, .22, .51));
+        stage.style.setProperty('--opening-left', `${photoLeft}px`);
+        stage.style.setProperty('--opening-right', `${width - photoLeft - photoWidth}px`);
+        stage.style.setProperty('--opening-top', `${exposedTop + photoTop}px`);
+        stage.style.setProperty('--opening-bottom', `${height - photoTop - photoHeight}px`);
+        stage.style.setProperty('--opening-radius', `${photoRadius}px`);
+      }
     });
   }
 

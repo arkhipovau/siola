@@ -196,11 +196,9 @@ header :is(.dropdown, .mobile-panel) .text-fog { color: #655d53; }
 /* Full-width photographic cover. */
 [aria-labelledby="hero-title"] {
   --editorial-gutter: max(var(--c02-page-gutter), calc((100% - var(--c02-content-max)) / 2));
-  --cover-shade: 90deg;
   margin-top: 0;
   padding-block: 0;
 }
-html[dir="rtl"] [aria-labelledby="hero-title"] { --cover-shade: 270deg; }
 [aria-labelledby="hero-title"] > .container-site {
   width: 100%;
   max-width: none;
@@ -213,13 +211,6 @@ html[dir="rtl"] [aria-labelledby="hero-title"] { --cover-shade: 270deg; }
   justify-content: flex-start;
   min-height: max(660px, 100vw);
   padding: clamp(260px, calc(100svh - 190px), 760px) var(--editorial-gutter) clamp(48px, 8vw, 120px);
-  background-color: #22231f;
-  background-image:
-    linear-gradient(var(--cover-shade), rgb(18 19 17 / .68), rgb(18 19 17 / .39) 38%, transparent 78%),
-    linear-gradient(180deg, transparent 26%, rgb(18 19 17 / .59) 65%, rgb(18 19 17 / .65)),
-    url("../assets/kafd-station-dusk.webp");
-  background-position: center, center, center 43%;
-  background-size: cover;
   text-align: start;
 }
 #hero-title {
@@ -270,10 +261,7 @@ html[dir="rtl"] [aria-labelledby="hero-title"] { --cover-shade: 270deg; }
     justify-content: flex-end;
     min-height: max(600px, 94svh);
     padding-block: 130px 40px;
-    background-image:
-      linear-gradient(0deg, rgba(18, 19, 17, .93) 0%, rgba(18, 19, 17, .71) 52%, rgba(18, 19, 17, .12) 92%),
-      url("../assets/kafd-station-dusk.webp");
-    background-position: center, 59% 48%;
+
   }
   [aria-labelledby="hero-title"] > .container-site:first-child .btn { white-space: normal; }
 }
@@ -329,15 +317,6 @@ footer > .container-site {
 @media (min-width: 1024px) {
   [aria-labelledby="hero-title"] > .container-site:first-child { position: relative; }
 
-  [aria-labelledby="hero-title"] > .container-site:first-child::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgb(18 19 17 / .61), rgb(18 19 17 / .20) 17%, transparent 32%);
-    pointer-events: none;
-  }
-
-  
   /* The desktop menu provides the primary action. */
   [aria-labelledby="hero-title"] > .container-site:first-child > div:has(.btn) { display: none; }
 }

@@ -148,7 +148,8 @@ main > section.c02-opening-scene {
 
   .c02-opening {
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: clamp(510px, 81svh, 790px) auto;
+    align-content: start;
     block-size: var(--c02-opening-height);
   }
 
@@ -169,11 +170,18 @@ main > section.c02-opening-scene {
   [data-ready] .c02-opening {
     position: relative;
     z-index: 2;
-    clip-path: inset(0 var(--opening-inset, 0px) round var(--opening-radius, 0px));
+    clip-path: inset(
+      var(--opening-top, 0px) var(--opening-right, 0px)
+      var(--opening-bottom, 0px) var(--opening-left, 0px)
+      round var(--opening-radius, 0px)
+    );
     opacity: var(--opening-visibility, 1);
   }
 
-  [data-ready] .c02-dashboard { transform: scale(var(--dashboard-scale, 1)); }
+  [data-ready] .c02-dashboard {
+    transform: scale(var(--dashboard-scale, 1));
+    opacity: var(--dashboard-visibility, 1);
+  }
   [data-opening-hidden] .c02-opening { pointer-events: none; }
 
   [data-ready] .c02-audience-frame {

@@ -1,6 +1,6 @@
 export default function HowItWorks() {
   return (
-    <section aria-labelledby="how-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
+    <section aria-labelledby="how-title" className="c01-pattern py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <p className="c01-eyebrow">{"How it works"}</p>

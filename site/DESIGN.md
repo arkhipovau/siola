@@ -189,7 +189,7 @@ Archived inline styles define typography, section spacing, and FAQ width. The fo
 
 ## Colors
 
-Use `surface` for the page and `dot` for its pattern. Use `surface-muted` for cards and `surface-inset` for open disclosures. Use `primary` with `on-primary` for actions, and `primary-hover` for the footer and action hover. Set main text in `on-surface`, secondary text in `on-surface-muted`, and dividers in `outline`. Reserve `desk-fallback`, `sand`, and `fog` for the product preview.
+Use `surface` for the page and `dot` for the side patterns. Use `surface-muted` for cards and `surface-inset` for open disclosures. Use `primary` with `on-primary` for actions, and `primary-hover` for the footer and action hover. Set main text in `on-surface`, secondary text in `on-surface-muted`, and dividers in `outline`. Reserve `desk-fallback`, `sand`, and `fog` for the product preview.
 
 ## Typography
 
@@ -227,7 +227,7 @@ Use a consistent section introduction followed by a card grid, comparison, or an
 
 ### Page, product stage, and invoice record
 
-Repeat the page pattern behind the editorial sections. Keep the product stage and its invoice record with the CEPP section.
+Use fading dot patterns along the side margins of the hero, workflow, and FAQ on desktop. Keep the text and FAQ controls on a solid surface. Keep the product stage and its invoice record with the CEPP section.
 
 ### Disclosure and comparison
 

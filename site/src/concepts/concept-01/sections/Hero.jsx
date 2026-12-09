@@ -2,7 +2,7 @@ import ActionLink from '../components/ActionLink';
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative -mt-[76px] bg-white pb-16 pt-[116px] sm:pt-[132px] lg:-mt-[88px] lg:pb-24 lg:pt-[152px]">
+    <section aria-labelledby="hero-title" className="c01-pattern relative -mt-[76px] bg-white pb-16 pt-[116px] sm:pt-[132px] lg:-mt-[88px] lg:pb-24 lg:pt-[152px]">
       <div className="container-site text-center">
         <p className="c01-eyebrow">{"Built for Saudi Arabia"}</p>
         <h1 id="hero-title" className="type-hero mx-auto max-w-[900px]">
