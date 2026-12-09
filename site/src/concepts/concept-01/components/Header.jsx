@@ -28,7 +28,7 @@ export default function Header() {
                     {"Live · "}
                     {"CEPP"}
                   </span>
-                  <a className="group relative mt-6 block" href="#hero-title">
+                  <a className="group relative mt-6 block" href="#cepp">
                     <span className="block font-title font-medium leading-[1.1] tracking-[-0.02em] type-ui-title">{"Contractor Early Payment Programme"}</span>
                     <span className="mt-2 block leading-5 text-white/70 type-body">{"Approved invoices, paid in days by licensed financing partners."}</span>
                     <span className="mt-5 inline-flex items-center gap-2 font-medium text-siola-blue type-body">
@@ -133,7 +133,7 @@ export default function Header() {
             </div>
           </div>
           <a className="relative rounded-full px-3.5 py-2 font-medium transition-colors duration-200 text-graphite hover:text-ink type-body" href="#philosophy">{"Why Siola"}</a>
-          <a className="relative rounded-full px-3.5 py-2 font-medium transition-colors duration-200 text-graphite hover:text-ink type-body" href="/about">{"About"}</a>
+          <a className="relative rounded-full px-3.5 py-2 font-medium transition-colors duration-200 text-graphite hover:text-ink type-body" href="#about">{"About"}</a>
           <a className="relative rounded-full px-3.5 py-2 font-medium transition-colors duration-200 text-graphite hover:text-ink type-body" href="/contact">{"Contact"}</a>
         </nav>
         <div className="header-actions hidden items-center lg:flex">

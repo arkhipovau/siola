@@ -2,12 +2,14 @@ import MobileMenu from './components/MobileMenu';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Hero from './sections/Hero';
+import Product from './sections/Product';
 import Philosophy from './sections/Philosophy';
 import Audience from './sections/Audience';
 import Highlights from './sections/Highlights';
 import HowItWorks from './sections/HowItWorks';
 import PaymentComparison from './sections/PaymentComparison';
 import Safeguards from './sections/Safeguards';
+import About from './sections/About';
 import Faq from './sections/Faq';
 import ConceptInteractions from './ConceptInteractions';
 
@@ -25,12 +27,14 @@ export default function Concept01() {
       <div className="page-enter">
         <main id="main">
           <Hero />
-          <Philosophy />
+          <Product />
           <Audience />
           <Highlights />
+          <Philosophy />
           <HowItWorks />
           <PaymentComparison />
           <Safeguards />
+          <About />
           <Faq />
         </main>
         <Footer />

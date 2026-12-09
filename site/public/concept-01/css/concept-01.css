@@ -26,37 +26,37 @@ header .concept-language svg {
   block-size: 18px;
 }
 
-[aria-labelledby="hero-title"] .stage-in > div {
+#cepp .stage-in > div {
   background: #d3c6b7 url("../assets/concept-01-desk.webp") center 63% / cover no-repeat !important;
   border-radius: var(--c01-radius-card);
 }
-[aria-labelledby="hero-title"] .stage-in .scroll-parallax {
+#cepp .stage-in .scroll-parallax {
   display: none;
 }
-[aria-labelledby="hero-title"] .stage-in .card-in-right {
+#cepp .stage-in .card-in-right {
   background-color: #f6efe5;
 }
-[aria-labelledby="hero-title"] .stage-in .card-in-right .bg-mist {
+#cepp .stage-in .card-in-right .bg-mist {
   background-color: #eae0d2;
 }
 @media (min-width: 1024px) {
-  [aria-labelledby="hero-title"] .stage-in > div {
+  #cepp .stage-in > div {
     display: grid;
     align-content: center;
     aspect-ratio: 8 / 5;
     padding-inline: clamp(32px, 5vw, 76px);
   }
-  [aria-labelledby="hero-title"] .stage-in > div > .grid {
+  #cepp .stage-in > div > .grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(248px, 24vw, 320px);
     align-items: start;
     gap: clamp(16px, 2vw, 28px);
   }
-  [aria-labelledby="hero-title"] .stage-in .card-in {
+  #cepp .stage-in .card-in {
     width: 100%;
     margin-block-start: -24px;
   }
-  [aria-labelledby="hero-title"] .stage-in .card-in-right {
+  #cepp .stage-in .card-in-right {
     position: relative;
     inset: auto;
     width: 100%;
@@ -244,7 +244,7 @@ main > [aria-labelledby="compare-title"] tbody :is(tr, th, td) {
   box-shadow: var(--c01-card-shadow);
 }
 
-[aria-labelledby="hero-title"] .stage-in > div > .grid {
+#cepp .stage-in > div > .grid {
   gap: 24px;
 }
 

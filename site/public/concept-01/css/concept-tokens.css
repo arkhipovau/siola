@@ -318,9 +318,15 @@ main > [aria-labelledby="hero-title"] {
   flex-wrap: wrap;
   margin-top: 20px;
 }
-[aria-labelledby="hero-title"] > .container-site + .container-site {
+#cepp > .container-site + .container-site {
   width: 100%;
   max-width: 1280px;
   margin-top: clamp(32px, 4vw, 58px);
   padding-inline: var(--gutter, 24px);
+}
+
+:is(#cepp, #about) { scroll-margin-block-start: 76px; }
+
+@media (min-width: 1024px) {
+  :is(#cepp, #about) { scroll-margin-block-start: 88px; }
 }

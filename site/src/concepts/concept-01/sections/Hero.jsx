@@ -1,7 +1,5 @@
 import ActionLink from '../components/ActionLink';
 
-import InvoicePreview from '../components/InvoicePreview';
-
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative -mt-[76px] bg-white pb-16 pt-[116px] sm:pt-[132px] lg:-mt-[88px] lg:pb-24 lg:pt-[152px]">
@@ -20,9 +18,6 @@ export default function Hero() {
           <ActionLink href="/contact?type=contractor">{"Get started"}</ActionLink>
           <ActionLink href="/suppliers" variant="text">{"I’m a supplier or subcontractor"}</ActionLink>
         </div>
-      </div>
-      <div className="container-site mt-14 lg:mt-16">
-        <InvoicePreview />
       </div>
     </section>
   );

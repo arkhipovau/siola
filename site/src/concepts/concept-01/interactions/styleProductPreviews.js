@@ -1,6 +1,6 @@
 export default function styleProductPreviews() {
   document.querySelectorAll([
-    '[aria-labelledby="hero-title"] .stage-in',
+    '#cepp .stage-in',
     '[aria-labelledby="audience-title"] article > div:first-child',
     '[aria-labelledby="bento-title"] article ul',
     '[aria-labelledby="bento-title"] article > p + div',

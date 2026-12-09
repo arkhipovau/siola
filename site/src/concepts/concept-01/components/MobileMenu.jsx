@@ -1,6 +1,6 @@
 const groups = [
   [
-    ['Early Payment', '#hero-title'],
+    ['Early Payment', '#cepp'],
     ['How it works', '#how-title'],
     ['Products', '/services'],
   ],
@@ -10,7 +10,7 @@ const groups = [
     ['Financing partners', '/partners'],
   ],
   [
-    ['About', '/about'],
+    ['About', '#about'],
     ['Contact', '/contact'],
   ],
 ];
