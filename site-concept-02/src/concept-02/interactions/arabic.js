@@ -1,5 +1,13 @@
 /* Arabic copy for the shared Siola concept landing page. */
 export default {
+  "Every invoice.": "كل فاتورة.",
+  "One shared record.": "سجل مشترك واحد.",
+  "From approval": "من الاعتماد",
+  "to early payment.": "إلى الدفع المبكر.",
+  "Invoice dashboard": "لوحة الفواتير",
+  "Example": "مثال",
+  "Example invoices in the early payment programme": "أمثلة على فواتير برنامج الدفع المبكر",
+
   "Suppliers get paid": "يحصل الموردون على مستحقاتهم",
   "sooner.": "في وقت أقرب.",
   "Who does what": "ما دور كل طرف",

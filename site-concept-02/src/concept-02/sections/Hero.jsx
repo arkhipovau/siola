@@ -1,3 +1,5 @@
+import DashboardReveal from './DashboardReveal';
+
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative -mt-[76px] bg-white pb-16 pt-[116px] sm:pt-[132px] lg:-mt-[88px] lg:pb-24 lg:pt-[152px]">
@@ -12,8 +14,8 @@ export default function Hero() {
           </span>
         </h1>
         <div className="load-in mt-9 flex flex-col items-stretch justify-center gap-3 xs:flex-row xs:items-center" style={{"--d":"460"}}>
-          <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" href="/contact?type=contractor">
-            {"Set up your programme"}
+          <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" data-btn-03 href="/contact?type=contractor">
+            <span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
               <path d="M2.5 8h10.5M9 4l4 4-4 4" />
             </svg>
@@ -26,7 +28,7 @@ export default function Hero() {
           </a>
         </div>
         {"\n"}
-        <a className="c02-preview" href="#how-title">
+        <a className="c02-preview" href="#cepp-dashboard">
           {"\n  "}
           <span className="c02-preview__label">{"CEPP"}</span>
           {"\n  "}
@@ -46,6 +48,7 @@ export default function Hero() {
         {"\n"}
       </div>
       {"\n"}
+      <DashboardReveal />
       <div className="c02-hero-intro">
         <p>{"Siola is building the shared record for Saudi construction — bringing contractors, suppliers and financing partners onto one platform. The first product lets them follow an invoice from approval to early payment on that record."}</p>
       </div>

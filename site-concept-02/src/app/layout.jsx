@@ -6,6 +6,7 @@ const stylesheets = [
   'wordmark',
   'concept-02-dock',
   'concept-02',
+  'concept-02-dashboard',
   'concept-balance',
 ];
 

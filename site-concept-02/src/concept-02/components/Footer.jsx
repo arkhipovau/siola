@@ -15,8 +15,8 @@ export default function Footer() {
               </h2>
               <p data-reveal="true" style={{"--i":"2"}} className="type-lead mt-6 max-w-[500px] text-white/80">{"Set up the programme for your projects, or ask your contractor to join. We reply within two business days."}</p>
               <div data-reveal="true" style={{"--i":"3"}} className="mt-9 flex flex-wrap gap-3">
-                <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-siola-blue text-ink hover:bg-[#4fd7e9]" href="/contact?type=contractor">
-                  {"Set up your programme"}
+                <a className="btn button-03 group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-siola-blue text-ink hover:bg-[#4fd7e9]" data-btn-03 href="/contact?type=contractor">
+                  <span className="c02-scramble-label"><span className="c02-scramble-text">Set up your programme</span></span>
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
                     <path d="M2.5 8h10.5M9 4l4 4-4 4" />
                   </svg>

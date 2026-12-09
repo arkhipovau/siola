@@ -1,0 +1,182 @@
+[data-expand-scroll] {
+  background: #24232a;
+}
+
+[data-expand-scroll][data-ready] {
+  block-size: 440svh;
+}
+
+.c02-expand-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-block-size: 60svh;
+  padding: clamp(16px, 4vw, 60px);
+  overflow: clip;
+  isolation: isolate;
+}
+
+[data-ready] > .c02-expand-stage {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100svh;
+  container-type: size;
+}
+
+.c02-expand-row,
+.c02-expand-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.c02-expand-row {
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  --photo-gap: clamp(4px, .85vw, 12px);
+}
+
+.c02-expand-row > div {
+  position: relative;
+  inline-size: 33.333%;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.c02-expand-row .c02-expand-center {
+  flex: none;
+  inline-size: var(--center-width, 100%);
+}
+
+.c02-expand-row img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  object-fit: cover;
+}
+
+.c02-expand-side img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--photo-gap);
+  inline-size: calc(100% - var(--photo-gap));
+  transform: translateY(var(--side-offset, 0));
+}
+
+.c02-expand-side:first-child img {
+  inset-inline-start: 0;
+}
+
+[data-ready] .c02-expand-center img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 100cqw;
+  height: 110cqh;
+  transform: translate(-50%, -50%) scale(var(--picture-scale, 1));
+}
+
+.c02-expand-shade {
+  position: absolute;
+  inset: 0;
+  background: #171621;
+  opacity: var(--shade, .5);
+}
+
+.c02-expand-copy {
+  display: none;
+  place-items: center;
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(30px, 5vw, 62px);
+  font-weight: 300;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+
+[data-ready] .c02-expand-copy { display: grid; }
+.c02-expand-copy p { grid-area: 1 / 1; }
+.c02-expand-copy :is(p > span, p > span > span) { display: block; }
+.c02-expand-copy p > span {
+  overflow: clip;
+  margin-block: -.08em -.12em;
+  padding-block: .08em .12em;
+}
+.c02-expand-copy-first > span > span { transform: translateY(var(--first-y, 115%)); }
+.c02-expand-copy-second > span > span { transform: translateY(var(--second-y, 115%)); }
+.c02-expand-copy-first > span:last-child > span { transform: translateY(var(--first-next-y, 115%)); }
+.c02-expand-copy-second > span:last-child > span { transform: translateY(var(--second-next-y, 115%)); }
+
+.c02-dashboard {
+  inline-size: min(100%, 880px);
+  padding: clamp(14px, 3vw, 36px);
+  border-radius: var(--c02-card-radius, 24px);
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 22px 70px rgb(19 17 26 / .28);
+}
+
+[data-ready] .c02-dashboard {
+  opacity: var(--dashboard-opacity, 0);
+  transform: translateY(var(--dashboard-offset, 36px)) scale(var(--dashboard-scale, .94));
+}
+
+.c02-dashboard-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: clamp(12px, 2.6vw, 26px);
+}
+
+.c02-dashboard-heading p,
+.c02-dashboard-invoice {
+  display: block;
+  color: var(--color-fog);
+  font-size: clamp(11px, 1.35vw, 14px);
+}
+
+.c02-dashboard-heading h2 {
+  margin-block-start: 4px;
+  font-size: clamp(23px, 3.5vw, 44px);
+  font-weight: 300;
+  line-height: 1.04;
+}
+
+.c02-dashboard table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: clamp(11px, 1.6vw, 16px);
+}
+
+.c02-dashboard th,
+.c02-dashboard td {
+  border-block-start: 1px solid var(--color-line);
+  padding: clamp(8px, 1.5vw, 16px) 6px;
+  text-align: start;
+}
+
+.c02-dashboard thead th { color: var(--color-fog); font-weight: 400; }
+.c02-dashboard tbody th { font-weight: 500; }
+.c02-dashboard-amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c02-dashboard-example,
+.c02-dashboard-status {
+  display: inline-block;
+  padding: .4em .65em;
+  border-radius: 10px;
+  background: #efedf8;
+  color: #39327b;
+  font-size: clamp(10px, 1.25vw, 13px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.c02-dashboard-status[data-state="paid"] { color: #175b40; background: #e3f2ea; }
+.c02-dashboard-status[data-state="approved"] { color: #45425c; background: #eeedf3; }
+
+@media (max-width: 767px) {
+  [data-expand-scroll][data-ready] { block-size: 320svh; }
+  .c02-dashboard-amount { white-space: normal; }
+}

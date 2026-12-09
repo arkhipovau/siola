@@ -5,6 +5,8 @@ import balanceCopy from './interactions/balanceCopy';
 import mountCoverMenu from './interactions/mountCoverMenu';
 import mountHeaderMenus from './interactions/mountHeaderMenus';
 import mountMotion from './interactions/mountMotion';
+import mountDashboardReveal from './interactions/mountDashboardReveal';
+import mountScrambleButtons from './interactions/mountScrambleButtons';
 import mountNavigation from './interactions/mountNavigation';
 
 export default function ConceptInteractions() {
@@ -12,6 +14,8 @@ export default function ConceptInteractions() {
     const unmountCover = mountCoverMenu();
     const unmountMenus = mountHeaderMenus();
     const unmountMotion = mountMotion();
+    const unmountDashboard = mountDashboardReveal();
+    const unmountScramble = mountScrambleButtons();
     let mounted = true;
 
     balanceCopy();
@@ -28,6 +32,8 @@ export default function ConceptInteractions() {
       unmountCover?.();
       unmountMenus();
       unmountMotion();
+      unmountDashboard?.();
+      unmountScramble();
     };
   }, []);
 
