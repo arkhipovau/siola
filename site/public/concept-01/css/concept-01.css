@@ -510,17 +510,18 @@ footer .mark-glow {
 }
 [aria-labelledby="how-title"] > .container-site > div:has(> #how-title) { gap: 12px; }
 .c01-step-tabs button {
+  --step-label-inset: clamp(19px, 2vw, 25px);
   position: relative;
   display: inline-block;
   min-block-size: 34px;
-  padding-inline: clamp(13px, 1.8vw, 22px);
+  padding-inline: var(--step-label-inset) clamp(8px, 1.6vw, 22px);
   border-radius: 999px;
   background: rgb(235 235 235 / .8);
   color: var(--color-ink);
 }
 .c01-step-tabs button::before {
   position: absolute;
-  inset-inline-start: clamp(5px, .65vw, 9px);
+  inset-inline-start: calc(var(--step-label-inset) - 14px);
   inset-block-start: 50%;
   inline-size: 6px;
   aspect-ratio: 1;
@@ -1172,7 +1173,7 @@ header nav :is(#menu-services, #menu-audience) a:focus-visible,
   grid-area: 1 / 1;
   align-items: center;
   justify-content: center;
-  gap: .26em;
+  gap: clamp(9px, .26em, 14px);
   padding: .15em .4em .19em;
   opacity: 0;
 }
