@@ -20,7 +20,7 @@ export default function PaymentComparison() {
             {days.map(day => <li key={day}>{day}</li>)}
           </ol>
           <div className="c02-comparison-row">
-            <p>Waiting to be paid</p>
+            <p>Without CEPP</p>
             <div>
               <div className="c02-comparison-track" aria-hidden="true" />
               <p>Supplier paid on the due date</p>

@@ -3,7 +3,7 @@ header > .container-site > a:first-child span[aria-hidden="true"],
 footer .scroll-drift > span {
   display: block;
   flex: none;
-  block-size: 22px;
+  block-size: var(--logo-height, 22px);
   aspect-ratio: var(--wordmark-ratio);
   background-color: currentColor;
   mask: var(--wordmark-image) center / contain no-repeat;
@@ -26,6 +26,35 @@ footer .scroll-drift > span {
 }
 
 header .c02-logo {
-  block-size: clamp(21px, 2.2vw, 30px);
   color: #fff;
 }
+
+header > .container-site > a:first-child::before,
+
+#contact .footer-home::before {
+  content: "";
+  flex: none;
+  width: auto;
+  height: var(--logo-height, 22px);
+  aspect-ratio: 53 / 74;
+  margin-inline-end: 8px;
+  background: currentColor;
+  mask: url("../assets/siola-s.svg?v=2") center / contain no-repeat;
+}
+#contact.c02-footer .footer-home {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: auto;
+  mask: none;
+  background: none;
+}
+#contact .footer-home::after {
+  content: "";
+  height: var(--logo-height);
+  aspect-ratio: var(--wordmark-ratio);
+  background: currentColor;
+  mask: var(--wordmark-image) center / contain no-repeat;
+}
+#contact .footer-home { --logo-height: 26.5px; }
+header > .container-site > a:first-child::before { color: white; }

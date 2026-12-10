@@ -15,8 +15,8 @@ export default function Hero() {
         </h1>
         <p className="load-in type-lead mx-auto mt-7 max-w-[640px] text-graphite" style={{"--d":"320"}}>{"Siola connects contractors, suppliers and subcontractors with licensed financing partners. We’re starting with early payment on approved invoices."}</p>
         <div className="load-in action-group mt-9" style={{"--d":"460"}}>
-          <ActionLink href="/contact?type=contractor">{"Get started"}</ActionLink>
-          <ActionLink href="/suppliers" variant="text">{"I’m a supplier or subcontractor"}</ActionLink>
+          <ActionLink href="#contact">{"Get started"}</ActionLink>
+          <ActionLink href="#suppliers" variant="text">{"I’m a supplier or subcontractor"}</ActionLink>
         </div>
       </div>
     </section>

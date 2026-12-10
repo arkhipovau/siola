@@ -1,0 +1,66 @@
+.payment-options {
+  max-width: calc(var(--c02-content-max) + 2 * var(--c02-page-gutter));
+  padding: 36px var(--c02-page-gutter) 96px;
+  margin: auto;
+}
+.payment-options > .options-heading { display: flex; align-items: baseline; justify-content: space-between; }
+.payment-options > .options-heading h1 { font-size: 24px; }
+.payment-options > .options-heading a { text-decoration: underline; text-underline-offset: 4px; }
+main.payment-options > .option { padding: 48px 0 0; }
+.payment-options .option > p { margin-bottom: 12px; color: var(--color-graphite); }
+.payment-options .c02-payment-stat {
+  --inset: clamp(24px, 4vw, 60px);
+  margin: 0;
+  padding: var(--inset);
+  text-align: start;
+  display: grid;
+  align-items: center;
+  gap: 32px;
+  overflow: clip;
+}
+.payment-options .c02-payment-stat__value { justify-content: start; font-size: clamp(42px, 7.2vw, 108px); }
+.payment-options h2.type-card { margin: 0; max-width: 29ch; text-wrap: pretty; }
+.payment-options .stat-A {
+  background: #eff3f4;
+  color: var(--color-ink);
+  padding: 0;
+  gap: 0;
+}
+.stat-A .c02-payment-stat__value {
+  background: #637784 url('/concept-02/assets/stripes-hero.webp') center / cover;
+  color: white;
+  padding: var(--inset);
+  align-self: stretch;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(160px, 24vw, 352px);
+}
+.stat-A .c02-payment-stat__value span:last-child { font-size: .45em; transform: translateY(.16em); }
+.stat-A .stat-copy { padding: var(--inset); }
+.payment-options :is(.stat-A,.stat-B) .btn { background: var(--color-ink); color: white; }
+.payment-options :is(.stat-A,.stat-B) .btn:hover { background: #304659; }
+.payment-options .stat-B {
+  background: white; color: var(--color-ink); border-radius: 0; padding-inline: 0;
+  border-block: 1px solid var(--color-line);
+}
+.stat-B .c02-payment-stat__value {
+  background: linear-gradient(#0e263a77, #0e263a77), url('/concept-02/assets/stripes-about.webp') center / cover;
+  background-clip: text;
+  color: transparent;
+  font-size: min(15vw, 210px);
+  letter-spacing: -.065em;
+}
+.stat-B .c02-payment-stat__value span:last-child { font-size: .66em; }
+.payment-options .stat-C {
+  background: #415765 url('/concept-02/assets/stripes-paid.webp') center / cover;
+  background-blend-mode: multiply;
+  gap: clamp(42px, 7vw, 80px);
+}
+.stat-C .c02-payment-stat__value { color: #dcf6f5; font-size: min(13vw, 134px); }
+.stat-C .stat-copy { border-top: 1px solid #ffffff55; padding-top: 24px; }
+@media (min-width: 760px) {
+  .payment-options .stat-A { grid-template-columns: 52% 1fr; }
+  .payment-options :is(.stat-B,.stat-C) .stat-copy { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .payment-options :is(.stat-B,.stat-C) .btn { margin: 0; }
+}
+@media (forced-colors: active) { .stat-B .c02-payment-stat__value { color: CanvasText; } }

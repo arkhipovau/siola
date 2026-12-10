@@ -1,5 +1,16 @@
 /* CONCEPT 02 — Research Lab */
-/* PP Fragment Sans Light throughout the Latin layout. */
+/* Editorial headlines in Fragment, controls and data in Geist. */
+@font-face {
+  font-family: "Siola UI";
+  src: url("../fonts/Geist_Variable-s.p.16jj7wmz59xfp.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+html:lang(en) :is(header, .btn, button, summary, .cepp-workflow__steps, .c02-comparison-figure, .c02-comparison, .c02-section-label, footer nav, [aria-labelledby="safe-title"] li > div:first-child) {
+  font-family: "Siola UI", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.015em;
+}
 @font-face {
   font-family: "PP Fragment Sans";
   src: url("../fonts/PPFragment-SansLight.otf") format("opentype");
@@ -9,6 +20,9 @@
 }
 :root {
   --c02-content-max: 1152px;
+  --c02-inset: clamp(14px, 2.4vw, 28px);
+  --c02-third: calc((100% - 2 * var(--c02-card-gap)) / 3);
+  --c02-split: minmax(0, var(--c02-third)) minmax(0, 1fr);
   --c02-page-gutter: clamp(18px, 4.25vw, 56px);
   --c02-section-space: clamp(56px, 7.25vw, 104px);
   --c02-section-gap: clamp(24px, 4vw, 48px);
@@ -232,7 +246,7 @@ header :is(.dropdown, .mobile-panel) .text-fog { color: #655d53; }
   min-height: 44px;
   height: auto;
   padding: 10px 22px;
-  border: 1px solid #fbf5e9;
+  border: 0;
   border-radius: var(--c02-button-radius);
   background: #fbf5e9;
   color: #24211c;
@@ -243,12 +257,12 @@ header :is(.dropdown, .mobile-panel) .text-fog { color: #655d53; }
   background: #ffffff;
 }
 [aria-labelledby="hero-title"] > .container-site:first-child .btn + .btn {
-  border-color: #d3c8b7;
+
   background: rgba(18, 19, 17, .78);
   color: #fffaf0;
 }
 [aria-labelledby="hero-title"] > .container-site:first-child .btn + .btn:hover {
-  border-color: #fffaf0;
+
   background: rgba(18, 19, 17, .88);
 }
 [aria-labelledby="hero-title"] > .container-site:first-child .btn:focus-visible {
@@ -269,7 +283,7 @@ header :is(.dropdown, .mobile-panel) .text-fog { color: #655d53; }
 /* Editorial scale, with a large feature above the smaller cards. */
 main .type-section {
   color: var(--color-ink);
-  font-size: clamp(30px, 3.15vw, 45px);
+  font-size: clamp(26px, 2.55vw, 36px);
   font-weight: 300;
   line-height: 1.09;
   letter-spacing: -.015em;
@@ -281,14 +295,14 @@ main .type-lead { font-size: clamp(16px, 1.4vw, 17px); line-height: 1.48; }
   letter-spacing: -.018em;
 }
 main .type-card, main .type-t3 {
-  font-size: clamp(20px, 1.8vw, 25px);
+  font-size: clamp(18px, 1.5vw, 21px);
   font-weight: 300;
   line-height: 1.16;
   letter-spacing: -.018em;
 }
 
 main > section:not([aria-labelledby="hero-title"]) {
-  padding-block: var(--c02-section-space);
+  padding-block: calc(var(--c02-section-space) / 2);
 }
 
 main > section:not([aria-labelledby="hero-title"]) > .container-site,
@@ -309,7 +323,8 @@ footer > .container-site {
 .c02-section-intro > .c02-section-label { grid-column: 1 / -1; margin: 0; }
 @media (min-width: 880px) {
   .c02-section-intro:has(> .type-lead) {
-    grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--c02-card-gap);
     align-items: end;
   }
 }

@@ -31,7 +31,7 @@ export default function WorkflowSteps({ steps }) {
   }, []);
 
   return (
-    <div className="cepp-workflow">
+    <div className="cepp-workflow c02-product-walkthrough">
       <nav className="cepp-workflow__steps" aria-labelledby="how-title">
         <ol>
           {steps.map(({ label }, index) => (

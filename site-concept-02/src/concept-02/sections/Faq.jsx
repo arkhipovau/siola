@@ -2,32 +2,15 @@ export default function Faq() {
   return (
     <section aria-labelledby="faq-title" className="py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
-        <div className="c02-faq-layout grid lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 id="faq-title" className="type-section">
-              <span className="line-mask" data-reveal="line">
-                <span className="block">{"Common"}</span>
-              </span>
-              <span className="line-mask" data-reveal="line" style={{"--i":"1"}}>
-                <span className="block text-teal">{"questions"}</span>
-              </span>
-            </h2>
-            <p data-reveal="true" style={{"--i":"2"}} className="type-lead mt-6 max-w-[380px] text-graphite">
-              {"Can’t find yours? Our team replies within "}
-              {"two business days"}
-              {"."}
-            </p>
-            <div data-reveal="true" style={{"--i":"3"}} className="mt-8 flex flex-wrap gap-3">
-              <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-white text-ink border border-line hover:border-ink" href="/contact">
-                {"Talk to us"}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
-                  <path d="M2.5 8h10.5M9 4l4 4-4 4" />
-                </svg>
-              </a>
-              <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-white text-ink border border-line hover:border-ink !border-transparent !bg-transparent underline-offset-4 hover:underline" href="#faq-questions">{"All questions"}</a>
-            </div>
-          </div>
+        <div className="c02-faq-layout">
+          <h2 id="faq-title" className="type-section" data-reveal="true">
+            <span>Common</span>{" "}<span className="text-teal">questions</span>
+          </h2>
           <FaqItems />
+          <div className="c02-faq-contact">
+            <p className="text-graphite">{"Can’t find yours? Our team replies within "}{"two business days"}{"."}</p>
+            <a href="#contact">Talk to us</a>
+          </div>
         </div>
       </div>
     </section>
@@ -59,18 +42,18 @@ const questions = [
 
 function FaqItems() {
   return (
-    <div id="faq-questions" className="faq grid gap-3 lg:col-span-8 lg:col-start-5">
+    <div id="faq-questions" className="faq">
       {questions.map(([question, answer], index) => (
-        <details key={question} name="faq" open={index === 0} data-reveal="true" style={{ "--i": index }} className="group rounded-[16px] open:bg-sky bg-paper">
-          <summary className="flex items-center justify-between gap-6 rounded-[16px] px-6 py-6 text-[17px] font-medium leading-6 sm:text-[18px]">
+        <details key={question} name="faq" open={index === 0} data-reveal="true" style={{ "--i": index }} className="group">
+          <summary className="flex items-center justify-between gap-6 py-5 text-[17px] font-medium leading-6 sm:text-[18px]">
             {question}
-          <span aria-hidden="true" className="faq-icon grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink">
+          <span aria-hidden="true" className="faq-icon grid size-8 shrink-0 place-items-center">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M8 3v10M3 8h10" />
             </svg>
           </span>
           </summary>
-          <p className="max-w-[680px] px-6 pb-6 text-[15px] leading-6 text-graphite sm:text-[16px]">{answer}</p>
+          <p className="max-w-[680px] pb-6 text-[15px] leading-6 text-graphite sm:text-[16px]">{answer}</p>
         </details>
       ))}
     </div>

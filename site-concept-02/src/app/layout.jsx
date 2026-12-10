@@ -8,6 +8,7 @@ const stylesheets = [
   'concept-02',
   'concept-02-dashboard',
   'concept-balance',
+  'concept-02b',
 ];
 
 export const metadata = {

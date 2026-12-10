@@ -2,16 +2,16 @@ const groups = [
   [
     ['Early Payment', '#cepp'],
     ['How it works', '#how-title'],
-    ['Products', '/services'],
+    ['Payment timeline', '#compare-title'],
   ],
   [
-    ['Main contractors', '/contractors'],
-    ['Suppliers & subcontractors', '/suppliers'],
-    ['Financing partners', '/partners'],
+    ['Main contractors', '#contractors'],
+    ['Suppliers & subcontractors', '#suppliers'],
+    ['Financing partners', '#partners'],
   ],
   [
     ['About', '#about'],
-    ['Contact', '/contact'],
+    ['Contact', '#contact'],
   ],
 ];
 
@@ -44,7 +44,7 @@ export default function MobileMenu() {
             </div>
           </div>
         ))}
-        <a className="c01-overlay__cta c01-overlay__item" style={{ '--i': index }} href="/contact?type=contractor">Get started</a>
+        <a className="c01-overlay__cta c01-overlay__item" style={{ '--i': index }} href="#contact">Get started</a>
       </div>
     </div>
   );

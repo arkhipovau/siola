@@ -7,8 +7,8 @@
 }
 
 /* The logo provides the home link independently of all menus. */
-nav a:is([href="/"], [href="/why-siola"]),
-nav li:has(> a:is([href="/"], [href="/why-siola"])) {
+nav a:is([aria-current="page"], [href="/why-siola"]),
+nav li:has(> a:is([aria-current="page"], [href="/why-siola"])) {
   display: none !important;
 }
 
@@ -58,3 +58,13 @@ html[lang="ar"] :is(.text-left, .cepp-workflow__steps button, .cepp-overview__ac
 html[lang="ar"] .text-right { text-align: end; }
 html[lang="ar"] .figures { direction: ltr; unicode-bidi: isolate; }
 html[lang="ar"] a .arrow { scale: -1 1; }
+
+/* foundation.css already reserves 96px for the persistent header. */
+html:root body :is(#cepp, #about, #philosophy, #faq-questions) { scroll-margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(#contractors,#suppliers,#partners):target { animation: role-arrival 1.8s ease-out; }
+  @keyframes role-arrival {
+    0%, 55% { box-shadow: 0 0 0 2px currentColor; }
+    100% { box-shadow: 0 0 0 2px transparent; }
+  }
+}

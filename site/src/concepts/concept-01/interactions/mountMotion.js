@@ -21,7 +21,7 @@ export default function mountMotion() {
       autoRaf: true,
       lerp: .11,
       wheelMultiplier: 1,
-      anchors: { offset: -96 },
+      stopInertiaOnNavigate: true,
     });
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {

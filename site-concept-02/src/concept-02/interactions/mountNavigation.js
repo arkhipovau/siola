@@ -11,6 +11,10 @@ export default function mountNavigation(arabic) {
     const link = document.createElement('a');
     link.className = 'concept-language concept-language--' + variant;
     link.href = target.pathname + target.search + target.hash;
+    link.addEventListener('click', () => {
+      target.hash = location.hash;
+      link.href = target.pathname + target.search + target.hash;
+    });
     link.lang = isArabic ? 'en' : 'ar';
     link.dir = isArabic ? 'ltr' : 'rtl';
     const label = isArabic ? 'English' : 'العربية';
@@ -98,13 +102,6 @@ export default function mountNavigation(arabic) {
     const actions = burger?.previousElementSibling;
     if (!actions || header.querySelector('.concept-language')) return;
 
-    // The mirrored header gets its button label from the original client bundle.
-    header.querySelectorAll('a.btn[href="/contact?type=contractor"]').forEach(link => {
-      const label = link.firstChild;
-      if (label?.nodeType === Node.TEXT_NODE && label.data.trim() === 'Set up early payment') {
-        label.data = 'Get started';
-      }
-    });
     addLanguageLink(actions, actions.firstChild, 'desktop');
     addLanguageLink(burger.parentElement, burger, 'mobile');
     if (isArabic) translatePage();

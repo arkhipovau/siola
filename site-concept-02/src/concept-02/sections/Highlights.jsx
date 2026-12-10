@@ -18,7 +18,7 @@ export default function Highlights() {
           </h2>
           <p data-reveal="true" style={{"--i":"2"}} className="type-lead text-graphite">{"Every invoice: approved, verified, recorded. Licensed partners provide the financing."}</p>
         </div>
-        <div className="c02-benefits">
+        <div className="c02-benefits c02-product-walkthrough">
           {"\n"}
           <details name="cepp-benefits" open>
             {"\n  "}
@@ -56,7 +56,7 @@ export default function Highlights() {
           <details name="cepp-benefits">
             {"\n  "}
             <summary>
-              <span>{"Clear terms before you accept"}</span>
+              <span>{"Payment breakdown"}</span>
               <span className="c02-benefits__icon" aria-hidden="true" />
             </summary>
             {"\n  "}

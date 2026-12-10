@@ -22,7 +22,7 @@ export default function mountOverlayMenu() {
     overlay.dataset.open = 'false';
     document.body.style.overflow = '';
     overlay.inert = true;
-    burger.focus();
+    burger.focus({ preventScroll: true });
     if (burger.getAttribute('aria-expanded') !== 'false') {
       burger.setAttribute('aria-expanded', 'false');
     }

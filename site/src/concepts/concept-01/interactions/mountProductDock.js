@@ -4,7 +4,8 @@ export default function mountProductDock() {
 
   const preview = frame.querySelector('.stage-in');
   const disclosure = frame.querySelector('.c01-product-disclosure');
-  const button = disclosure.querySelector('summary');
+  const button = disclosure.querySelector('button');
+  const dialog = frame.querySelector('#cepp-dialog');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frameId = 0;
   let revealTimer;
@@ -46,6 +47,16 @@ export default function mountProductDock() {
     disclosure.setAttribute('data-dock-pending', '');
     observer.observe(preview);
   }
+  function openDialog() {
+    dialog.showModal();
+  }
+
+  function onDialogClick(event) {
+    if (event.target === dialog || event.target.closest('.c01-product-close, a')) dialog.close();
+  }
+
+  button.addEventListener('click', openDialog);
+  dialog.addEventListener('click', onDialogClick);
   button.addEventListener('focus', reveal);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
@@ -58,6 +69,8 @@ export default function mountProductDock() {
     cancelAnimationFrame(frameId);
     disclosure.removeAttribute('data-dock-pending');
     disclosure.style.removeProperty('--c01-product-dock-shift');
+    button.removeEventListener('click', openDialog);
+    dialog.removeEventListener('click', onDialogClick);
     button.removeEventListener('focus', reveal);
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);

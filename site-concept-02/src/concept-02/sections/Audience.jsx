@@ -1,16 +1,20 @@
+import RoleMark from '../components/RoleMark';
 const audiences = [
   {
-    href: '/contractors',
+    id: 'contractors',
+    href: '#cepp-panel-1',
     title: 'Main contractors',
     description: 'Keep your payment terms. Suppliers get paid early.',
   },
   {
-    href: '/suppliers',
+    id: 'suppliers',
+    href: '#cepp-panel-2',
     title: 'Suppliers & subcontractors',
     description: 'Turn an approved invoice into cash in days.',
   },
   {
-    href: '/partners',
+    id: 'partners',
+    href: '#cepp-panel-3',
     title: 'Financing partners',
     description: 'Bridging finance backed by approved invoices.',
   },
@@ -24,10 +28,13 @@ export default function Audience() {
           <h2 id="audience-title" className="type-section">Built for every side of the transaction.</h2>
         </div>
         <div className="hero-audience">
-          {audiences.map(({ href, title, description }) => (
-            <a className="hero-audience__card" href={href} key={href}>
+          {audiences.map(({ id, href, title, description }) => (
+            <a id={id} className="hero-audience__card" href={href} key={href}>
               <span className="hero-audience__media" aria-hidden="true">
-                <span className="hero-audience__art" />
+                <span className="hero-audience__art">
+                  <RoleMark role={id} />
+                  <span className="hero-audience__role">{title}</span>
+                </span>
               </span>
               <div className="hero-audience__copy">
                 <span className="hero-audience__label">{title}</span>

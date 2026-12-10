@@ -1,3 +1,4 @@
+import { RecordCard } from '../components/InvoiceStory';
 import ActionLink from '../components/ActionLink';
 import { contractorInvitation } from '../contractorInvitation';
 
@@ -21,13 +22,13 @@ export default function Audience() {
           <ContractorCard />
           <SupplierCard />
         </div>
-        <div data-reveal="true" className="mt-6 flex flex-col gap-5 rounded-[16px] bg-mist px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div id="partners" data-reveal="true" className="mt-6 flex flex-col gap-5 rounded-[16px] bg-mist px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="leading-6 type-body">
             <span className="font-medium">{"Licensed financier?"}</span>
             {" "}
             <span className="text-graphite">{"Run your early payment programme on verified, contractor-approved invoices."}</span>
           </p>
-          <ActionLink href="/partners" className="shrink-0 self-start sm:self-auto">Partner with us</ActionLink>
+          <ActionLink href="mailto:hello@siola.co?subject=CEPP%20financing%20partnership" className="shrink-0 self-start sm:self-auto">Partner with us</ActionLink>
         </div>
       </div>
     </section>
@@ -36,11 +37,10 @@ export default function Audience() {
 
 function ContractorCard() {
   return (
-    <article data-reveal="true" style={{"--i":"0"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
+    <article id="contractors" data-reveal="true" style={{"--i":"0"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
       <AudiencePreview
         photo="contractors-crane.webp"
-        status="Payment terms unchanged"
-        detail="Due date · 13 Feb 2027"
+        view="terms"
       />
       <div className="px-2 pb-2 pt-8 sm:px-0 sm:pb-0 sm:pt-10">
         <h3 className="type-card">{"For main contractors"}</h3>
@@ -74,7 +74,7 @@ function ContractorCard() {
           </ul>
         </div>
         <div className="mt-8">
-          <ActionLink href="/contractors">{"Get started"}</ActionLink>
+          <ActionLink href="#contact">{"Get started"}</ActionLink>
         </div>
       </div>
     </article>
@@ -83,11 +83,10 @@ function ContractorCard() {
 
 function SupplierCard() {
   return (
-    <article data-reveal="true" style={{"--i":"1"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
+    <article id="suppliers" data-reveal="true" style={{"--i":"1"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
       <AudiencePreview
         photo="concept-01-siola-truck.webp"
-        status="Paid early"
-        detail="Paid by a licensed financing partner"
+        view="supplier"
       />
       <div className="px-2 pb-2 pt-8 sm:px-0 sm:pb-0 sm:pt-10">
         <h3 className="type-card">{"For suppliers and subcontractors"}</h3>
@@ -128,25 +127,12 @@ function SupplierCard() {
   );
 }
 
-function AudiencePreview({ photo, status, detail }) {
+function AudiencePreview({ photo, view }) {
   return (
     <div className="relative overflow-clip rounded-[14px] border border-line bg-mist c01-audience-preview" style={{ aspectRatio: '1' }}>
       <img src={`/concept-01/assets/${photo}`} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="c01-audience-preview__metric">
-        <p className="c01-audience-preview__label">Invoice INV-0431</p>
-        <p className="c01-audience-preview__amount">
-          <span className="figures inline-flex items-baseline whitespace-nowrap">
-            <span className="sr-only">1,284,000 Saudi riyals</span>
-            <span aria-hidden="true" className="inline-flex items-baseline">
-              <span className="riyal" />
-              1,284,000.00
-            </span>
-          </span>
-        </p>
-        <div className="c01-audience-preview__status">
-          <p>{status}</p>
-          <p>{detail}</p>
-        </div>
+      <div className="c01-audience-preview__record">
+        <RecordCard view={view} />
       </div>
     </div>
   );

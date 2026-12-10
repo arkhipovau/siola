@@ -1,3 +1,4 @@
+import { Timeline } from '../components/InvoiceStory';
 import PaymentDelays from './PaymentDelays';
 
 export default function Safeguards() {
@@ -110,35 +111,7 @@ export default function Safeguards() {
           </li>
           <li data-reveal="true" style={{"--i":"3"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">
             <div className="grid h-[220px] place-items-center bg-mist px-6">
-              <div className="w-full max-w-[230px] rounded-[10px] border border-line bg-white p-4 shadow-[0_10px_30px_-18px_rgb(13_13_12/0.3)]">
-                <div className="flex items-start justify-between gap-6 rounded-[8px] px-2 py-1.5 type-caption">
-                  <span className="flex">
-                    <span>
-                      <span className="block font-medium">{"Approved"}</span>
-                      <span className="block text-fog">{"Faisal A."}</span>
-                    </span>
-                  </span>
-                  <span className="text-graphite">{"09:14"}</span>
-                </div>
-                <div className="flex items-start justify-between gap-6 rounded-[8px] px-2 py-1.5 type-caption">
-                  <span className="flex">
-                    <span>
-                      <span className="block font-medium">{"Signed"}</span>
-                      <span className="block text-fog">{"Nafath"}</span>
-                    </span>
-                  </span>
-                  <span className="text-graphite">{"09:16"}</span>
-                </div>
-                <div className="flex items-start justify-between gap-6 rounded-[8px] px-2 py-1.5 bg-sky type-caption">
-                  <span className="flex">
-                    <span>
-                      <span className="block font-medium">{"Paid early"}</span>
-                      <span className="block text-fog">{"Partner"}</span>
-                    </span>
-                  </span>
-                  <span className="text-graphite">{"Mon"}</span>
-                </div>
-              </div>
+              <Timeline />
             </div>
             <div className="p-6">
               <p className="text-fog type-caption">{"04"}</p>

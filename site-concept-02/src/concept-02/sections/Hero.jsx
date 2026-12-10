@@ -15,19 +15,16 @@ export default function Hero() {
           Early payment on approved invoices. One shared record for contractors, suppliers and financing partners.
         </p>
         <div className="c02-hero-actions load-in" style={{"--d":"460"}}>
-          <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" href="/contact?type=contractor">
+          <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-ink text-paper hover:bg-[#2a2a27]" href="#contact">
             <span>Set up your programme</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
               <path d="M2.5 8h10.5M9 4l4 4-4 4" />
             </svg>
           </a>
-          <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-white text-ink border border-line hover:border-ink" href="/suppliers">
+          <a className="btn group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium h-[52px] px-7 text-[16px] bg-white text-ink border border-line hover:border-ink" href="#suppliers">
             {"I’m a supplier or subcontractor"}
           </a>
         </div>
-        <a className="c02-hero-dashboard-link load-in" style={{ '--d': 620 }} href="#cepp-dashboard">
-          Explore the dashboard <span aria-hidden="true">↓</span>
-        </a>
       </div>
     </section>
   );

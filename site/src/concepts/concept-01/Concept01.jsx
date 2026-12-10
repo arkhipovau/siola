@@ -13,7 +13,7 @@ import About from './sections/About';
 import Faq from './sections/Faq';
 import ConceptInteractions from './ConceptInteractions';
 
-export default function Concept01() {
+export default function Concept01({ boldTitles = false }) {
   return (
     <>
       <a
@@ -24,7 +24,7 @@ export default function Concept01() {
       </a>
       <Header />
       <MobileMenu />
-      <div className="page-enter">
+      <div className="page-enter" data-bold-titles={boldTitles || undefined}>
         <main id="main">
           <Hero />
           <Product />

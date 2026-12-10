@@ -133,8 +133,16 @@ function mountBenefitTitle(pill) {
     if (!visible || hovered || document.hidden) return;
 
     timer = setInterval(() => {
+      const before = pill.offsetWidth;
       index = (index + 1) % count;
       pill.dataset.phrase = String(index);
+      const after = pill.offsetWidth;
+      if (before !== after) {
+        pill.animate([{ width: before + 'px' }, { width: after + 'px' }], {
+          duration: 380,
+          easing: 'cubic-bezier(.22, 1, .36, 1)',
+        });
+      }
     }, 3500);
   }
 

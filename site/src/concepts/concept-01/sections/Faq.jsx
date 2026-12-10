@@ -44,7 +44,7 @@ export default function Faq() {
               {"."}
             </p>
             <div data-reveal="true" style={{"--i":"3"}} className="action-group mt-8">
-              <ActionLink href="/contact" variant="quiet">{"Talk to us"}</ActionLink>
+              <ActionLink href="#contact" variant="quiet">{"Talk to us"}</ActionLink>
               <ActionLink href="#faq-questions" variant="text">{"All questions"}</ActionLink>
             </div>
           </div>

@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "build:cloudflare": "SIOLA_STATIC_EXPORT=1 next build"
   },
   "engines": {
     "node": ">=20.9.0"

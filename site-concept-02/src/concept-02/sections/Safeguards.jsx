@@ -1,3 +1,13 @@
+import PaymentStat from '../components/PaymentStat';
+import { Timeline } from '../components/InvoiceStory';
+function FlowConnector() {
+  return (
+    <svg width="16" height="22" viewBox="0 0 16 22" fill="none" aria-hidden="true">
+      <path d="M8 5v12m-3.5-3.5 3.5 3.5 3.5-3.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function Safeguards() {
   return (
     <section aria-labelledby="safe-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
@@ -58,9 +68,9 @@ export default function Safeguards() {
             <div className="grid h-[220px] place-items-center bg-mist px-6">
               <div className="grid justify-items-center text-[13px] font-medium" aria-hidden="true">
                 <span className="rounded-[8px] bg-white px-3 py-2 shadow-[0_6px_16px_-10px_rgb(13_13_12/0.35)]">{"Shariah board"}</span>
-                <span className="text-fog">{"↓"}</span>
+                <FlowConnector />
                 <span className="rounded-[8px] bg-ink px-4 py-2 text-paper">{"Reviewed"}</span>
-                <span className="text-fog">{"↓"}</span>
+                <FlowConnector />
                 <span className="rounded-[8px] bg-white px-3 py-2 shadow-[0_6px_16px_-10px_rgb(13_13_12/0.35)]">{"Programme approved"}</span>
               </div>
             </div>
@@ -107,35 +117,7 @@ export default function Safeguards() {
           </li>
           <li data-reveal="true" style={{"--i":"3"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">
             <div className="grid h-[220px] place-items-center bg-mist px-6">
-              <div className="w-full max-w-[230px] rounded-[10px] border border-line bg-white p-4 shadow-[0_10px_30px_-18px_rgb(13_13_12/0.3)]">
-                <div className="flex items-start justify-between gap-6 rounded-[8px] px-2 py-1.5 text-[13px]">
-                  <span className="flex">
-                    <span>
-                      <span className="block font-medium">{"Approved"}</span>
-                      <span className="block text-fog">{"Faisal A."}</span>
-                    </span>
-                  </span>
-                  <span className="text-graphite">{"09:14"}</span>
-                </div>
-                <div className="flex items-start justify-between gap-6 rounded-[8px] px-2 py-1.5 text-[13px]">
-                  <span className="flex">
-                    <span>
-                      <span className="block font-medium">{"Signed"}</span>
-                      <span className="block text-fog">{"Nafath"}</span>
-                    </span>
-                  </span>
-                  <span className="text-graphite">{"09:16"}</span>
-                </div>
-                <div className="flex items-start justify-between gap-6 rounded-[8px] px-2 py-1.5 text-[13px] bg-sky">
-                  <span className="flex">
-                    <span>
-                      <span className="block font-medium">{"Paid early"}</span>
-                      <span className="block text-fog">{"Partner"}</span>
-                    </span>
-                  </span>
-                  <span className="text-graphite">{"Mon"}</span>
-                </div>
-              </div>
+              <Timeline />
             </div>
             <div className="p-6">
               <p className="text-[13px] text-fog">{"04"}</p>
@@ -144,22 +126,7 @@ export default function Safeguards() {
             </div>
           </li>
         </ul>
-        <div aria-labelledby="why-band-title" role="region" className="on-dark c02-payment-stat" data-reveal="true">
-          <p className="c02-payment-stat__value">
-            <span className="sr-only">{"60 to 120 days"}</span>
-            <bdi aria-hidden="true">60–120</bdi>
-            <span aria-hidden="true">{"days"}</span>
-          </p>
-          <div>
-            <h2 id="why-band-title" className="type-card">{"That’s how long subcontractors wait for payment. Siola changes that."}</h2>
-            <a className="btn c02-dark-action" href="#philosophy">
-              {"Why Siola"}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
-                <path d="M2.5 8h10.5M9 4l4 4-4 4" />
-              </svg>
-            </a>
-          </div>
-        </div>
+        <PaymentStat />
       </div>
     </section>
   );

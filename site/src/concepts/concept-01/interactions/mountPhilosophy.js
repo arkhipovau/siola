@@ -53,7 +53,10 @@ function makeDotSequence(story, cover) {
   track.className = 'c01-philosophy-dots';
   track.setAttribute('aria-hidden', 'true');
 
-  const shades = ['#dededb', '#e7ad20', '#db823c', '#52a7cc', '#367052', '#e15c46', '#c79773', '#242424'];
+  const shades = [
+    'var(--color-night)', 'var(--c01-palm)', 'var(--c01-approval)', 'var(--c01-marigold)',
+    'var(--c01-tomato)', 'var(--c01-indigo)', 'var(--c01-payment)', 'var(--color-night)',
+  ];
   const dots = shades.map(() => {
     const dot = document.createElement('span');
     track.append(dot);
@@ -111,5 +114,7 @@ export default function mountPhilosophy() {
   if (!cover || !section) return;
 
   makeDotSequence(section.querySelector('.c01-story'), cover);
+  const about = document.querySelector('#about > .container-site');
+  if (about) makeDotSequence(about, cover);
   prepareLocalizedReading(section);
 }

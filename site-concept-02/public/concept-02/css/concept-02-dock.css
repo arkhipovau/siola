@@ -20,7 +20,7 @@ header a.concept-language svg {
 header[data-compact-nav="true"] {
   position: fixed;
   inset: auto 0 max(12px, env(safe-area-inset-bottom));
-  width: min(840px, calc(100% - 24px));
+  width: min(904px, calc(100% - 24px));
   margin: 0 auto;
   --cover-nav-height: 60px;
   animation: dock-enter .24s ease-out both;
@@ -76,6 +76,20 @@ footer { padding-block-end: calc(76px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 1023px) {
+  header[data-compact-nav="true"] > .container-site .burger {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+  header[data-compact-nav="true"] > .container-site .concept-language--mobile {
+    position: absolute;
+    right: 10px;
+  }
+  html[dir="rtl"] header[data-compact-nav="true"] > .container-site .concept-language--mobile {
+    right: auto;
+    left: 10px;
+  }
   header[data-compact-nav="true"] .mobile-panel {
     position: absolute;
     inset: auto 0 calc(100% + 8px);

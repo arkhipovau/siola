@@ -6,10 +6,12 @@ export default function mountDesktopMenu() {
   }));
   let active = null;
   let closeTimer;
+  let openedByHover = false;
 
   function select(item) {
     clearTimeout(closeTimer);
     active = item;
+    openedByHover = false;
     for (const entry of items) {
       const open = entry === item;
       entry.button.setAttribute('aria-expanded', String(open));
@@ -22,12 +24,15 @@ export default function mountDesktopMenu() {
   for (const item of items) {
     const wrapper = item.button.parentElement;
     wrapper.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') select(item);
+      if (event.pointerType === 'mouse') {
+        select(item);
+        openedByHover = true;
+      }
     });
     wrapper.addEventListener('pointerleave', event => {
       if (event.pointerType === 'mouse') closeTimer = setTimeout(() => select(null), 160);
     });
-    item.button.addEventListener('click', () => select(active === item ? null : item));
+    item.button.addEventListener('click', () => select(active === item && !openedByHover ? null : item));
     item.panel.addEventListener('click', event => {
       if (event.target.closest('a')) select(null);
     });
