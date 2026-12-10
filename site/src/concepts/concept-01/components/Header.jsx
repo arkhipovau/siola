@@ -21,7 +21,7 @@ export default function Header({ logoSrc, revised }) {
               </svg>
             </button>
             <div id="menu-services" data-open="false" className="dropdown absolute left-1/2 top-[calc(100%+12px)] rounded-[22px] border border-line bg-white p-2 text-ink shadow-[0_30px_80px_-30px_rgb(13_13_12/0.35)] w-[640px]">
-              <div className="grid grid-cols-[1.35fr_1fr] gap-2">
+              <div className={revised ? "grid gap-2" : "grid grid-cols-[1.35fr_1fr] gap-2"}>
                 <div className="on-dark relative flex flex-col overflow-clip rounded-[16px] bg-sea p-6 text-paper">
                   <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(25,201,224,0.35),transparent_65%)]" />
                   <span className="mono-label relative text-siola-blue">
@@ -40,11 +40,13 @@ export default function Header({ logoSrc, revised }) {
                   </a>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <div className="flex-1 rounded-[16px] border border-dashed border-line p-5">
-                    <span className="rounded-full bg-mist px-2.5 py-1 text-[12px] font-medium text-graphite">{"Coming soon"}</span>
-                    <p className="mt-4 font-medium type-body">{revised ? "More solutions" : "Digital Surety"}</p>
-                    <p className="mt-1 leading-5 text-fog type-caption">{revised ? "New solutions will run on the same platform." : "Construction guarantees from licensed issuers, managed online."}</p>
-                  </div>
+                  {!revised && (
+                    <div className="flex-1 rounded-[16px] border border-dashed border-line p-5">
+                      <span className="rounded-full bg-mist px-2.5 py-1 text-[12px] font-medium text-graphite">{"Coming soon"}</span>
+                      <p className="mt-4 font-medium type-body">Digital Surety</p>
+                      <p className="mt-1 leading-5 text-fog type-caption">Construction guarantees from licensed issuers, managed online.</p>
+                    </div>
+                  )}
                   <a className="group flex items-center justify-between rounded-[16px] bg-mist px-5 py-4 font-medium transition-colors hover:bg-sky type-body" href="#compare-title">
                     {"Payment timeline"}
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
