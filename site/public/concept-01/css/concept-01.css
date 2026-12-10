@@ -423,6 +423,9 @@ main .faq details { border-radius: var(--c01-radius-card); }
   object-fit: cover;
   object-position: center;
 }
+#contractors .c01-audience-preview > img {
+  object-position: center 40%;
+}
 .c01-audience-preview__record {
   position: relative;
   min-width: 0;
