@@ -1,5 +1,5 @@
 import { RecordCard } from '../components/InvoiceStory';
-export default function HowItWorks() {
+export default function HowItWorks({ revised }) {
   return (
     <section aria-labelledby="how-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
@@ -13,7 +13,7 @@ export default function HowItWorks() {
               <span className="block text-teal">{"at each step."}</span>
             </span>
           </h2>
-          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Three steps on one shared record. The contractor approves, the supplier requests, and a licensed partner pays early."}</p>
+          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{revised ? "The contractor uploads and approves the invoice, the supplier requests early payment, and the licensed partner pays." : "Three steps on one shared record. The contractor approves, the supplier requests, and a licensed partner pays early."}</p>
         </div>
         <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-6 lg:mt-16">
           <li data-reveal="true" style={{"--i":"0"}}>
@@ -25,12 +25,12 @@ export default function HowItWorks() {
               <RecordCard view="approval" />
             </div>
             <h3 className="type-t3 mt-8">{"The contractor approves"}</h3>
-            <p className="mt-3 leading-6 text-graphite type-body">{"Wadi Build signs the invoice list. Once uploaded, the approved invoice appears in Siola."}</p>
+            <p className="mt-3 leading-6 text-graphite type-body">{revised ? "Wadi Build uploads the invoice list and approves it in Siola." : "Wadi Build signs the invoice list. Once uploaded, the approved invoice appears in Siola."}</p>
           </li>
           <li data-reveal="true" style={{"--i":"1"}}>
             <p className="type-body">
               <span className="text-fog">{"02"}</span>
-              <span className="ml-3 font-medium">{"Supplier or subcontractor"}</span>
+              <span className="ml-3 font-medium">{revised ? "Supplier" : "Supplier or subcontractor"}</span>
             </p>
             <div className="mt-5 grid min-h-[300px] place-items-center rounded-[16px] bg-mist p-5 sm:p-8">
               <RecordCard view="request" />
@@ -47,7 +47,7 @@ export default function HowItWorks() {
               <RecordCard view="payment" />
             </div>
             <h3 className="type-t3 mt-8">{"A licensed partner pays early"}</h3>
-            <p className="mt-3 leading-6 text-graphite type-body">{"The partner pays the supplier in days. The contractor still pays on its usual terms."}</p>
+            <p className="mt-3 leading-6 text-graphite type-body">{revised ? "The licensed partner pays the supplier on the agreed early payment date. The contractor pays on its original due date." : "The partner pays the supplier in days. The contractor still pays on its usual terms."}</p>
           </li>
         </ol>
       </div>

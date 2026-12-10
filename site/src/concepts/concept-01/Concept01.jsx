@@ -22,22 +22,22 @@ export default function Concept01({ boldTitles = false }) {
       >
         Skip to content
       </a>
-      <Header logoSrc={boldTitles ? "/concept-01/siola-01b.svg" : "/concept-01/Siolalogo.svg"} />
-      <MobileMenu />
+      <Header revised={!boldTitles} logoSrc={boldTitles ? "/concept-01/siola-01b.svg" : "/concept-01/Siolalogo.svg"} />
+      <MobileMenu revised={!boldTitles} />
       <div className="page-enter" data-bold-titles={boldTitles || undefined}>
         <main id="main">
-          <Hero />
-          <Product />
-          <Audience />
-          <Highlights />
+          <Hero revised={!boldTitles} />
+          <Product revised={!boldTitles} />
+          <Audience revised={!boldTitles} />
+          <Highlights revised={!boldTitles} />
           <Philosophy />
-          <HowItWorks />
-          <PaymentComparison />
-          <Safeguards />
-          <About />
-          <Faq />
+          <HowItWorks revised={!boldTitles} />
+          <PaymentComparison revised={!boldTitles} />
+          <Safeguards revised={!boldTitles} />
+          <About revised={!boldTitles} />
+          <Faq revised={!boldTitles} />
         </main>
-        <Footer />
+        <Footer revised={!boldTitles} />
       </div>
       <ConceptInteractions />
     </>

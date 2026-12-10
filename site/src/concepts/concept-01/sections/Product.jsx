@@ -1,7 +1,7 @@
 import ActionLink from '../components/ActionLink';
 import InvoicePreview from '../components/InvoicePreview';
 
-export default function Product() {
+export default function Product({ revised }) {
   return (
     <section id="cepp" aria-labelledby="cepp-title" className="bg-white">
       <div className="container-site">
@@ -9,7 +9,7 @@ export default function Product() {
           <InvoicePreview />
           <div className="c01-product-disclosure">
             <button type="button" aria-haspopup="dialog" aria-controls="cepp-dialog">
-              <span>Our first product</span>
+              <span>{revised ? "Our first solution" : "Our first product"}</span>
               <svg className="c01-product-disclosure__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 8h8M8 4v8" />
               </svg>

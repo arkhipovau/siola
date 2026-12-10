@@ -1,6 +1,6 @@
 import ActionLink from '../components/ActionLink';
 
-const items = [
+const getItems = revised => [
   {
     question: "Is Siola a bank or a lender?",
     answer: "No. Siola is a technology provider. Financing is provided and decided by licensed financing partners, and money moves only through their accounts.",
@@ -14,8 +14,8 @@ const items = [
     answer: "No. The contractor approves the invoice and pays on the due date, as agreed with the supplier. The early payment comes from the licensed partner, not from the contractor’s cash.",
   },
   {
-    question: "How fast are suppliers paid?",
-    answer: "Usually within days of the contractor’s approval. The exact timing is set by the licensed partner and shown in the offer before the supplier accepts.",
+    question: revised ? "When is the supplier paid?" : "How fast are suppliers paid?",
+    answer: revised ? "The licensed partner sets out the payment date and terms before the supplier accepts the offer." : "Usually within days of the contractor’s approval. The exact timing is set by the licensed partner and shown in the offer before the supplier accepts.",
   },
   {
     question: "What does it cost?",
@@ -23,7 +23,7 @@ const items = [
   },
 ];
 
-export default function Faq() {
+export default function Faq({ revised }) {
   return (
     <section aria-labelledby="faq-title" className="c01-faq-section py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
@@ -49,7 +49,7 @@ export default function Faq() {
             </div>
           </div>
           <div id="faq-questions" className="faq grid gap-3 lg:col-span-8 lg:col-start-5">
-            {items.map(({ question, answer }, index) => (
+            {getItems(revised).map(({ question, answer }, index) => (
               <FaqItem key={question} question={question} answer={answer} index={index} />
             ))}
           </div>

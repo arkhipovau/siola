@@ -1,6 +1,6 @@
 import ActionLink from './ActionLink';
 
-export default function Header({ logoSrc }) {
+export default function Header({ logoSrc, revised }) {
   return (
     <header className="sticky top-0 z-50">
       <div aria-hidden="true" className="header-surface pointer-events-none absolute inset-0 backdrop-blur-xl backdrop-saturate-150 bg-paper/85" />
@@ -15,7 +15,7 @@ export default function Header({ logoSrc }) {
           </a>
           <div className="relative">
             <button type="button" aria-expanded="false" aria-controls="menu-services" className="relative rounded-full px-3.5 py-2 font-medium transition-colors duration-200 text-graphite hover:text-ink inline-flex items-center gap-1 type-body">
-              {"Services"}
+              {revised ? "Solutions" : "Services"}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform duration-300">
                 <path d="M4 6.5 8 10.5 12 6.5" />
               </svg>
@@ -30,7 +30,7 @@ export default function Header({ logoSrc }) {
                   </span>
                   <a className="group relative mt-6 block" href="#cepp">
                     <span className="block font-title font-medium leading-[1.1] tracking-[-0.02em] type-ui-title">{"Contractor Early Payment Programme"}</span>
-                    <span className="mt-2 block leading-5 text-white/70 type-body">{"Approved invoices, paid in days by licensed financing partners."}</span>
+                    <span className="mt-2 block leading-5 text-white/70 type-body">{revised ? "A licensed partner pays suppliers early on approved invoices." : "Approved invoices, paid in days by licensed financing partners."}</span>
                     <span className="mt-5 inline-flex items-center gap-2 font-medium text-siola-blue type-body">
                       {"Explore CEPP "}
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow">
@@ -42,8 +42,8 @@ export default function Header({ logoSrc }) {
                 <div className="flex flex-col gap-2">
                   <div className="flex-1 rounded-[16px] border border-dashed border-line p-5">
                     <span className="rounded-full bg-mist px-2.5 py-1 text-[12px] font-medium text-graphite">{"Coming soon"}</span>
-                    <p className="mt-4 font-medium type-body">{"Digital Surety"}</p>
-                    <p className="mt-1 leading-5 text-fog type-caption">{"Construction guarantees from licensed issuers, managed online."}</p>
+                    <p className="mt-4 font-medium type-body">{revised ? "More solutions" : "Digital Surety"}</p>
+                    <p className="mt-1 leading-5 text-fog type-caption">{revised ? "New solutions will run on the same platform." : "Construction guarantees from licensed issuers, managed online."}</p>
                   </div>
                   <a className="group flex items-center justify-between rounded-[16px] bg-mist px-5 py-4 font-medium transition-colors hover:bg-sky type-body" href="#compare-title">
                     {"Payment timeline"}
@@ -87,8 +87,8 @@ export default function Header({ logoSrc }) {
                         {"2"}
                       </span>
                       <span>
-                        <span className="block font-medium type-body">{"Suppliers & subcontractors"}</span>
-                        <span className="block text-fog type-caption">{"Get paid in days, not months."}</span>
+                        <span className="block font-medium type-body">{revised ? "Suppliers" : "Suppliers & subcontractors"}</span>
+                        <span className="block text-fog type-caption">{revised ? "Request early payment on approved invoices." : "Get paid in days, not months."}</span>
                       </span>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow text-fog opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                         <path d="M2.5 8h10.5M9 4l4 4-4 4" />
@@ -103,7 +103,7 @@ export default function Header({ logoSrc }) {
                       </span>
                       <span>
                         <span className="block font-medium type-body">{"Financing partners"}</span>
-                        <span className="block text-fog type-caption">{"A new asset class in construction credit."}</span>
+                        <span className="block text-fog type-caption">{revised ? "Review early payment requests." : "A new asset class in construction credit."}</span>
                       </span>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="arrow text-fog opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                         <path d="M2.5 8h10.5M9 4l4 4-4 4" />

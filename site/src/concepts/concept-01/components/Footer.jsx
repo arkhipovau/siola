@@ -1,7 +1,7 @@
 import ActionLink from './ActionLink';
 import { contractorInvitation } from '../contractorInvitation';
 
-export default function Footer() {
+export default function Footer({ revised }) {
   return (
     <div className="bg-white">
       <footer id="contact" className="c01-footer">
@@ -40,7 +40,7 @@ export default function Footer() {
             </div>
             <nav aria-label="Footer" className="footer-nav">
               <div>
-                <p className="text-white/55 type-body">{"Services"}</p>
+                <p className="text-white/55 type-body">{revised ? "Solutions" : "Services"}</p>
                 <ul>
                   <li>
                     <a href="#cepp">{"Early Payment (CEPP)"}</a>
@@ -60,7 +60,7 @@ export default function Footer() {
                     <a href="#contractors">{"Main contractors"}</a>
                   </li>
                   <li>
-                    <a href="#suppliers">{"Suppliers & subcontractors"}</a>
+                    <a href="#suppliers">{revised ? "Suppliers" : "Suppliers & subcontractors"}</a>
                   </li>
                   <li>
                     <a href="#partners">{"Financing partners"}</a>

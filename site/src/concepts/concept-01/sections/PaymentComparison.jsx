@@ -1,4 +1,4 @@
-export default function PaymentComparison() {
+export default function PaymentComparison({ revised }) {
   return (
     <section aria-labelledby="compare-title" className="py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
@@ -12,7 +12,7 @@ export default function PaymentComparison() {
               <span className="block text-teal">{"vs. with CEPP."}</span>
             </span>
           </h2>
-          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Same invoice, same contractor, same terms. The only difference is when the supplier or subcontractor gets paid."}</p>
+          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{revised ? "Same invoice, same contractor, same terms. The supplier can choose early payment." : "Same invoice, same contractor, same terms. The only difference is when the supplier or subcontractor gets paid."}</p>
         </div>
         <div data-reveal="true" className="mt-14 rounded-[20px] p-5 sm:p-10 lg:mt-16 lg:p-12 bg-paper">
           <figure>
@@ -59,14 +59,14 @@ export default function PaymentComparison() {
             </thead>
             <tbody>
               <tr data-reveal="true" style={{"--i":"0"}} className="grid grid-cols-2 gap-x-4 rounded-[12px] px-3 py-4 sm:table-row sm:py-0 odd:bg-white">
-                <th scope="row" className="col-span-2 pb-2 font-normal text-ink sm:w-[36%] sm:rounded-l-[12px] sm:px-4 sm:py-5 sm:pb-5">{"Supplier or subcontractor is paid"}</th>
+                <th scope="row" className="col-span-2 pb-2 font-normal text-ink sm:w-[36%] sm:rounded-l-[12px] sm:px-4 sm:py-5 sm:pb-5">{revised ? "Supplier is paid" : "Supplier or subcontractor is paid"}</th>
                 <td className="text-fog sm:w-[32%] sm:py-5">
                   <span className="block text-[12px] sm:hidden">{"Waiting"}</span>
                   {"On the due date"}
                 </td>
                 <td className="font-medium text-ink sm:rounded-r-[12px] sm:py-5">
                   <span className="block text-[12px] font-normal text-fog sm:hidden">{"With CEPP"}</span>
-                  {"Within days of approval"}
+                  {revised ? "On the agreed early payment date" : "Within days of approval"}
                 </td>
               </tr>
               <tr data-reveal="true" style={{"--i":"1"}} className="grid grid-cols-2 gap-x-4 rounded-[12px] px-3 py-4 sm:table-row sm:py-0 odd:bg-white">

@@ -2,7 +2,7 @@ import { RecordCard } from '../components/InvoiceStory';
 import ActionLink from '../components/ActionLink';
 import { contractorInvitation } from '../contractorInvitation';
 
-export default function Audience() {
+export default function Audience({ revised }) {
   return (
     <section aria-labelledby="audience-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
@@ -16,11 +16,11 @@ export default function Audience() {
               <span className="block text-teal">{"Their choice."}</span>
             </span>
           </h2>
-          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"The main contractor sets up the programme. Its approved suppliers and subcontractors get paid early. Nothing changes in how the contractor pays."}</p>
+          <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{revised ? "The main contractor sets up the programme. Suppliers can request early payment on approved invoices. The contractor keeps its agreed payment terms." : "The main contractor sets up the programme. Its approved suppliers and subcontractors get paid early. Nothing changes in how the contractor pays."}</p>
         </div>
         <div className="mt-14 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2">
-          <ContractorCard />
-          <SupplierCard />
+          <ContractorCard revised={revised} />
+          <SupplierCard revised={revised} />
         </div>
         <div id="partners" data-reveal="true" className="mt-6 flex flex-col gap-5 rounded-[16px] bg-mist px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="leading-6 type-body">
@@ -35,7 +35,7 @@ export default function Audience() {
   );
 }
 
-function ContractorCard() {
+function ContractorCard({ revised }) {
   return (
     <article id="contractors" data-reveal="true" style={{"--i":"0"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
       <AudiencePreview
@@ -53,7 +53,7 @@ function ContractorCard() {
                   <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
                 </svg>
               </span>
-              <span className="text-ink">{"Suppliers and subcontractors paid early on invoices you approve"}</span>
+              <span className="text-ink">{revised ? "Suppliers can request early payment on invoices you approve" : "Suppliers and subcontractors paid early on invoices you approve"}</span>
             </li>
             <li className="flex items-start gap-3 leading-6 type-body">
               <span aria-hidden="true" className="audience-check grid shrink-0 place-items-center text-deep-blue">
@@ -81,7 +81,7 @@ function ContractorCard() {
   );
 }
 
-function SupplierCard() {
+function SupplierCard({ revised }) {
   return (
     <article id="suppliers" data-reveal="true" style={{"--i":"1"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
       <AudiencePreview
@@ -89,8 +89,8 @@ function SupplierCard() {
         view="supplier"
       />
       <div className="px-2 pb-2 pt-8 sm:px-0 sm:pb-0 sm:pt-10">
-        <h3 className="type-card">{"For suppliers and subcontractors"}</h3>
-        <p className="mt-3 text-graphite type-body">{"Get paid in days once your contractor approves."}</p>
+        <h3 className="type-card">{revised ? "For suppliers" : "For suppliers and subcontractors"}</h3>
+        <p className="mt-3 text-graphite type-body">{revised ? "Choose whether to request early payment on an approved invoice." : "Get paid in days once your contractor approves."}</p>
         <div className="mt-6">
           <ul className="grid gap-3">
             <li className="flex items-start gap-3 leading-6 type-body">
@@ -99,7 +99,7 @@ function SupplierCard() {
                   <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
                 </svg>
               </span>
-              <span className="text-ink">{"Cash in days, not months"}</span>
+              <span className="text-ink">{revised ? "Choose which approved invoices to submit" : "Cash in days, not months"}</span>
             </li>
             <li className="flex items-start gap-3 leading-6 type-body">
               <span aria-hidden="true" className="audience-check grid shrink-0 place-items-center text-deep-blue">
@@ -115,7 +115,7 @@ function SupplierCard() {
                   <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
                 </svg>
               </span>
-              <span className="text-ink">{"No paperwork on your side"}</span>
+              <span className="text-ink">{revised ? "Sign requests and agreements electronically" : "No paperwork on your side"}</span>
             </li>
           </ul>
         </div>

@@ -1,5 +1,5 @@
 import { RecordCard } from '../components/InvoiceStory';
-export default function Highlights() {
+export default function Highlights({ revised }) {
   return (
     <section aria-labelledby="bento-title" className="py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
@@ -10,14 +10,14 @@ export default function Highlights() {
             <span className="sr-only">sooner</span>
             <span className="c01-benefit-pill" aria-hidden="true">
               <span>sooner</span>
-              <span>in days</span>
+              <span>{revised ? "early" : "in days"}</span>
               <span>ahead of time</span>
             </span>
           </h2>
           <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Every invoice: approved, verified, recorded. Licensed partners provide the financing."}</p>
         </div>
         <div className="mt-14 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2">
-          <PaidInDaysCard />
+          <PaidInDaysCard revised={revised} />
           <VerificationCard />
           <ContractorTermsCard />
           <OfferTermsCard />
@@ -27,13 +27,13 @@ export default function Highlights() {
   );
 }
 
-function PaidInDaysCard() {
+function PaidInDaysCard({ revised }) {
   return (
     <article data-reveal="true" className="on-dark relative min-h-[440px] overflow-clip rounded-[20px] bg-[linear-gradient(135deg,#072f36_0%,#0a5864_55%,#0e7c8a_100%)] p-6 text-paper sm:p-8">
       <div aria-hidden="true" className="absolute -bottom-24 -right-24 size-[360px] rounded-full bg-siola-blue opacity-30 blur-[90px]" />
       <div className="relative">
-        <h3 className="type-t3">{"Paid in days"}</h3>
-        <p className="mt-3 max-w-[400px] leading-6 text-white/80 type-body">{"Funds reach the supplier within days of approval, not months. The contractor’s payment date stays the same."}</p>
+        <h3 className="type-t3">{revised ? "Early payment on demand" : "Paid in days"}</h3>
+        <p className="mt-3 max-w-[400px] leading-6 text-white/80 type-body">{revised ? "The supplier chooses which approved invoices to submit for early payment. The contractor pays on the agreed date." : "Funds reach the supplier within days of approval, not months. The contractor’s payment date stays the same."}</p>
         <RecordCard view="payment" />
       </div>
     </article>

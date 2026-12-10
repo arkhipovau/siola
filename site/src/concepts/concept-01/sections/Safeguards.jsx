@@ -1,7 +1,7 @@
 import { Timeline } from '../components/InvoiceStory';
 import PaymentDelays from './PaymentDelays';
 
-export default function Safeguards() {
+export default function Safeguards({ revised }) {
   return (
     <section aria-labelledby="safe-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
@@ -54,7 +54,7 @@ export default function Safeguards() {
             </div>
             <div className="p-6">
               <p className="text-fog type-caption">{"01"}</p>
-              <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{"Licensed partners only"}</h3>
+              <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{revised ? "Financing by SAMA-licensed partners" : "Licensed partners only"}</h3>
               <p className="mt-2 leading-6 text-graphite type-body">{"Financing is provided and decided by licensed partners. Siola provides the technology."}</p>
             </div>
           </li>
@@ -120,7 +120,7 @@ export default function Safeguards() {
             </div>
           </li>
         </ul>
-        <PaymentDelays />
+        {!revised && <PaymentDelays />}
       </div>
     </section>
   );
