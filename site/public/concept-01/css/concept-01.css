@@ -413,11 +413,14 @@ main .faq details { border-radius: var(--c01-radius-card); }
 [aria-labelledby="audience-title"] article.lift > .c01-audience-preview {
   container-type: inline-size;
   display: grid;
-  align-content: end;
+  align-content: center;
   padding: clamp(12px, 3vw, 24px);
   border-radius: var(--c01-radius-media);
   background: var(--color-surface-inset, var(--color-mist));
   color: var(--color-ink);
+}
+[data-bold-titles] [aria-labelledby="audience-title"] article.lift > .c01-audience-preview {
+  align-content: end;
 }
 .c01-audience-preview > img {
   object-fit: cover;
