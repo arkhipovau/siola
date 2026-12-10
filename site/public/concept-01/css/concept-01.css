@@ -1089,6 +1089,10 @@ header nav :is(#menu-services, #menu-audience)::before {
   pointer-events: none;
 }
 
+body:has(.page-enter:not([data-bold-titles])) :is(.c01-overlay, #menu-services, #menu-audience)::before {
+  background: var(--color-night);
+}
+
 .c01-overlay[data-open="true"]::before,
 header nav :is(#menu-services, #menu-audience)[data-open="true"]::before {
   animation: c01-menu-photo-in .62s cubic-bezier(.22, 1, .36, 1) both;
