@@ -22,7 +22,7 @@ export default function Concept01({ boldTitles = false }) {
       >
         Skip to content
       </a>
-      <Header />
+      <Header logoSrc={boldTitles ? "/concept-01/siola-01b.svg" : "/concept-01/Siolalogo.svg"} />
       <MobileMenu />
       <div className="page-enter" data-bold-titles={boldTitles || undefined}>
         <main id="main">

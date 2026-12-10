@@ -39,7 +39,7 @@ function ContractorCard() {
   return (
     <article id="contractors" data-reveal="true" style={{"--i":"0"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
       <AudiencePreview
-        photo="contractors-crane.webp"
+        photo="siola-pin.webp"
         view="terms"
       />
       <div className="px-2 pb-2 pt-8 sm:px-0 sm:pb-0 sm:pt-10">
@@ -85,7 +85,7 @@ function SupplierCard() {
   return (
     <article id="suppliers" data-reveal="true" style={{"--i":"1"}} className="lift rounded-[20px] border border-line bg-white p-4 sm:p-8">
       <AudiencePreview
-        photo="concept-01-siola-truck.webp"
+        photo="siola-tablet.webp"
         view="supplier"
       />
       <div className="px-2 pb-2 pt-8 sm:px-0 sm:pb-0 sm:pt-10">

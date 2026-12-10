@@ -433,7 +433,7 @@ main .faq details { border-radius: var(--c01-radius-card); }
 }
 [aria-labelledby="bento-title"] article.on-dark.bg-sea {
   background: linear-gradient(to bottom, rgb(15 14 12 / .12), rgb(15 14 12 / .82)),
-    url("../assets/contractors-crane.webp") center / cover no-repeat !important;
+    url("../assets/concept-01-siola-truck.webp") center / cover no-repeat !important;
 }
 [aria-labelledby="bento-title"] article.on-dark.bg-sea :is(h3, h3 + p) {
   color: #fff !important;
@@ -1346,6 +1346,7 @@ main .c01-highlights article.bg-night > div > span:nth-of-type(3) { bottom: 4%; 
   margin-bottom: 24px;
   background: url("../Siolalogo.svg") left center / contain no-repeat;
 }
+[data-bold-titles] #contact .footer-home { background-image: url("../siola-01b.svg"); }
 #contact .footer-company p, #contact .footer-nav p, #contact .footer-legal {
   color: var(--muted) !important;
   font-size: 13px !important;

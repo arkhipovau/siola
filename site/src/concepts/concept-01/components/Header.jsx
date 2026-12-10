@@ -1,12 +1,12 @@
 import ActionLink from './ActionLink';
 
-export default function Header() {
+export default function Header({ logoSrc }) {
   return (
     <header className="sticky top-0 z-50">
       <div aria-hidden="true" className="header-surface pointer-events-none absolute inset-0 backdrop-blur-xl backdrop-saturate-150 bg-paper/85" />
       <div className="container-site relative z-10 flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
         <a className="-m-1 rounded-lg p-1" aria-label="Siola home" href="#main">
-          <img src="/concept-01/Siolalogo.svg" alt="Siola" style={{"height":"22px","width":"auto","display":"block"}} />
+          <img src={logoSrc} alt="Siola" style={{"height":"22px","width":"auto","display":"block"}} />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           <a aria-current="page" className="relative rounded-full px-3.5 py-2 font-medium transition-colors duration-200 text-ink type-body" href="#main">
