@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="900" viewBox="0 0 1760 900" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Siola. Минимальное охранное поле логотипа и знака">
+  <rect x="0" y="0" width="1760" height="900" fill="#edf0eb" rx="0" />
+  <text x="64" y="96" font-size="57" fill="#19231c" font-weight="700" text-anchor="start">Siola · охранное поле</text>
+  <text x="66" y="143" font-size="26" fill="#4b5b51" font-weight="400" text-anchor="start">Минимум 3 модуля со всех сторон логотипа и отдельного знака</text>
+  <line x1="64" y1="171" x2="1696" y2="171" stroke="#d6dfd4" stroke-width="2" />
+  <rect x="64" y="207" width="1100" height="440" fill="#fbfcfa" rx="22" />
+  <rect x="1180" y="207" width="516" height="440" fill="#fbfcfa" rx="22" />
+  <text x="94" y="263" font-size="31" fill="#19231c" font-weight="700" text-anchor="start">Логотип с надписью</text>
+  <text x="1210" y="263" font-size="31" fill="#19231c" font-weight="700" text-anchor="start">Отдельный знак</text>
+  <rect x="138.0125" y="299.0125" width="878.6978272034135" height="317.275" fill="#d9eee7" rx="0" stroke="#1d746a" stroke-width="1.5" />
+  <rect x="206" y="367" width="742.7228272034134" height="181.29999999999998" fill="#fbfcfa" rx="0" stroke="#1d746a" stroke-width="1" stroke-dasharray="5 4" />
+  <g transform="translate(206 367) scale(0.245)">
+    <g id="wordmark" transform="translate(1017.5 0) scale(0.985352816927632) translate(-1010 -0.999965)">
+      <path d="M1036 192C1036 59 1171 0.999965 1288 0.999965C1431 0.999965 1531 71 1558 195H1488C1463 111 1392 65 1281 65C1208 65 1105 94 1105 189C1105 262 1164 298 1245 317L1331 336C1435 360 1575 401 1575 540C1575 679 1448 752 1307 752C1126 752 1026 651 1010 521H1080C1105 637 1185 688 1304 688C1383 688 1505 659 1505 551C1505 463 1419 421 1317 399L1226 379C1131 358 1036 311 1036 192Z" fill="black" />
+      <path d="M1673.4 201H1735.4V739H1673.4V201ZM1673.4 14H1735.4V98H1673.4V14Z" fill="black" />
+      <path d="M1909.31 472C1909.31 627 1982.31 695 2086.31 695C2189.31 695 2264.31 627 2264.31 472C2264.31 317 2189.31 249 2086.31 249C1982.31 249 1909.31 317 1909.31 472ZM1843.31 472C1843.31 276 1958.31 192 2086.31 192C2215.31 192 2330.31 276 2330.31 472C2330.31 668 2215.31 752 2086.31 752C1958.31 752 1843.31 668 1843.31 472Z" fill="black" />
+      <path d="M2500.05 14V739H2438.05V14H2500.05Z" fill="black" />
+      <path d="M2676.96 604C2676.96 661 2727.96 697 2799.96 697C2899.96 697 2989.96 645 2989.96 493V467C2771.96 491 2676.96 521 2676.96 604ZM2990.96 739L2987.96 657C2952.96 714 2885.96 752 2785.96 752C2684.96 752 2607.96 694 2607.96 605C2607.96 482 2727.96 439 2986.96 412V393C2986.96 270 2913.96 244 2836.96 244C2744.96 244 2690.96 294 2685.96 365H2620.96C2635.96 258 2719.96 189 2840.96 189C2965.96 189 3048.96 241 3048.96 401C3048.96 476 3047.96 524 3047.96 567C3047.96 628 3050.96 680 3053.96 739H2990.96Z" fill="black" />
+    </g>
+    <g id="mark">
+      <path d="M0 0H277.5V185H185V277.5H0V0Z" fill="#161616" />
+      <path d="M740 0V277.5H555V185H462.5V0H740Z" fill="#161616" />
+      <path d="M740 740H462.5V555H555V462.5H740V740Z" fill="#161616" />
+      <path d="M1.16415e-10 740V462.5H185V555H277.5V740H1.16415e-10Z" fill="#161616" />
+    </g>
+  </g>
+  <line x1="138.0125" y1="457.65" x2="206" y2="457.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="138.0125" y1="452.65" x2="138.0125" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="206" y1="452.65" x2="206" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <text x="172.00625" y="448.65" font-size="19" fill="#1d746a" font-weight="700" text-anchor="middle">3u</text>
+  <line x1="948.7228272034134" y1="457.65" x2="1016.7103272034134" y2="457.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="948.7228272034134" y1="452.65" x2="948.7228272034134" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1016.7103272034134" y1="452.65" x2="1016.7103272034134" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <text x="982.7165772034134" y="448.65" font-size="19" fill="#1d746a" font-weight="700" text-anchor="middle">3u</text>
+  <line x1="577.3614136017068" y1="299.0125" x2="577.3614136017068" y2="367" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="572.3614136017068" y1="299.0125" x2="582.3614136017068" y2="299.0125" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="572.3614136017068" y1="367" x2="582.3614136017068" y2="367" stroke="#1d746a" stroke-width="1.8" />
+  <text x="587.3614136017068" y="340.00625" font-size="18" fill="#1d746a" font-weight="700" text-anchor="start">3u</text>
+  <line x1="577.3614136017068" y1="548.3" x2="577.3614136017068" y2="616.2874999999999" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="572.3614136017068" y1="548.3" x2="582.3614136017068" y2="548.3" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="572.3614136017068" y1="616.2874999999999" x2="582.3614136017068" y2="616.2874999999999" stroke="#1d746a" stroke-width="1.8" />
+  <text x="587.3614136017068" y="589.2937499999999" font-size="18" fill="#1d746a" font-weight="700" text-anchor="start">3u</text>
+  <rect x="1290.0125" y="299.0125" width="317.275" height="317.275" fill="#d9eee7" rx="0" stroke="#1d746a" stroke-width="1.5" />
+  <rect x="1358" y="367" width="181.29999999999998" height="181.29999999999998" fill="#fbfcfa" rx="0" stroke="#1d746a" stroke-width="1" stroke-dasharray="5 4" />
+  <g transform="translate(1358 367) scale(0.245)">
+    <path d="M0 0H277.5V185H185V277.5H0V0Z" fill="#161616" />
+    <path d="M740 0V277.5H555V185H462.5V0H740Z" fill="#161616" />
+    <path d="M740 740H462.5V555H555V462.5H740V740Z" fill="#161616" />
+    <path d="M1.16415e-10 740V462.5H185V555H277.5V740H1.16415e-10Z" fill="#161616" />
+  </g>
+  <line x1="1290.0125" y1="457.65" x2="1358" y2="457.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1290.0125" y1="452.65" x2="1290.0125" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1358" y1="452.65" x2="1358" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <text x="1324.00625" y="448.65" font-size="19" fill="#1d746a" font-weight="700" text-anchor="middle">3u</text>
+  <line x1="1539.3" y1="457.65" x2="1607.2875" y2="457.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1539.3" y1="452.65" x2="1539.3" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1607.2875" y1="452.65" x2="1607.2875" y2="462.65" stroke="#1d746a" stroke-width="1.8" />
+  <text x="1573.2937499999998" y="448.65" font-size="19" fill="#1d746a" font-weight="700" text-anchor="middle">3u</text>
+  <line x1="1448.65" y1="299.0125" x2="1448.65" y2="367" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1443.65" y1="299.0125" x2="1453.65" y2="299.0125" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1443.65" y1="367" x2="1453.65" y2="367" stroke="#1d746a" stroke-width="1.8" />
+  <text x="1458.65" y="340.00625" font-size="18" fill="#1d746a" font-weight="700" text-anchor="start">3u</text>
+  <line x1="1448.65" y1="548.3" x2="1448.65" y2="616.2874999999999" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1443.65" y1="548.3" x2="1453.65" y2="548.3" stroke="#1d746a" stroke-width="1.8" />
+  <line x1="1443.65" y1="616.2874999999999" x2="1453.65" y2="616.2874999999999" stroke="#1d746a" stroke-width="1.8" />
+  <text x="1458.65" y="589.2937499999999" font-size="18" fill="#1d746a" font-weight="700" text-anchor="start">3u</text>
+  <line x1="64" y1="690" x2="1696" y2="690" stroke="#d6dfd4" stroke-width="2" />
+  <text x="65" y="737" font-size="25" fill="#19231c" font-weight="700" text-anchor="start">1u = ⅛ стороны знака</text>
+  <text x="65" y="773" font-size="21" fill="#4b5b51" font-weight="400" text-anchor="start">92,5 ед. в мастер-SVG</text>
+  <text x="595" y="737" font-size="25" fill="#19231c" font-weight="700" text-anchor="start">Охранное поле = 3u</text>
+  <text x="595" y="773" font-size="21" fill="#4b5b51" font-weight="400" text-anchor="start">277,5 ед. = ширина углового элемента</text>
+  <text x="1164" y="737" font-size="25" fill="#19231c" font-weight="700" text-anchor="start">Пример для шапки сайта</text>
+  <text x="1164" y="773" font-size="21" fill="#4b5b51" font-weight="400" text-anchor="start">При высоте логотипа 22 px это 8,25 px</text>
+  <text x="65" y="846" font-size="23" fill="#1d746a" font-weight="700" text-anchor="start">Отсчёт от видимого контура. В пределах поля оставляй свободный фон.</text>
+</svg>
