@@ -14,7 +14,7 @@
   min-block-size: clamp(360px, 64svh, 650px);
   margin-inline: calc((100% - 100cqw) / 2);
   padding: clamp(40px, 7vw, 112px) max(var(--gutter, 24px), calc((100cqw - 1312px) / 2));
-  background: linear-gradient(180deg, transparent, var(--color-mist));
+  background: var(--color-mist);
 }
 
 [aria-labelledby="compare-title"] figure > .grid {
@@ -24,16 +24,22 @@
 }
 
 [aria-labelledby="compare-title"] figure .wait-line {
-  background: var(--color-fog);
+  background: #a0a0a0;
+}
+[aria-labelledby="compare-title"] figure .timeline-wait-track { height: 2px; }
+[aria-labelledby="compare-title"] figure .timeline-early-lead {
+  left: 0;
+  width: 4%;
+  height: 2px;
+  background: #a0a0a0;
 }
 [aria-labelledby="compare-title"] figure .cepp-bar {
-  background: var(--color-line);
+  background: var(--c01-cepp-tint);
   color: var(--color-ink);
 }
 [aria-labelledby="compare-title"] figure > .grid > p {
   color: var(--color-ink) !important;
-  font-size: clamp(15px, 1.25vw, 18px) !important;
-  font-weight: 500;
+  font-size: var(--c01-copy-size) !important;
 }
 [aria-labelledby="compare-title"] figure figcaption {
   margin-block-start: 0;
@@ -75,16 +81,29 @@
     grid-template-rows: auto minmax(104px, 12vw) minmax(112px, 12vw);
     isolation: isolate;
   }
-  [aria-labelledby="compare-title"] figure > .grid::before {
+  [aria-labelledby="compare-title"] figure > .grid::before,
+  [aria-labelledby="compare-title"] figure > .grid::after {
     content: "";
     position: absolute;
     z-index: -1;
     grid-area: 1 / 2 / -1 / -1;
     inset: 30px 0 0;
     border-inline-end: 1px solid var(--color-line);
-    background: linear-gradient(to right, var(--color-line) 1px, transparent 1px) left / 33.333% 100% repeat-x;
+    border-inline-start: 1px solid var(--color-line);
   }
+  [aria-labelledby="compare-title"] figure > .grid::after { inset-inline: 33.333%; }
   [aria-labelledby="compare-title"] figure > .grid > div:is(:nth-child(4), :nth-child(6)) {
     block-size: 100%;
   }
 }
+
+[aria-labelledby="compare-title"] figure .timeline-marker {
+  width: 6px;
+  height: 6px;
+  z-index: 1;
+  border: 0;
+  border-radius: 0 !important;
+  background: #767676;
+}
+[aria-labelledby="compare-title"] figure .timeline-marker--start { background: #969696; }
+[aria-labelledby="compare-title"] figure .timeline-marker.early-dot { width: 7px; height: 7px; }

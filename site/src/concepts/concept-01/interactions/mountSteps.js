@@ -1,5 +1,5 @@
 export default function mountSteps() {
-  const list = document.querySelector('[aria-labelledby="how-title"] ol');
+  const list = document.querySelector('[data-step-tabs]');
   const intro = document.querySelector('#how-title + .type-lead');
   if (!list || !intro || list.classList.contains('c01-steps')) return;
   const panels = Array.from(list.children);

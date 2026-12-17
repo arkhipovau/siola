@@ -12,8 +12,12 @@ import Safeguards from './sections/Safeguards';
 import About from './sections/About';
 import Faq from './sections/Faq';
 import ConceptInteractions from './ConceptInteractions';
+import SiteHome from './sections/SiteHome';
+import CeppPage from './sections/CeppPage';
+import AboutPage from './sections/AboutPage';
+import ContactPage from './sections/ContactPage';
 
-export default function Concept01({ boldTitles = false }) {
+export default function Concept01({ boldTitles = false, page }) {
   return (
     <>
       <a
@@ -22,22 +26,30 @@ export default function Concept01({ boldTitles = false }) {
       >
         Skip to content
       </a>
-      <Header revised={!boldTitles} logoSrc={boldTitles ? "/concept-01/siola-01b.svg" : "/concept-01/Siolalogo.svg"} />
-      <MobileMenu revised={!boldTitles} />
+      <Header revised={!boldTitles} page={page} logoSrc={boldTitles ? "/concept-01/siola-01b.svg" : "/concept-01/Siolalogo.svg"} />
+      <MobileMenu revised={!boldTitles} page={page} />
       <div className="page-enter" data-bold-titles={boldTitles || undefined}>
         <main id="main">
-          <Hero revised={!boldTitles} />
-          <Product revised={!boldTitles} />
-          <Audience revised={!boldTitles} />
-          <Highlights revised={!boldTitles} />
-          <Philosophy />
-          <HowItWorks revised={!boldTitles} />
-          <PaymentComparison revised={!boldTitles} />
-          <Safeguards revised={!boldTitles} />
-          <About revised={!boldTitles} />
-          <Faq revised={!boldTitles} />
+          {page === 'home' && <SiteHome />}
+          {page === 'cepp' && <CeppPage />}
+          {page === 'about' && <AboutPage />}
+          {page === 'contact' && <ContactPage />}
+          {!page && (
+            <>
+              <Hero revised={!boldTitles} />
+              <Product revised={!boldTitles} />
+              <Audience revised={!boldTitles} />
+              <Highlights revised={!boldTitles} />
+              <Philosophy />
+              <HowItWorks revised={!boldTitles} />
+              <PaymentComparison revised={!boldTitles} />
+              <Safeguards revised={!boldTitles} />
+              <About revised={!boldTitles} />
+              <Faq revised={!boldTitles} />
+            </>
+          )}
         </main>
-        <Footer revised={!boldTitles} />
+        <Footer revised={!boldTitles} page={page} />
       </div>
       <ConceptInteractions />
     </>

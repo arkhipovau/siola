@@ -1,10 +1,10 @@
 export default function mountHighlights() {
   const track = document.querySelector('[aria-labelledby="bento-title"] > .container-site > div:has(> article)');
-  if (!track || track.classList.contains('c01-highlights')) return;
+  if (!track || track.dataset.enhanced) return;
   const cards = Array.from(track.children);
   if (cards.length < 2) return;
 
-  track.classList.add('c01-highlights');
+  track.dataset.enhanced = 'true';
   mountBenefitTitle(document.querySelector('.c01-benefit-pill'));
   const controls = document.createElement('div');
   controls.className = 'c01-card-controls';
@@ -26,13 +26,21 @@ export default function mountHighlights() {
     const bounds = track.getBoundingClientRect();
     const card = cards[index].getBoundingClientRect();
     const offset = (card.left + card.right - bounds.left - bounds.right) / 2;
+    selectActive(index);
     track.scrollTo({
       left: track.scrollLeft + offset,
       behavior: reduced.matches ? 'instant' : 'smooth'
     });
   }
 
+  function syncFeatureMotion() {
+    for (const [index, card] of cards.entries()) {
+      card.toggleAttribute('data-highlight-active', visible && index === active && !reduced.matches && !document.hidden);
+    }
+  }
+
   function updateTimer() {
+    syncFeatureMotion();
     clearInterval(timer);
     if (playing && visible && !hovered && !document.hidden) {
       timer = setInterval(advance, 5600);
@@ -66,7 +74,15 @@ export default function mountHighlights() {
     return button;
   });
 
-  track.addEventListener('scroll', () => {
+  function selectActive(index) {
+    if (index === active) return;
+    buttons[active].setAttribute('aria-current', 'false');
+    active = index;
+    buttons[active].setAttribute('aria-current', 'true');
+    syncFeatureMotion();
+  }
+
+  function syncActive() {
     const bounds = track.getBoundingClientRect();
     const middle = (bounds.left + bounds.right) / 2;
     let closest = 0;
@@ -79,11 +95,12 @@ export default function mountHighlights() {
         best = distance;
       }
     });
-    if (closest === active) return;
-    buttons[active].setAttribute('aria-current', 'false');
-    active = closest;
-    buttons[active].setAttribute('aria-current', 'true');
-  }, { passive: true });
+    selectActive(closest);
+  }
+
+  track.addEventListener('scroll', syncActive, { passive: true });
+  track.addEventListener('scrollend', syncActive);
+  window.addEventListener('resize', syncActive);
 
   play.addEventListener('click', () => {
     setPlaying(!playing);
@@ -101,6 +118,7 @@ export default function mountHighlights() {
   });
   reduced.addEventListener('change', event => {
     if (event.matches) setPlaying(false);
+    else updateTimer();
   });
   document.addEventListener('visibilitychange', updateTimer);
   const observer = new IntersectionObserver(([entry]) => {

@@ -18,7 +18,7 @@ footer .scroll-drift > span {
   inline-size: min(100%, 860px);
   block-size: auto;
   margin-block-end: 0 !important;
-  background: linear-gradient(to bottom, rgb(255 255 255 / .14), transparent);
+  background: rgb(255 255 255 / .14);
 }
 :root {
   --wordmark-image: url("../assets/logo1.svg");

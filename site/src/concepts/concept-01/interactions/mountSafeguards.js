@@ -1,5 +1,5 @@
 export default function mountSafeguards() {
-  const track = document.querySelector('[aria-labelledby="safe-title"] > .container-site > ul');
+  const track = document.querySelector('[data-safeguard-carousel]');
   if (!track || track.classList.contains('c01-safeguards') || track.children.length < 2) return;
   track.classList.add('c01-safeguards');
   track.id = 'c01-safeguards';

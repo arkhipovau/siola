@@ -1,15 +1,20 @@
 import ActionLink from '../components/ActionLink';
 import InvoicePreview from '../components/InvoicePreview';
+import DashboardScene from '../components/DashboardScene';
 
-export default function Product({ revised }) {
+export default function Product({ revised, siteHome }) {
   return (
-    <section id="cepp" aria-labelledby="cepp-title" className="bg-white">
+    <section id="cepp" aria-labelledby="cepp-title" className={siteHome ? 'home-product bg-white' : 'bg-white'}>
       <div className="container-site">
         <div className="c01-product-frame">
-          <InvoicePreview />
+          {siteHome ? (
+            <div className="stage-in home-product-visual">
+              <DashboardScene />
+            </div>
+          ) : <InvoicePreview />}
           <div className="c01-product-disclosure">
             <button type="button" aria-haspopup="dialog" aria-controls="cepp-dialog">
-              <span>{revised ? "Our first solution" : "Our first product"}</span>
+              <span>{siteHome ? 'Contractor Early Payment Programme' : revised ? 'Our first solution' : 'Our first product'}</span>
               <svg className="c01-product-disclosure__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 8h8M8 4v8" />
               </svg>
@@ -24,11 +29,11 @@ export default function Product({ revised }) {
               </button>
               <div>
                 <h2 id="cepp-title" className="type-card">Contractor Early Payment Programme</h2>
-                <p className="type-body text-graphite">Suppliers are paid early on approved invoices by a licensed financing partner. The contractor keeps the same payment terms.</p>
+                <p className="type-body text-graphite">Suppliers are paid early on approved invoices by a licensed agent. The contractor keeps the same payment terms.</p>
               </div>
               <div className="action-group">
-                <ActionLink href="mailto:hello@siola.co?subject=CEPP%20demo%20request">Request demo</ActionLink>
-                <ActionLink href="#how-title" variant="text">How it works</ActionLink>
+                <ActionLink href={siteHome ? "/contact?topic=demo" : "mailto:hello@siola.co?subject=CEPP%20demo%20request"}>Request a demo</ActionLink>
+                <ActionLink href={siteHome ? '/cepp' : '#how-title'} variant="text">{siteHome ? 'Explore CEPP' : 'How it works'}</ActionLink>
               </div>
             </div>
           </dialog>

@@ -15,7 +15,7 @@ export default function HowItWorks({ revised }) {
           </h2>
           <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{revised ? "The contractor uploads and approves the invoice, the supplier requests early payment, and the licensed partner pays." : "Three steps on one shared record. The contractor approves, the supplier requests, and a licensed partner pays early."}</p>
         </div>
-        <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-6 lg:mt-16">
+        <ol data-step-tabs className="mt-14 grid gap-12 md:grid-cols-3 md:gap-6 lg:mt-16">
           <li data-reveal="true" style={{"--i":"0"}}>
             <p className="type-body">
               <span className="text-fog">{"01"}</span>

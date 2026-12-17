@@ -8,7 +8,10 @@ export default function mountOverlayMenu() {
     overlay.dataset.open = 'true';
     overlay.inert = false;
     burger.setAttribute('aria-expanded', 'true');
-    overlay.querySelector('.c01-overlay__close').focus();
+    // The panel may still be hidden while its opening transition starts.
+    requestAnimationFrame(() => {
+      if (overlay.dataset.open === 'true') overlay.querySelector('.c01-overlay__close').focus({ preventScroll: true });
+    });
     document.body.style.overflow = 'hidden';
   }
 
@@ -48,6 +51,11 @@ export default function mountOverlayMenu() {
     if (e.key !== 'Tab') return;
 
     const controls = [...overlay.querySelectorAll('button, a[href]')];
+    if (!overlay.contains(document.activeElement)) {
+      e.preventDefault();
+      (e.shiftKey ? controls.at(-1) : controls[0]).focus();
+      return;
+    }
     const boundary = e.shiftKey ? controls[0] : controls.at(-1);
     if (document.activeElement !== boundary) return;
     e.preventDefault();

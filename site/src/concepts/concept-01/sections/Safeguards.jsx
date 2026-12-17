@@ -1,7 +1,7 @@
 import { Timeline } from '../components/InvoiceStory';
 import PaymentDelays from './PaymentDelays';
 
-export default function Safeguards({ revised }) {
+export default function Safeguards({ revised, multiPage }) {
   return (
     <section aria-labelledby="safe-title" className="py-20 sm:py-24 lg:py-[120px] bg-paper">
       <div className="container-site">
@@ -17,7 +17,7 @@ export default function Safeguards({ revised }) {
           </h2>
           <p data-reveal="true" style={{"--i":"2"}} className="type-lead max-w-[420px] lg:col-span-4 lg:justify-self-end text-graphite">{"Four safeguards sit under every invoice, so contractors, suppliers and partners work from the same record."}</p>
         </div>
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <ul data-safeguard-carousel className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           <li data-reveal="true" style={{"--i":"0"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">
             <div className="grid h-[220px] place-items-center bg-mist px-6">
               <div className="w-full max-w-[230px] rounded-[10px] border border-line bg-white p-4 shadow-[0_10px_30px_-18px_rgb(13_13_12/0.3)]">
@@ -54,24 +54,24 @@ export default function Safeguards({ revised }) {
             </div>
             <div className="p-6">
               <p className="text-fog type-caption">{"01"}</p>
-              <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{revised ? "Financing by SAMA-licensed partners" : "Licensed partners only"}</h3>
+              <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{multiPage ? "Financing by licensed partners" : revised ? "Financing by SAMA-licensed partners" : "Licensed partners only"}</h3>
               <p className="mt-2 leading-6 text-graphite type-body">{"Financing is provided and decided by licensed partners. Siola provides the technology."}</p>
             </div>
           </li>
           <li data-reveal="true" style={{"--i":"1"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">
             <div className="grid h-[220px] place-items-center bg-mist px-6">
               <div className="grid justify-items-center font-medium type-caption" aria-hidden="true">
-                <span className="rounded-[8px] bg-white px-3 py-2 shadow-[0_6px_16px_-10px_rgb(13_13_12/0.35)]">{"Shariah board"}</span>
+                <span className="rounded-[8px] bg-white px-3 py-2 shadow-[0_6px_16px_-10px_rgb(13_13_12/0.35)]">{multiPage ? "Programme terms" : "Shariah board"}</span>
                 <span className="text-fog">{"↓"}</span>
-                <span className="rounded-[8px] bg-ink px-4 py-2 text-paper">{"Reviewed"}</span>
+                <span className="rounded-[8px] bg-ink px-4 py-2 text-paper">{multiPage ? "Licensed partner" : "Reviewed"}</span>
                 <span className="text-fog">{"↓"}</span>
-                <span className="rounded-[8px] bg-white px-3 py-2 shadow-[0_6px_16px_-10px_rgb(13_13_12/0.35)]">{"Programme approved"}</span>
+                <span className="rounded-[8px] bg-white px-3 py-2 shadow-[0_6px_16px_-10px_rgb(13_13_12/0.35)]">{multiPage ? "Financing structure" : "Programme approved"}</span>
               </div>
             </div>
             <div className="p-6">
               <p className="text-fog type-caption">{"02"}</p>
-              <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{"Shariah-compliant"}</h3>
-              <p className="mt-2 leading-6 text-graphite type-body">{"Delivered only through partners whose programmes are approved by their own Shariah board."}</p>
+              <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{multiPage ? "Shariah compliance" : "Shariah-compliant"}</h3>
+              <p className="mt-2 leading-6 text-graphite type-body">{multiPage ? "Ask about the financing structure and applicable Shariah documentation for your programme." : "Delivered only through partners whose programmes are approved by their own Shariah board."}</p>
             </div>
           </li>
           <li data-reveal="true" style={{"--i":"2"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">
@@ -87,7 +87,7 @@ export default function Safeguards({ revised }) {
                       </svg>
                       {"Company active"}
                     </span>
-                    <span className="text-fog">{"Wathq"}</span>
+                    <span className="text-fog">{!multiPage && "Wathq"}</span>
                   </p>
                   <p className="flex items-center justify-between gap-4">
                     <span className="flex items-center gap-2 font-medium">
@@ -98,7 +98,7 @@ export default function Safeguards({ revised }) {
                       </svg>
                       {"Signatory verified"}
                     </span>
-                    <span className="text-fog">{"Nafath"}</span>
+                    <span className="text-fog">{!multiPage && "Nafath"}</span>
                   </p>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export default function Safeguards({ revised }) {
             <div className="p-6">
               <p className="text-fog type-caption">{"03"}</p>
               <h3 className="mt-3 font-medium leading-7 tracking-[-0.01em] type-emphasis">{"Verified identities"}</h3>
-              <p className="mt-2 leading-6 text-graphite type-body">{"Every company is checked with Wathq and every signatory with Nafath before anyone signs."}</p>
+              <p className="mt-2 leading-6 text-graphite type-body">{multiPage ? "Company and signatory checks are part of onboarding." : "Every company is checked with Wathq and every signatory with Nafath before anyone signs."}</p>
             </div>
           </li>
           <li data-reveal="true" style={{"--i":"3"}} className="flex flex-col overflow-clip rounded-[20px] bg-white">

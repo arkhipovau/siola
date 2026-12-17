@@ -7,8 +7,8 @@
 }
 
 /* The logo provides the home link independently of all menus. */
-nav a:is([aria-current="page"], [href="#philosophy"]),
-nav li:has(> a:is([aria-current="page"], [href="#philosophy"])) {
+nav a:is([aria-current="page"][href="#main"], [aria-current="page"][href="/"], [href="#philosophy"]),
+nav li:has(> a:is([aria-current="page"][href="#main"], [aria-current="page"][href="/"], [href="#philosophy"])) {
   display: none !important;
 }
 
@@ -30,10 +30,6 @@ header .concept-language[lang="ar"] {
 header .concept-language:hover {
   text-decoration: underline;
   text-underline-offset: .25em;
-}
-header .concept-language:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
 header .concept-language--mobile {
   margin-inline-start: auto;
@@ -61,15 +57,7 @@ html[lang="ar"] a .arrow { scale: -1 1; }
 
 /* foundation.css already reserves 96px for the persistent header. */
 html:root body :is(#cepp, #about, #philosophy, #faq-questions) { scroll-margin-top: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  :is(#contractors,#suppliers,#partners):target { animation: role-arrival 1.8s ease-out; }
-  @keyframes role-arrival {
-    0%, 55% { box-shadow: 0 0 0 2px currentColor; }
-    100% { box-shadow: 0 0 0 2px transparent; }
-  }
-}
-
 /* Account for the eyebrow above each linked heading. */
-main :is(#bento-title, #how-title, #compare-title, #safe-title, #faq-title) {
+main :is(#bento-title, #how-title, #compare-title, #safe-title, #faq-title, #audience-title) {
   scroll-margin-top: 56px;
 }

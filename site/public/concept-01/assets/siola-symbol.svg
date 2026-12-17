@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="740" viewBox="0 0 740 740" role="img" aria-label="Siola mark"><g id="mark">
+    <path d="M0 0H277.5V185H185V277.5H0V0Z" fill="#161616" />
+    <path d="M740 0V277.5H555V185H462.5V0H740Z" fill="#161616" />
+    <path d="M740 740H462.5V555H555V462.5H740V740Z" fill="#161616" />
+    <path d="M1.16415e-10 740V462.5H185V555H277.5V740H1.16415e-10Z" fill="#161616" />
+  </g>
+</svg>

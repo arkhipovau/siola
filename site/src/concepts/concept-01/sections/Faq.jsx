@@ -1,29 +1,57 @@
 import ActionLink from '../components/ActionLink';
 
-const getItems = revised => [
+const getItems = (revised, multiPage, programme) => [
   {
     question: "Is Siola a bank or a lender?",
-    answer: "No. Siola is a technology provider. Financing is provided and decided by licensed financing partners, and money moves only through their accounts.",
+    answer: multiPage ? "Siola provides the software. Licensed agents assess and decide early payment requests, while funders provide capital under agreed programme terms. The agent handles payments." : "No. Siola is a technology provider. Financing is provided and decided by licensed financing partners, and money moves only through their accounts.",
   },
   {
     question: "Is it Shariah-compliant?",
-    answer: "Early payments are delivered only through licensed partners whose programmes are approved by their own Shariah board, typically structured as Commodity Murabaha.",
+    answer: multiPage ? "Ask the licensed agent for the Shariah documentation for your programme, including how the Murabaha agreement works." : "Early payments are delivered only through licensed partners whose programmes are approved by their own Shariah board, typically structured as Commodity Murabaha.",
   },
   {
     question: "Do contractors’ payment terms change?",
-    answer: "No. The contractor approves the invoice and pays on the due date, as agreed with the supplier. The early payment comes from the licensed partner, not from the contractor’s cash.",
+    answer: "The due date stays the same. If the supplier accepts early payment, the contractor pays the licensed agent on that date. The agent handles the supplier payout.",
   },
+  ...(multiPage ? [
+    {
+      question: "Can a supplier join on their own?",
+      answer: "Your main contractor must join the programme and nominate your company. Siola sends an invitation and assesses eligibility. The licensed agent checks your documents and completes enrolment before Siola activates access.",
+    },
+    {
+      question: "Why is part of the invoice paid later?",
+      answer: "The offer may cover only part of the invoice. The agent deducts the agreed cost from that portion and pays you the net amount early. The remaining balance is paid later under the programme terms.",
+    },
+  ] : []),
   {
     question: revised ? "When is the supplier paid?" : "How fast are suppliers paid?",
-    answer: revised ? "The licensed partner sets out the payment date and terms before the supplier accepts the offer." : "Usually within days of the contractor’s approval. The exact timing is set by the licensed partner and shown in the offer before the supplier accepts.",
+    answer: revised ? "The licensed agent sets out the payment date and terms before the supplier accepts the offer." : "Usually within days of the contractor’s approval. The exact timing is set by the licensed partner and shown in the offer before the supplier accepts.",
   },
   {
     question: "What does it cost?",
-    answer: "The licensed partner sets the price of each early payment and shows it in full, with any fees, before the supplier accepts. Nothing moves until the supplier says yes. Talk to us for current pricing on your programme.",
+    answer: "The supplier sees the agent’s profit and fees in the offer before accepting. The cost depends on the amount financed and the time until the invoice is due.",
   },
+  ...(programme ? [
+    {
+      question: "How does a contractor set up a programme?",
+      answer: "First, submit your company details. The licensed agent reviews your documents and assesses credit. Once the funder agrees the limit and you sign the programme agreement, Siola activates the programme so you can nominate suppliers.",
+    },
+    {
+      question: "Who assesses the contractor and sets programme limits?",
+      answer: "The licensed agent checks the contractor and assesses credit. The funder agrees the programme exposure, and the programme agreement sets the terms and limits.",
+    },
+    {
+      question: "How are payments and collections tracked?",
+      answer: "The agent records the supplier payout. When the contractor pays, one reviewer records receipt and another checks the bank reference. Siola keeps both confirmations. Repayment to the funder is recorded separately.",
+    },
+    {
+      question: "How can we join as a licensed agent?",
+      answer: "Select Licensed agent when you request access. We’ll contact you to discuss your organisation, the programmes you want to manage, the agreement and any integration requirements.",
+    },
+  ] : []),
 ];
 
-export default function Faq({ revised }) {
+export default function Faq({ revised, multiPage, programme }) {
   return (
     <section aria-labelledby="faq-title" className="c01-faq-section py-20 sm:py-24 lg:py-[120px] bg-white">
       <div className="container-site">
@@ -38,18 +66,16 @@ export default function Faq({ revised }) {
                 <span className="block text-teal">{"questions"}</span>
               </span>
             </h2>
-            <p data-reveal="true" style={{"--i":"2"}} className="type-lead mt-6 max-w-[380px] text-graphite">
-              {"Can’t find yours? Our team replies within "}
-              {"two business days"}
-              {"."}
+            <p data-reveal="true" style={{"--i":"2"}} className="type-lead mt-6 max-w-[380px] text-ink">
+              {multiPage ? "Have a question about your programme?" : "Can’t find yours? Our team replies within two business days."}
             </p>
             <div data-reveal="true" style={{"--i":"3"}} className="action-group mt-8">
-              <ActionLink href="#contact" variant="quiet">{"Talk to us"}</ActionLink>
+              <ActionLink href={multiPage ? "/contact" : "#contact"} variant="quiet">{"Talk to us"}</ActionLink>
               <ActionLink href="#faq-questions" variant="text">{"All questions"}</ActionLink>
             </div>
           </div>
           <div id="faq-questions" className="faq grid gap-3 lg:col-span-8 lg:col-start-5">
-            {getItems(revised).map(({ question, answer }, index) => (
+            {getItems(revised, multiPage, programme).map(({ question, answer }, index) => (
               <FaqItem key={question} question={question} answer={answer} index={index} />
             ))}
           </div>

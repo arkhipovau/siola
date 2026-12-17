@@ -5,13 +5,14 @@
   height: auto;
   max-width: 480px;
   margin-inline: auto;
-  border-radius: 14px;
-  box-shadow: 0 12px 36px #14233519;
+  border-radius: var(--c01-ui-radius, 16px);
+  border: 1px solid var(--c01-ui-outline, #e1e1e1);
+  box-shadow: var(--c01-ui-shadow, 0 12px 36px #14233519);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
 }
-.si-register { max-width: none; border-radius: 1.15% / 2.27%; box-shadow: 0 18px 58px #0a16212b; }
+.si-register { max-width: none; border-radius: 1.15% / 2.27%; box-shadow: var(--c01-ui-shadow, 0 18px 58px #0a16212b); }
 .si-history { max-width: 310px; border-radius: 10px; }
 .si-approval { max-width: 415px; }
 .si-request { max-width: 450px; }

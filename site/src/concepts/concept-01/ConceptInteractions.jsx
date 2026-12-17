@@ -5,7 +5,6 @@ import balanceCopy from './interactions/balanceCopy';
 import mountDesktopMenu from './interactions/mountDesktopMenu';
 import mountMotion from './interactions/mountMotion';
 import mountProductDock from './interactions/mountProductDock';
-import mountNavigation from './interactions/mountNavigation';
 import mountOverlayMenu from './interactions/mountOverlayMenu';
 import mountHighlights from './interactions/mountHighlights';
 import mountSteps from './interactions/mountSteps';
@@ -29,17 +28,9 @@ export default function ConceptInteractions() {
     fitInvoiceStatus();
     balanceCopy();
 
-    if (new URLSearchParams(location.search).get('lang') === 'ar') {
-      import('./interactions/arabic').then(({ default: copy }) => {
-        mountNavigation(copy);
-        mountPhilosophy();
-      });
-    } else {
-      mountNavigation();
-      mountPhilosophy();
-    }
   }, []);
 
+  useEffect(mountPhilosophy, []);
   useEffect(mountMotion, []);
   useEffect(mountProductDock, []);
 

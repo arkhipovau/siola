@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-  <rect width="40" height="40" rx="8" fill="#0D0D0C"/>
-  <g fill="#19C9E0">
-    <rect x="13.4" y="7" width="6" height="6"/><rect x="20.6" y="7" width="6" height="6"/>
-    <rect x="20.6" y="27" width="6" height="6"/><rect x="13.4" y="27" width="6" height="6"/>
-    <rect x="17.5" y="17.5" width="5" height="5" transform="rotate(-45 20 20)"/>
-  </g>
-  <g fill="#1E8897" opacity="0.62">
-    <rect x="27" y="13.4" width="6" height="6"/><rect x="27" y="20.6" width="6" height="6"/>
-    <rect x="7" y="20.6" width="6" height="6"/><rect x="7" y="13.4" width="6" height="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="9" fill="#FFFFFF"/>
+  <g transform="translate(8 8) scale(0.06486486486486487)">
+  <path d="M0 0H277.5V185H185V277.5H0V0Z" fill="#161616"/>
+  <path d="M740 0V277.5H555V185H462.5V0H740Z" fill="#161616"/>
+  <path d="M740 740H462.5V555H555V462.5H740V740Z" fill="#161616"/>
+  <path d="M1.16415e-10 740V462.5H185V555H277.5V740H1.16415e-10Z" fill="#161616"/>
   </g>
 </svg>

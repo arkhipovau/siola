@@ -1,34 +1,35 @@
-import ActionLink from './ActionLink';
+import { portalUrl } from '../portal';
 import { contractorInvitation } from '../contractorInvitation';
 
-export default function Footer({ revised }) {
+export default function Footer({ revised, page }) {
+  const solution = page ? '/cepp' : '';
+  const rows = [
+    [['Explore CEPP', solution || '#cepp'], ['How it works', solution + '#how-title']],
+    [['Request a demo', '/contact?topic=demo'], ['Get started', '/request-access'], ['Contact us', '/contact']],
+    [['Invite your contractor', contractorInvitation], ['Partner with us', '/request-access?role=partner']],
+  ];
+
   return (
-    <div className="bg-white">
+    <div className="c01-footer-wrap">
       <footer id="contact" className="c01-footer">
         <div className="container-site">
-          <section aria-labelledby="next-steps-title" className="c01-footer__intro">
-            <div>
-              <h2 id="next-steps-title" className="type-hero">
-                <span className="line-mask" data-reveal="line">
-                  <span className="block">{"Get your suppliers"}</span>
-                </span>
-                <span className="line-mask" data-reveal="line" style={{"--i":"1"}}>
-                  <span className="block">{"paid early."}</span>
-                </span>
-              </h2>
-            </div>
-            <div className="c01-footer__actions">
-              <p data-reveal="true" style={{"--i":"2"}} className="type-lead">{"Set up the programme for your projects, or ask your contractor to join. We reply within two business days."}</p>
-              <div data-reveal="true" style={{"--i":"3"}} className="action-group mt-6">
-                <ActionLink href="mailto:hello@siola.co?subject=Set%20up%20a%20CEPP%20programme">{"Get started"}</ActionLink>
-                <ActionLink href={contractorInvitation} variant="text">Invite your contractor</ActionLink>
-              </div>
-            </div>
-          </section>
+          {page !== 'contact' && (
+            <nav className="footer-choices" aria-label="Next steps">
+              {rows.map(row => (
+                <div key={row[0][0]}>
+                  {row.map(([label, href], index) => (
+                    <span key={label}>
+                      {index > 0 && <span className="footer-choices__slash" aria-hidden="true">/</span>}
+                      <a href={href} data-primary={href === '/request-access' || undefined}>{label}</a>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </nav>
+          )}
           <div className="c01-footer__links">
             <div className="footer-company">
-              <a className="footer-home" href="#main" aria-label="Siola home"></a>
-              <p className="font-medium type-body">{"Siola Software Solutions Company"}</p>
+              <a className="footer-home" href={page ? '/' : '#main'} aria-label="Siola home"></a>
               <p className="mt-2 text-white/65 type-body">
                 {"Riyadh"}
                 {", "}
@@ -36,20 +37,20 @@ export default function Footer({ revised }) {
                 {" · CR "}
                 {"7055097112"}
               </p>
-              <p className="mt-4 max-w-[420px] leading-6 text-white/65 type-body">{"Siola is a technology provider, not a bank or lender. Financing is provided by licensed financing partners."}</p>
+              <p className="mt-4 max-w-[420px] leading-6 text-white/65 type-body">{"Siola provides the technology. Licensed agents review requests and handle payments."}</p>
             </div>
             <nav aria-label="Footer" className="footer-nav">
               <div>
                 <p className="text-white/55 type-body">{revised ? "Solutions" : "Services"}</p>
                 <ul>
                   <li>
-                    <a href="#cepp">{"Early Payment (CEPP)"}</a>
+                    <a href={solution || '#cepp'}>{"Early Payment (CEPP)"}</a>
                   </li>
                   <li>
-                    <a href="#how-title">{"How it works"}</a>
+                    <a href={solution + '#how-title'}>{"How it works"}</a>
                   </li>
                   <li>
-                    <a href="#compare-title">{"Payment timeline"}</a>
+                    <a href={solution + '#compare-title'}>{"Payment timeline"}</a>
                   </li>
                 </ul>
               </div>
@@ -57,13 +58,13 @@ export default function Footer({ revised }) {
                 <p className="text-white/55 type-body">{"Built for"}</p>
                 <ul>
                   <li>
-                    <a href="#contractors">{"Main contractors"}</a>
+                    <a href={page ? '/cepp?audience=contractors#audience-title' : '#contractors'}>{"Main contractors"}</a>
                   </li>
                   <li>
-                    <a href="#suppliers">{revised ? "Suppliers" : "Suppliers & subcontractors"}</a>
+                    <a href={page ? '/cepp?audience=suppliers#audience-title' : '#suppliers'}>{revised ? "Suppliers" : "Suppliers & subcontractors"}</a>
                   </li>
                   <li>
-                    <a href="#partners">{"Financing partners"}</a>
+                    <a href={page ? '/cepp?audience=partners#audience-title' : '#partners'}>{page ? 'Licensed agents' : 'Financing partners'}</a>
                   </li>
                 </ul>
               </div>
@@ -71,13 +72,10 @@ export default function Footer({ revised }) {
                 <p className="text-white/55 type-body">{"Company"}</p>
                 <ul>
                   <li>
-                    <a href="#philosophy">{"Why Siola"}</a>
+                    <a href={page ? '/about' : '#about'}>{"About"}</a>
                   </li>
                   <li>
-                    <a href="#about">{"About"}</a>
-                  </li>
-                  <li>
-                    <a href="#safe-title">{"Shariah & Compliance"}</a>
+                    <a href={solution + '#safe-title'}>{"Shariah & Compliance"}</a>
                   </li>
                 </ul>
               </div>
@@ -85,10 +83,13 @@ export default function Footer({ revised }) {
                 <p className="text-white/55 type-body">{"Support"}</p>
                 <ul>
                   <li>
+                    <a href={portalUrl}>Sign in</a>
+                  </li>
+                  <li>
                     <a href="mailto:hello@siola.co">hello@siola.co</a>
                   </li>
                   <li>
-                    <a href="#faq-title">{"FAQ"}</a>
+                    <a href={solution + '#faq-title'}>{"FAQ"}</a>
                   </li>
                 </ul>
               </div>
