@@ -11,7 +11,7 @@ export default function Footer({ revised, page }) {
 
   return (
     <div className="c01-footer-wrap">
-      <footer id="contact" className="c01-footer">
+      <footer id="contact" data-review-anchor="footer" className="c01-footer">
         <div className="container-site">
           {page !== 'contact' && (
             <nav className="footer-choices" aria-label="Next steps">

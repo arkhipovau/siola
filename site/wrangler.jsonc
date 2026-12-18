@@ -1,9 +1,15 @@
 {
   "name": "siola-concept-01",
+  "main": "./src/review/worker.mjs",
   "compatibility_date": "2026-12-10",
   "workers_dev": true,
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/review/*"],
     "html_handling": "drop-trailing-slash"
-  }
+  },
+  "d1_databases": [
+    { "binding": "SIOLA_REVIEW_DB", "database_name": "siola-review" }
+  ]
 }

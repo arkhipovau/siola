@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import Review from '../review/Review';
 
 const stylesheets = [
   'fallback-fonts',
@@ -88,6 +89,7 @@ export default function RootLayout({ children }) {
         <Script id="siola-loader" strategy="beforeInteractive">{loaderBoot}</Script>
         <div className="siola-preloader" aria-hidden="true" />
         {children}
+        <Review />
       </body>
     </html>
   );

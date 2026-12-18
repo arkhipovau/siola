@@ -21,7 +21,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section aria-label="Our principles" className="bg-paper about-values">
+      <section aria-label="Our principles" data-review-anchor="about-principles" className="bg-paper about-values">
         <div className="container-site">
           <ul className="about-values__list">
             {principles.map(({ title, copy }) => (
