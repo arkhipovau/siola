@@ -56,8 +56,8 @@ export const metadata = {
   robots: { index: false, follow: false },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48 64x64' },
-      { url: '/concept-01/icon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=3', sizes: '16x16 32x32 48x48 64x64' },
+      { url: '/concept-01/icon.svg?v=3', type: 'image/svg+xml', sizes: 'any' },
     ],
   },
   openGraph: {
