@@ -139,7 +139,24 @@ main > .home-product { padding-block-start: 0 !important; }
   main .faq details > p { padding: 0 16px 16px; }
   main .faq .faq-icon { width: 30px; height: 30px; }
   main .c01-story-passage { font-size: clamp(20px, 5.45vw, 24px); }
-  main .c01-story-visual { inline-size: 44px; }
+  /* Keep the touch target independent of the paragraph's line box. */
+  main .c01-story-visual {
+    position: relative;
+    inline-size: 1.75em;
+    block-size: 1em;
+    font-size: inherit;
+    overflow: visible;
+    border-radius: 4px;
+  }
+  .c01-story-visual svg { inline-size: .91em; block-size: .91em; }
+  .c01-story-visual::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    inline-size: 44px;
+    block-size: 44px;
+  }
   main > section.home-cover { padding-block: clamp(36px, 11vw, 60px) 32px !important; }
   main > section.c01-inner-hero { padding-block: 36px 32px !important; }
   .home-cover #hero-title, .cepp-hero .type-hero, main .about-hero__intro .type-hero {
@@ -214,10 +231,8 @@ main > .home-product { padding-block-start: 0 !important; }
   .home-dashboard-scene__compact .cepp-invoice-preview__header { margin-bottom: 8px; }
   .home-dashboard-scene__compact .cepp-invoice-preview__field { padding-block: 4px; }
 }
+.home-dashboard-scene[data-play] { --dashboard-cycle: 8s; }
 @media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
-  .home-dashboard-scene[data-play] {
-    --dashboard-cycle: 8s;
-  }
   .home-dashboard-scene[data-play] > img {
     animation: dashboard-recede var(--dashboard-cycle) ease-in-out infinite;
   }
@@ -267,6 +282,41 @@ main > .home-product { padding-block-start: 0 !important; }
   }
   .cepp-hero__visual .home-dashboard-scene > img { align-self: start; margin-bottom: -5%; }
   .cepp-hero__visual .cepp-hero__invoice { padding-block: 2.5vw 3vw; }
+}
+
+/* Desktop keeps the full dashboard stationary while a detail rises over its edge. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .home-product-visual .home-dashboard-scene { position: relative; }
+  /* Give the card room next to the first column on narrower laptops. */
+  .home-product-visual .home-dashboard-scene > img { translate: max(0px, 15rem - 20vw) 0; }
+  .home-product-visual .home-dashboard-scene__compact {
+    position: absolute;
+    display: block;
+    inset-inline-start: 2%;
+    bottom: 9%;
+    width: clamp(13rem, 19%, 16rem);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .home-product-visual .home-dashboard-scene__compact .cepp-invoice-preview {
+    width: 100%;
+    padding: clamp(14px, 1.25vw, 18px);
+  }
+  .home-product-visual .cepp-invoice-preview__field { padding-block: 5px; }
+  .home-product-visual .cepp-invoice-preview__summary span { font-size: clamp(20px, 1.8vw, 24px); }
+  .home-product-visual [data-play] .home-dashboard-scene__compact,
+  .cepp-hero__visual [data-play] .cepp-hero__invoice {
+    animation: dashboard-side-detail var(--dashboard-cycle) infinite;
+  }
+  /* The product page already opens with an invoice alongside the supplier dashboard. */
+  .cepp-hero__visual [data-play] .cepp-hero__invoice {
+    animation-delay: calc(-.38 * var(--dashboard-cycle));
+  }
+  @keyframes dashboard-side-detail {
+    0%, 27% { opacity: 0; transform: translateY(24px); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+    38%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .7, .4); }
+    89%, 100% { opacity: 0; transform: translateY(18px); }
+  }
 }
 
 .cepp-journey__stage {
@@ -1222,7 +1272,7 @@ main > .about-hero { padding-block: clamp(3rem, 5vw, 5.25rem) 0 !important; }
   background: url('../assets/photo-about-hero.webp') center / cover no-repeat;
 }
 .about-hero__art {
-  --about-motion-duration: 16s;
+  --about-motion-duration: 12s;
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -1238,9 +1288,14 @@ main > .about-hero { padding-block: clamp(3rem, 5vw, 5.25rem) 0 !important; }
 }
 .about-constellation__assembled,
 .about-constellation__module { fill: currentColor; }
-.about-constellation__module {
+.about-constellation__module,
+.about-constellation__skyline {
   opacity: 0;
   shape-rendering: crispEdges;
+}
+.about-constellation__module {
+  stroke: currentColor;
+  stroke-width: .8;
   transform: translate(var(--logo-x), var(--logo-y));
 }
 .about-principles {
@@ -1263,11 +1318,19 @@ html[lang="en"] .about-principles {
 .about-principles span { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .about-constellation__assembled {
-    animation: about-assembled-loop var(--about-motion-duration) linear infinite both;
+    animation: about-assembled-loop var(--about-motion-duration) step-end infinite both;
   }
   .about-constellation__module {
     animation: about-module-loop var(--about-motion-duration) cubic-bezier(.42,0,.2,1) infinite both,
-      about-module-visibility var(--about-motion-duration) linear infinite both;
+      about-module-visibility var(--about-motion-duration) step-end infinite both;
+  }
+  .about-constellation__skyline {
+    animation: about-city-visibility var(--about-motion-duration) step-end infinite both;
+  }
+  .about-constellation__skyline path {
+    /* The mask travels one whole tile per step in both directions. */
+    animation: about-build var(--about-motion-duration) steps(var(--levels)) infinite both;
+    animation-delay: calc(var(--start) * var(--about-motion-duration) * .007);
   }
   .about-principles {
     opacity: 1;
@@ -1279,22 +1342,30 @@ html[lang="en"] .about-principles {
   .about-principles span:nth-child(3) { animation-delay: .32s; }
 }
 @keyframes about-assembled-loop {
-  0%, 12%, 88%, 100% { opacity: 1; }
-  12.01%, 87.99% { opacity: 0; }
+  0%, 94%, 100% { opacity: 1; }
+  9% { opacity: 0; }
 }
 @keyframes about-module-visibility {
-  0%, 12%, 88%, 100% { opacity: 0; }
-  12.01%, 87.99% { opacity: 1; }
+  0%, 48%, 94%, 100% { opacity: 0; }
+  9%, 80% { opacity: 1; }
+}
+@keyframes about-city-visibility {
+  0%, 80%, 100% { opacity: 0; }
+  48% { opacity: 1; }
 }
 @keyframes about-module-loop {
-  0%, 12%, 88%, 100% { transform: translate(var(--logo-x), var(--logo-y)); }
-  27%, 45% { transform: translate(var(--field-x), var(--field-y)); }
-  56%, 70% { transform: translate(var(--skyline-x), var(--skyline-y)); }
-  79%, 81% { transform: translate(var(--repack-x), var(--repack-y)); }
+  0%, 9%, 94%, 100% { transform: translate(var(--logo-x), var(--logo-y)); }
+  21%, 39% { transform: translate(var(--field-x), var(--field-y)); }
+  48%, 80% { transform: translate(var(--skyline-x), var(--skyline-y)); }
+  87%, 88% { transform: translate(var(--repack-x), var(--repack-y)); }
+}
+@keyframes about-build {
+  0%, 48%, 75%, 100% { clip-path: inset(calc(100% - var(--floor-height)) -1px -1px) fill-box; }
+  59%, 69% { clip-path: inset(calc(100% - var(--tower-height)) -1px -1px) fill-box; }
 }
 @keyframes about-principle-loop {
-  0%, 27%, 44%, 100% { opacity: 0; transform: translateY(5px); }
-  31%, 39.5% { opacity: 1; transform: translateY(0); }
+  0%, 20%, 37%, 100% { opacity: 0; transform: translateY(5px); }
+  24%, 33% { opacity: 1; transform: translateY(0); }
 }
 
 
