@@ -36,14 +36,19 @@ export default function DashboardScene({ view = 'buyer' }) {
       cancel();
       observer.disconnect();
       setExpanded(false);
-      if (motion.matches && !document.hidden) observer.observe(scene.current);
+      // Start the preview only after the page loader has released the dashboard.
+      if (document.readyState === 'complete' && motion.matches && !document.hidden) {
+        observer.observe(scene.current);
+      }
     };
     sync();
+    window.addEventListener('load', sync);
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
       cancel();
       observer.disconnect();
+      window.removeEventListener('load', sync);
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };
