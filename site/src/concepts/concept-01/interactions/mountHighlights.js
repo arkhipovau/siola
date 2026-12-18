@@ -16,10 +16,12 @@ export default function mountHighlights() {
   play.type = 'button';
   play.className = 'c01-card-play';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 759px)');
   let active = 0;
   let playing = false;
   let visible = false;
   let hovered = false;
+  let touching = false;
   let timer;
 
   function goTo(index) {
@@ -42,7 +44,7 @@ export default function mountHighlights() {
   function updateTimer() {
     syncFeatureMotion();
     clearInterval(timer);
-    if (playing && visible && !hovered && !document.hidden) {
+    if (playing && visible && !hovered && !touching && !document.hidden) {
       timer = setInterval(advance, 5600);
     }
   }
@@ -106,13 +108,25 @@ export default function mountHighlights() {
     setPlaying(!playing);
     if (playing) advance();
   });
-  track.addEventListener('pointerdown', () => setPlaying(false), { passive: true });
+  // The native scroll-snap track handles swipes. Only suspend playback during the gesture.
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !mobile.matches) setPlaying(false);
+  });
+  function syncTouch(event) {
+    touching = mobile.matches && event.targetTouches.length > 0;
+    updateTimer();
+  }
+  track.addEventListener('touchstart', syncTouch, { passive: true });
+  track.addEventListener('touchend', syncTouch, { passive: true });
+  track.addEventListener('touchcancel', syncTouch, { passive: true });
   track.addEventListener('focusin', () => setPlaying(false));
-  track.addEventListener('mouseenter', () => {
+  track.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
     hovered = true;
     updateTimer();
   });
-  track.addEventListener('mouseleave', () => {
+  track.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
     hovered = false;
     updateTimer();
   });

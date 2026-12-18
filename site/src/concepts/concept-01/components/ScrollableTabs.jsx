@@ -37,7 +37,10 @@ export default function ScrollableTabs({ selected, className, onInteract, childr
 
   return (
     <div {...props} ref={ref} className={`scrollable-tabs ${className}`}
-      onPointerDown={onInteract} onWheel={event => { if (event.deltaX) onInteract(); }}>
+      onPointerDown={event => {
+        if (event.pointerType !== 'touch' || !matchMedia('(max-width: 759px)').matches) onInteract();
+      }}
+      onWheel={event => { if (event.deltaX) onInteract(); }}>
       {children}
     </div>
   );

@@ -10,6 +10,8 @@ export default function useAutoAdvance(stepCount, interval = 5600, { mobileOnly 
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const swipeStart = useRef(null);
   const [pageVisible, setPageVisible] = useState(true);
   const ref = useRef(null);
 
@@ -33,18 +35,48 @@ export default function useAutoAdvance(stepCount, interval = 5600, { mobileOnly 
   }, [mobileOnly]);
 
   useEffect(() => {
-    if (!playing || focused || hovered || !visible || !pageVisible) return;
+    if (!playing || focused || hovered || touching || !visible || !pageVisible) return;
     const timer = setTimeout(() => setSelected(current => (current + 1) % stepCount), interval);
     return () => clearTimeout(timer);
-  }, [selected, playing, focused, hovered, visible, pageVisible, stepCount, interval]);
+  }, [selected, playing, focused, hovered, touching, visible, pageVisible, stepCount, interval]);
 
   const choose = useCallback(index => {
     setPaused(true);
     setSelected(index);
   }, []);
 
+  function startTouch(event) {
+    if (!matchMedia('(max-width: 759px)').matches) return;
+    setTouching(true);
+    // Leave horizontal scrolling in the tab strip and taps on links to the browser.
+    swipeStart.current = null;
+    if (event.touches.length !== 1 || event.target.closest('.scrollable-tabs, a, button')) return;
+    const { clientX, clientY } = event.touches[0];
+    swipeStart.current = { clientX, clientY, scrollY: window.scrollY };
+  }
+
+  function finishTouch(event) {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    setTouching(false);
+    if (!start || event.touches.length || event.type === 'touchcancel') return;
+    if (Math.abs(window.scrollY - start.scrollY) > 8) return;
+
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const step = (dx < 0) !== rtl ? 1 : -1;
+    setSelected(current => (current + step + stepCount) % stepCount);
+  }
+
   const controls = {
     ref,
+    onTouchStart: startTouch,
+    onTouchEnd: finishTouch,
+    onTouchCancel: finishTouch,
     onPointerEnter: event => setHovered(event.pointerType === 'mouse'),
     onPointerLeave: () => setHovered(false),
     onFocus: () => setFocused(true),
