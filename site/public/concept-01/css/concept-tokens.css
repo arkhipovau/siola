@@ -65,6 +65,15 @@
   --font-text: var(--font-sans) !important;
 }
 
+@media (max-width: 759px) {
+  :root {
+    --c01-copy-size: 14px;
+    --c01-title-sm: 17px;
+    --c01-title-md: 20px;
+    --c01-ui-radius: 13px;
+  }
+}
+
 /* ── Font override ── */
 * { font-family: var(--font-sans) !important; }
 html[lang="en"] :is(body, body *):not(:where(.c01-product-ui, .c01-product-ui *)) {

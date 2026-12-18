@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import useAutoAdvance from '../useAutoAdvance';
+import ScrollableTabs from '../components/ScrollableTabs';
 import InvoiceStage, { InvoiceCard } from '../components/InvoiceStage';
 import { invoicePreviews } from '../demoInvoice';
 import { WorkflowPreview } from '../components/ProgrammePreviews';
@@ -87,7 +88,7 @@ export default function InvoiceJourney({ single = false, detailed = false }) {
 }
 
 function DetailedInvoiceJourney() {
-  const { selected, playing, controls, choose } = useAutoAdvance(detailedSteps.length);
+  const { selected, playing, controls, choose, pause } = useAutoAdvance(detailedSteps.length);
   const current = detailedSteps[selected];
 
   return (
@@ -99,7 +100,7 @@ function DetailedInvoiceJourney() {
           <p className="type-lead text-graphite">From contractor approval to early payment and the final check by a second reviewer.</p>
         </div>
         <div className="cepp-detailed-flow" {...controls}>
-          <div className="cepp-detailed-flow__steps" role="group" aria-label="Invoice steps">
+          <ScrollableTabs selected={selected} onInteract={pause} className="cepp-detailed-flow__steps" role="group" aria-label="Invoice steps">
             {detailedSteps.map((step, index) => (
               <button type="button" key={step.key} data-step={step.key} aria-label={step.title}
                 aria-pressed={selected === index} aria-controls="cepp-detailed-step" onClick={() => choose(index)}>
@@ -110,7 +111,7 @@ function DetailedInvoiceJourney() {
                 </span>
               </button>
             ))}
-          </div>
+          </ScrollableTabs>
           <div id="cepp-detailed-step" className="cepp-detailed-flow__detail" aria-live={playing ? 'off' : 'polite'}>
             <div className="cepp-detailed-flow__mobile">
               <h3 className="type-card">{current.title}</h3>
@@ -132,7 +133,7 @@ function DetailedInvoiceJourney() {
 }
 
 function SingleInvoiceJourney() {
-  const { selected, playing, controls, choose } = useAutoAdvance(steps.length, 4200);
+  const { selected, playing, controls, choose, pause } = useAutoAdvance(steps.length, 4200);
   const { key, role, title, description, ...preview } = steps[selected];
 
   return (
@@ -144,11 +145,11 @@ function SingleInvoiceJourney() {
           <p className="type-lead text-graphite">An illustrative journey from contractor approval to early payment.</p>
         </div>
         <div className="home-invoice-flow" {...controls}>
-          <div className="c01-step-tabs home-invoice-flow__controls" role="group" aria-label="Invoice steps">
+          <ScrollableTabs selected={selected} onInteract={pause} className="c01-step-tabs home-invoice-flow__controls" role="group" aria-label="Invoice steps">
             {steps.map(({ label }, index) => (
               <button key={label} type="button" aria-pressed={selected === index} aria-controls="home-invoice-step" onClick={() => choose(index)}>{label}</button>
             ))}
-          </div>
+          </ScrollableTabs>
           <div id="home-invoice-step" className="home-invoice-flow__panel" aria-live={playing ? 'off' : 'polite'}>
             <div key={key} className="home-invoice-flow__preview">
               <InvoiceCard role={role} {...preview} />

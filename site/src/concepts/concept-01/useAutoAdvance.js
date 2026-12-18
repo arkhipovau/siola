@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-export default function useAutoAdvance(stepCount, interval = 5600) {
+export default function useAutoAdvance(stepCount, interval = 5600, { mobileOnly = false } = {}) {
   const [selected, setSelected] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const playing = motionAllowed && !paused;
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -12,8 +14,8 @@ export default function useAutoAdvance(stepCount, interval = 5600) {
   const ref = useRef(null);
 
   useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => setPlaying(!motion.matches);
+    const motion = matchMedia(`(prefers-reduced-motion: no-preference)${mobileOnly ? ' and (max-width: 759px)' : ''}`);
+    const syncMotion = () => setMotionAllowed(motion.matches);
     const syncVisibility = () => setPageVisible(!document.hidden);
     syncMotion();
     syncVisibility();
@@ -28,7 +30,7 @@ export default function useAutoAdvance(stepCount, interval = 5600) {
       motion.removeEventListener('change', syncMotion);
       document.removeEventListener('visibilitychange', syncVisibility);
     };
-  }, []);
+  }, [mobileOnly]);
 
   useEffect(() => {
     if (!playing || focused || hovered || !visible || !pageVisible) return;
@@ -36,10 +38,10 @@ export default function useAutoAdvance(stepCount, interval = 5600) {
     return () => clearTimeout(timer);
   }, [selected, playing, focused, hovered, visible, pageVisible, stepCount, interval]);
 
-  function choose(index) {
-    setPlaying(false);
+  const choose = useCallback(index => {
+    setPaused(true);
     setSelected(index);
-  }
+  }, []);
 
   const controls = {
     ref,
@@ -50,5 +52,5 @@ export default function useAutoAdvance(stepCount, interval = 5600) {
       if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
     },
   };
-  return { selected, playing, controls, choose, preview: setSelected };
+  return { selected, playing, controls, choose, pause: () => setPaused(true), preview: setSelected };
 }

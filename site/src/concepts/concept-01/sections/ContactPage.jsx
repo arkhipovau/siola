@@ -60,10 +60,6 @@ export default function ContactPage() {
           {status === 'failed' && <LeadFailure fallbackHref={fallbackHref} />}
         </form>
         )}
-        <div className="contact-page__details type-body">
-          <a className="contact-page__email" href="mailto:hello@siola.co">hello@siola.co</a>
-          <p className="text-graphite">Riyadh, Saudi Arabia</p>
-        </div>
       </div>
     </section>
   );

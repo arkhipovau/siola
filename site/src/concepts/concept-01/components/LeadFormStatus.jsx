@@ -11,9 +11,10 @@ export function LeadSubmit({ status, label, className = 'contact-page__submit' }
       {!LEAD_ENDPOINT && (
         <p className="lead-form__email type-body" role="status">
           {status === 'draft'
-            ? 'Send the draft in your email app to finish. If it didn’t open, write to '
-            : 'You’ll review and send your message in your email app to '}
+            ? 'Press Send in your email app to finish. If no draft opened, write to '
+            : 'Your email app will open a draft addressed to '}
           <a href={'mailto:' + SIOLA_EMAIL}>{SIOLA_EMAIL}</a>.
+          {status !== 'draft' && ' Review it, then press Send.'}
         </p>
       )}
     </>

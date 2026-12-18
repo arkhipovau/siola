@@ -61,8 +61,8 @@ export default function MobileMenu({ revised, page }) {
         ))}
         {page ? (
           <div className="site-overlay__actions c01-overlay__item" style={{ '--i': index }}>
-            <a className="site-overlay__signin" href={portalUrl} data-portal="">Sign in</a>
             <a className="c01-overlay__cta" href="/request-access">Get started</a>
+            <a className="site-overlay__signin" href={portalUrl} data-portal="">Sign in</a>
           </div>
         ) : <a className="c01-overlay__cta c01-overlay__item" style={{ '--i': index }} href="#contact">Get started</a>}
       </div>

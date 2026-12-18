@@ -9,7 +9,9 @@ export default function mountMotion() {
   function sync() {
     observer?.disconnect();
     scroll?.destroy();
-    const elements = [...document.querySelectorAll('[data-reveal], [data-draw]')];
+    const elements = [...document.querySelectorAll(
+      '[data-reveal], [data-draw], main :is(h2, h3, .c01-eyebrow)'
+    )];
 
     root.classList.toggle('motion', !preference.matches);
     if (preference.matches || !('IntersectionObserver' in window)) {

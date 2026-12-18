@@ -1156,12 +1156,14 @@ header nav #menu-audience a:is(:hover, :focus-visible) :is(.figures, .arrow) {
   transition: transform .3s var(--ease-out-quart) .1s;
 }
 .button-02:dir(rtl) .circle > span { transform: translateX(100%); }
-.button-02:is(:hover, :focus-visible) .inner {
-  margin-inline-end: 0;
-  padding-inline: var(--action-padding);
+@media (min-width: 760px) {
+  .button-02:is(:hover, :focus-visible) .inner {
+    margin-inline-end: 0;
+    padding-inline: var(--action-padding);
+  }
+  .button-02:is(:hover, :focus-visible) .circle { scale: 1; }
+  .button-02:is(:hover, :focus-visible) .circle > span { transform: translateX(0); }
 }
-.button-02:is(:hover, :focus-visible) .circle { scale: 1; }
-.button-02:is(:hover, :focus-visible) .circle > span { transform: translateX(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .button-02 :is(.inner, .circle, .circle > span) { transition: none; }
@@ -1381,20 +1383,6 @@ main .c01-highlights article.bg-night > div > span:nth-of-type(3) { bottom: 4%; 
   align-items: center;
 }
 .footer-choices__slash { margin-inline: .35em; color: #797979; }
-/* Preserve the three complete lines on narrow screens. */
-@media (max-width: 599px) {
-  .footer-choices { font-size: var(--c01-title-sm); }
-}
-@media (max-width: 469px) {
-  .footer-choices { font-size: var(--c01-copy-size); }
-  html[lang="en"] footer .footer-choices {
-    --font-sans: var(--c01-regular-font) !important;
-    --c01-text-weight: 400;
-  }
-}
-@media (max-width: 369px) {
-  .footer-choices { font-size: 14px; }
-}
 #contact .footer-choices a {
   display: inline-flex;
   align-items: center;
@@ -1408,7 +1396,15 @@ main .c01-highlights article.bg-night > div > span:nth-of-type(3) { bottom: 4%; 
 #contact .footer-choices:has(a:is(:hover, :focus)) a:not(:hover, :focus) { opacity: .52; }
 #contact .footer-choices a:is(:hover, :focus) { opacity: 1; }
 @media (max-width: 639px) {
-  #contact .footer-choices a { min-height: max(26px, 1.2em); }
+  .footer-choices {
+    padding-block: 56px;
+    font-size: clamp(21px, 5.95vw, 28px);
+  }
+  .footer-choices > div:nth-child(2) > span:first-child,
+  .footer-choices > div:last-child > span { flex-basis: 100%; justify-content: center; }
+  .footer-choices > div:nth-child(2) > span:nth-child(2) .footer-choices__slash,
+  .footer-choices > div:last-child .footer-choices__slash { display: none; }
+  #contact .footer-choices a { min-height: 1.65em; }
 }
 @font-face {
   font-family: "Suisse Display 01B";

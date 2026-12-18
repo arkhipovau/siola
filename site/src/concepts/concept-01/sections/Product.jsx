@@ -14,7 +14,12 @@ export default function Product({ revised, siteHome }) {
           ) : <InvoicePreview />}
           <div className="c01-product-disclosure">
             <button type="button" aria-haspopup="dialog" aria-controls="cepp-dialog">
-              <span>{siteHome ? 'Contractor Early Payment Programme' : revised ? 'Our first solution' : 'Our first product'}</span>
+              {siteHome ? (
+                <>
+                  <span className="home-product__name">Contractor Early Payment Programme</span>
+                  <span className="home-product__short-name">Our first product · CEPP</span>
+                </>
+              ) : <span>{revised ? 'Our first solution' : 'Our first product'}</span>}
               <svg className="c01-product-disclosure__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 8h8M8 4v8" />
               </svg>

@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
+import useAutoAdvance from '../useAutoAdvance';
+import ScrollableTabs from '../components/ScrollableTabs';
 import { portalUrl } from '../portal';
 import ActionLink from '../components/ActionLink';
 import { AgentQueuePreview, ProjectPaymentsPreview, SupplierInvoicesPreview } from '../components/ProgrammePreviews';
@@ -13,9 +15,7 @@ const audiences = [
 ];
 
 export default function ProgrammeAudience() {
-  const [selected, setSelected] = useState(0);
-  const tabs = useRef(null);
-  const { anchor, role, copy, href, link, Preview } = audiences[selected];
+  const { selected, controls, choose, pause } = useAutoAdvance(audiences.length, 6500, { mobileOnly: true });
 
   useEffect(() => {
     function selectFromLocation() {
@@ -24,15 +24,15 @@ export default function ProgrammeAudience() {
         ? hash
         : new URLSearchParams(window.location.search).get('audience');
       const index = audiences.findIndex(audience => audience.anchor === role);
-      if (index !== -1) setSelected(index);
+      if (index !== -1) choose(index);
     }
     selectFromLocation();
     window.addEventListener('hashchange', selectFromLocation);
     return () => window.removeEventListener('hashchange', selectFromLocation);
-  }, []);
+  }, [choose]);
 
   function selectAudience(index) {
-    setSelected(index);
+    choose(index);
     const url = new URL(window.location.href);
     url.searchParams.set('audience', audiences[index].anchor);
     if (audiences.some(audience => url.hash === `#${audience.anchor}`)) {
@@ -53,7 +53,7 @@ export default function ProgrammeAudience() {
     }
     event.preventDefault();
     selectAudience(next);
-    tabs.current.children[next].focus();
+    event.currentTarget.children[next].focus({ preventScroll: true });
   }
 
   return (
@@ -63,26 +63,30 @@ export default function ProgrammeAudience() {
           <p className="c01-eyebrow">Who it’s for</p>
           <h2 id="audience-title" className="type-section">How CEPP works for you.</h2>
         </div>
-        <div className="cepp-audience__explorer">
-          <div ref={tabs} className="c01-step-tabs cepp-audience__tabs" role="tablist" aria-label="Choose your role" onKeyDown={handleTabKeys}>
+        <div className="cepp-audience__explorer" {...controls}>
+          <ScrollableTabs selected={selected} onInteract={pause} className="c01-step-tabs cepp-audience__tabs" role="tablist" aria-label="Choose your role" onKeyDown={handleTabKeys}>
             {audiences.map((audience, index) => (
               <button key={audience.anchor} id={audience.anchor} type="button" role="tab" aria-selected={selected === index} aria-controls="cepp-audience-panel" tabIndex={selected === index ? 0 : -1} onClick={() => selectAudience(index)}>
                 {audience.role}
               </button>
             ))}
-          </div>
-          <div id="cepp-audience-panel" className="cepp-audience__panel" role="tabpanel" aria-labelledby={anchor}>
-            <div className="cepp-audience__visual" key={anchor}><Preview /></div>
-            <div className="cepp-audience__copy">
-              <h3 className="type-card">{role}</h3>
-              <p className="type-lead text-graphite">{copy}</p>
-              <div className="action-group">
-                <ActionLink href={href}>{link}</ActionLink>
-                {anchor === 'suppliers' && <ActionLink href={contractorInvitation} variant="text">Invite your contractor</ActionLink>}
+          </ScrollableTabs>
+          <div id="cepp-audience-panel" className="cepp-audience__panel" role="tabpanel" aria-labelledby={audiences[selected].anchor}>
+            {audiences.map(({ anchor, role, copy, href, link, Preview }, index) => (
+              <div key={anchor} className="cepp-audience__content" inert={index !== selected} aria-hidden={index !== selected}>
+                <div className="cepp-audience__copy">
+                  <h3 className="type-card">{role}</h3>
+                  <p className="type-lead text-graphite">{copy}</p>
+                  <div className="action-group">
+                    <ActionLink href={href}>{link}</ActionLink>
+                    {anchor === 'suppliers' && <ActionLink href={contractorInvitation} variant="text">Invite your contractor</ActionLink>}
+                  </div>
+                </div>
+                <div className="cepp-audience__visual"><Preview /></div>
+                {anchor === 'suppliers' && <p className="programme-entry type-body">Already invited? <a href={portalUrl}>Sign in</a></p>}
+                {anchor === 'partners' && <p className="programme-entry type-body">Providing capital? <a href="/contact?role=funder">Contact us as a funder</a></p>}
               </div>
-              {anchor === 'suppliers' && <p className="programme-entry type-body">Already invited? <a href={portalUrl}>Sign in</a></p>}
-              {anchor === 'partners' && <p className="programme-entry type-body">Providing capital? <a href="/contact?role=funder">Contact us as a funder</a></p>}
-            </div>
+            ))}
           </div>
         </div>
       </div>
