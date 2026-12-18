@@ -80,7 +80,7 @@ main > .home-cover {
 
 main > .home-cover > .container-site:first-child > .type-lead { margin-top: 24px; color: #656568 !important; }
 main > .home-cover > .container-site:first-child > .action-group { margin-top: clamp(28px, 2.4vw, 36px); gap: 24px; }
-.home-dashboard-scene__focus, .home-dashboard-scene__toggle { display: none; }
+.home-dashboard-scene__focus { display: none; }
 @media (max-width: 359px) {
   main > .home-cover > .container-site:first-child > .action-group { gap: 12px; }
 }
@@ -207,45 +207,31 @@ main > .home-product { padding-block-start: 0 !important; }
     position: relative;
     display: block;
     width: min(90%, 252px);
-    visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(10px) scale(.9);
   }
   .home-dashboard-scene__compact .cepp-invoice-preview { width: 100%; padding: 12px; }
   .home-dashboard-scene__compact .cepp-invoice-preview__header { margin-bottom: 8px; }
   .home-dashboard-scene__compact .cepp-invoice-preview__field { padding-block: 4px; }
-  .home-dashboard-scene__toggle {
-    position: relative;
-    display: grid;
-    place-self: stretch;
-    justify-items: end;
-    align-items: start;
-    z-index: 1;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .home-dashboard-scene[data-play] {
+    --dashboard-cycle: 8s;
   }
-  .home-dashboard-scene__toggle svg {
-    width: 32px;
-    height: 32px;
-    padding: 8px;
-    margin: -9px -6px;
-    border-radius: 50%;
-    background: var(--color-ink);
-    color: white;
-    box-shadow: 0 0 0 3px rgb(255 255 255 / .8), 0 3px 12px rgb(0 0 0 / .15);
+  .home-dashboard-scene[data-play] > img {
+    animation: dashboard-recede var(--dashboard-cycle) ease-in-out infinite;
   }
-  .home-dashboard-scene__toggle:focus-visible svg { outline: 2px solid var(--color-ink); outline-offset: 4px; }
-  .home-dashboard-scene[data-expanded] > img { transform: scale(.97); opacity: .68; }
-  .home-dashboard-scene[data-expanded] .home-dashboard-scene__compact {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
+  .home-dashboard-scene[data-play] .home-dashboard-scene__compact {
+    animation: dashboard-detail var(--dashboard-cycle) infinite;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .home-dashboard-scene > img, .home-dashboard-scene__compact {
-      transition: transform .48s cubic-bezier(.2,.8,.2,1), opacity .32s ease, visibility .32s;
-    }
+  @keyframes dashboard-recede {
+    0%, 29%, 89%, 100% { opacity: 1; transform: none; }
+    39%, 81% { opacity: .55; transform: translateY(-4px) scale(.97); }
+  }
+  @keyframes dashboard-detail {
+    0%, 30% { opacity: 0; transform: translateY(40px); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+    40%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, .4); }
+    88%, 100% { opacity: 0; transform: translateY(32px); }
   }
 }
 @media (min-width: 760px) {
@@ -381,15 +367,16 @@ main > .home-product { padding-block-start: 0 !important; }
   .cepp-audience .cepp-journey__stage { min-height: 21rem; }
   .cepp-audience__copy {
     grid-area: 1 / 2;
+    position: relative;
     align-self: stretch;
     padding: 2.25rem 0;
     max-width: 26rem;
   }
-  .cepp-audience__content .programme-entry { grid-area: 1 / 2; align-self: end; margin: 0 0 -.18em; }
+  .cepp-audience__copy .programme-entry { position: absolute; bottom: -.18em; margin: 0; }
 }
 @media (max-width: 759px) {
   /* Shared tracks keep the preview and the next section still during autoplay. */
-  .cepp-audience__panel { grid-template-rows: auto auto auto; gap: 16px; }
+  .cepp-audience__panel { grid-template-rows: auto auto; gap: 18px; }
   .cepp-audience__content {
     grid-area: 1 / 1 / -1;
     grid-template-columns: minmax(0, 1fr);
@@ -402,11 +389,11 @@ main > .home-product { padding-block-start: 0 !important; }
   .cepp-audience__copy .action-group { gap: 0 14px; margin-top: 6px; }
   .cepp-audience__copy .button-02 { --action-padding: 0px; }
   .cepp-audience__visual { align-self: center; }
-  .cepp-audience__content .programme-entry { margin: 0; text-align: center; font-size: 13px !important; }
+  .cepp-audience__copy .programme-entry { margin: 0; text-align: start; font-size: 13px !important; }
   .programme-entry a { display: inline-block; padding-block: 10px; margin-block: -6px; }
 }
 @media (max-width: 359px) {
-  .cepp-audience__copy .action-group { width: 100%; justify-content: center; }
+  .cepp-audience__copy .action-group { width: 100%; }
   .cepp-audience__copy .button-02 { width: 100%; }
   .cepp-audience__copy .inner { flex: 1; }
 }
@@ -817,13 +804,14 @@ html[lang="en"] body .home-roles__row button {
 }
 
 .home-invoice-flow__panel {
+  --flow-photo: url('../assets/photo-home-flow.webp');
   display: grid;
   gap: 1.25rem;
   align-items: center;
   min-height: 25rem;
   padding: clamp(1.25rem, 4vw, 3.5rem);
   border-radius: 20px;
-  background: url('../assets/photo-home-flow.webp') center / cover no-repeat;
+  background: var(--flow-photo) center / cover no-repeat;
 }
 
 .home-invoice-flow__preview { display: grid; justify-items: center; }
@@ -887,7 +875,14 @@ html[lang="en"] body .home-roles__row button {
   .scrollable-tabs { scroll-behavior: smooth; }
 }
 @media (max-width: 759px) {
-  .home-invoice-flow__panel { grid-template-rows: minmax(242px, auto) minmax(166px, auto); align-items: center; gap: 14px; }
+  .home-invoice-flow__panel {
+    grid-template-rows: minmax(242px, auto) minmax(166px, auto);
+    align-items: center;
+    gap: 14px;
+    background-image: linear-gradient(transparent 36%, rgb(255 255 255 / .72) 60%), var(--flow-photo);
+  }
+  .home-invoice-flow__copy > .type-caption:first-child { color: #6c6c71; }
+  .home-invoice-flow__copy :is(.type-body, .home-invoice-flow__note) { color: #66666b; }
   .home-invoice-flow__preview .cepp-invoice-preview { width: min(100%, 15rem); }
 }
 @media (min-width: 760px) and (max-width: 799px) {
@@ -956,14 +951,18 @@ html[lang="en"] body .home-roles__row button {
     border-radius: var(--c01-radius-media);
   }
   .cepp-safeguards__list > li {
-    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 36px;
     gap: 4px 14px;
     padding-block: 16px;
   }
+  .cepp-safeguards__list .text-graphite { --color-graphite: #51595c; }
+  .cepp-safeguards[data-product] .text-graphite { --color-graphite: #f6f7f7; }
   .cepp-safeguards__list li + li { border-top: 1px solid rgb(0 0 0 / .12); }
   .cepp-safeguards[data-product] li + li { border-color: rgb(255 255 255 / .26); }
   .cepp-safeguards .cepp-safeguards__list .siola-pictogram {
-    grid-row: span 2;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
     width: 36px;
     height: 36px;
     margin: 0;

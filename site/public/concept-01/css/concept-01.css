@@ -1395,16 +1395,17 @@ main .c01-highlights article.bg-night > div > span:nth-of-type(3) { bottom: 4%; 
 #contact .footer-choices a[data-primary] { opacity: 1; }
 #contact .footer-choices:has(a:is(:hover, :focus)) a:not(:hover, :focus) { opacity: .52; }
 #contact .footer-choices a:is(:hover, :focus) { opacity: 1; }
-@media (max-width: 639px) {
+@media (max-width: 759px) {
   .footer-choices {
     padding-block: 56px;
-    font-size: clamp(21px, 5.95vw, 28px);
+    font-size: clamp(15px, 4.7vw, 26px);
   }
-  .footer-choices > div:nth-child(2) > span:first-child,
-  .footer-choices > div:last-child > span { flex-basis: 100%; justify-content: center; }
-  .footer-choices > div:nth-child(2) > span:nth-child(2) .footer-choices__slash,
-  .footer-choices > div:last-child .footer-choices__slash { display: none; }
-  #contact .footer-choices a { min-height: 1.65em; }
+  .footer-choices__slash { margin-inline: .26em; }
+  #contact .footer-choices a { min-height: max(26px, 1.5em); }
+  #contact .footer-legal {
+    font-size: clamp(10px, 2.95vw, 12px) !important;
+    letter-spacing: -.01em;
+  }
 }
 @font-face {
   font-family: "Suisse Display 01B";

@@ -81,10 +81,10 @@ export default function ProgrammeAudience() {
                     <ActionLink href={href}>{link}</ActionLink>
                     {anchor === 'suppliers' && <ActionLink href={contractorInvitation} variant="text">Invite your contractor</ActionLink>}
                   </div>
+                  {anchor === 'suppliers' && <p className="programme-entry type-body">Already invited? <a href={portalUrl}>Sign in</a></p>}
+                  {anchor === 'partners' && <p className="programme-entry type-body">Providing capital? <a href="/contact?role=funder">Contact us as a funder</a></p>}
                 </div>
                 <div className="cepp-audience__visual"><Preview /></div>
-                {anchor === 'suppliers' && <p className="programme-entry type-body">Already invited? <a href={portalUrl}>Sign in</a></p>}
-                {anchor === 'partners' && <p className="programme-entry type-body">Providing capital? <a href="/contact?role=funder">Contact us as a funder</a></p>}
               </div>
             ))}
           </div>
